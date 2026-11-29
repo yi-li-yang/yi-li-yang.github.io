@@ -112,3 +112,17 @@ Confirm these or add them to the system.
     because the app's text is too small to read at card size. A reader who asks for reduced
     motion sees the first frame only, and the other frames are never loaded.
     `npm run capture:featured` takes the frames again from the live apps.
+16. **The share card** (`assets/og-card.png`, the picture a link preview shows) is 1200 × 630,
+    the 1.91:1 that LinkedIn asks for; X can trim it to 2:1 from the centre, so no text sits
+    within 64px of the top or bottom. It is the system's social-preview template turned into a
+    personal card: the employer in spaced capitals, the name with its stop, the role, then the
+    site and the location. A feed shows the card about 550px wide on a desktop and 350px on a
+    phone, so the type is larger than the template's (name 128px, role 44px, foot 28px) and the
+    role wraps under the name. Behind the words on the right are the contour lines of a
+    made-up hillside, chosen by Yili over a Featured map image ("use abstract designs") and
+    over four other contour drawings (one summit, several summits, a terrain under the words,
+    a summit on the stop). The lines are 2px in `rule` with every fifth in `edge`, so they
+    stay hairlines at a third of the size, and the stop is the card's one colour. The drawing
+    is seeded with the name (`scripts/lib/contours.js`), so it never changes by itself.
+    `npm run og-card` draws the card again; `test/og-card.test.js` fails when the job, the
+    template or the drawing changed after the card was drawn.

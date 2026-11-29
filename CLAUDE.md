@@ -127,6 +127,8 @@ yi-li-yang.github.io/                 CURRENT (keep)
 ├── scripts/fetch-previews.js         ingest: each `preview: true` repo's docs/preview.webp -> assets/previews/ + data/previews.json (fail-safe)
 ├── scripts/capture-featured.js       by hand (`npm run capture:featured`): the frames of the Featured images' motion, from the two live apps
 │                                     -> assets/showcase/{rts-zoom,atlas-presets}/ + assets/showcase/featured-record.json (script-written)
+├── scripts/render-og-card.js         by hand (`npm run og-card`): the share card, site/og-card.njk + data/ -> assets/og-card.png
+│                                     (script-written; test/og-card.test.js fails when it is older than its inputs)
 ├── test/                             `npm test` (node --test)
 ├── .github/workflows/update-stats.yml monthly cron
 ├── .github/workflows/update-previews.yml daily cron: previews + the skills list; commits on main only, starts no CV build

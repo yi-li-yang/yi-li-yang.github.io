@@ -27,9 +27,9 @@
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { previewTool } from './lib/preview-tool.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const RECORD = 'assets/showcase/featured-record.json';
@@ -70,15 +70,6 @@ const ATLAS = {
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
-
-function tools() {
-  const dir = resolve(process.env.PREVIEW_TOOL || join(root, '..', 'auto-generate-preview-image'));
-  if (!existsSync(join(dir, 'node_modules', 'playwright'))) {
-    throw new Error(`auto-generate-preview-image is not installed at ${dir}. Clone github.com/yi-li-yang/auto-generate-preview-image there and run npm install, or set PREVIEW_TOOL to its folder.`);
-  }
-  const require = createRequire(join(dir, 'package.json'));
-  return { chromium: require('playwright').chromium, sharp: require('sharp') };
-}
 
 async function write(sharp, png, path, { width, quality }) {
   const bytes = await sharp(png)
@@ -211,7 +202,7 @@ async function main() {
   }
   const wanted = args.filter((arg) => !arg.startsWith('-'));
   const all = wanted.length === 0;
-  const kit = tools();
+  const kit = previewTool();
   if (all || wanted.includes('rts')) record.rts = await captureRts(kit, console.log);
   if (all || wanted.includes('atlas')) record.atlas = await captureAtlas(kit, console.log);
   const next = {
