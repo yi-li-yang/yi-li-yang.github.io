@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<!-- SOURCE — you own this file. Edit freely, by hand or by agent. -->
+<!-- DERIVED — written by scripts/render-site.js from site/index.njk and data/. Never edit; edit those and run `npm run build`. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yili Yang, Ph.D. | Geospatial AI &amp; Climate Science</title>
-  <meta name="description" content="Yili Yang, Ph.D. — AI Scientist, Geospatial &amp; Remote Sensing. AI &amp; machine learning for complex global systems.">
+  <!-- Hides the plain copies before the first paint (css/base.css); a browser without
+       module support never runs js/main.js, so it keeps them. -->
+  <script>document.documentElement.classList.add('js')</script>
+  <script nomodule>document.documentElement.classList.remove('js')</script>
+  <title>Yili Yang, PhD | AI Scientist – Geospatial &amp; Remote Sensing</title>
+  <meta name="description" content="Yili Yang, PhD: AI Scientist – Geospatial &amp; Remote Sensing at Woodwell Climate Research Center. AI &amp; Machine Learning for Complex Global Systems.">
+  <link rel="canonical" href="https://yi-li-yang.github.io/">
   <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f2f0" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yili Yang">
   <meta property="og:url" content="https://yi-li-yang.github.io/">
-  <meta property="og:title" content="Yili Yang, Ph.D. | Geospatial AI &amp; Climate Science">
-  <meta property="og:description" content="AI Scientist, Geospatial &amp; Remote Sensing. AI &amp; machine learning for complex global systems.">
-  <!-- The share card: written by scripts/render-og-card.js (npm run og-card); test/og-card.test.js checks these four tags against it. -->
+  <meta property="og:title" content="Yili Yang, PhD | AI Scientist – Geospatial &amp; Remote Sensing">
+  <meta property="og:description" content="AI Scientist – Geospatial &amp; Remote Sensing at Woodwell Climate Research Center. AI &amp; Machine Learning for Complex Global Systems.">
   <meta property="og:image" content="https://yi-li-yang.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,6 +32,9 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <!-- Who this page is about, for search engines: a ProfilePage whose subject is a Person,
+       built from data/ by scripts/render-site.js. -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://yi-li-yang.github.io/","mainEntity":{"@type":"Person","@id":"https://yi-li-yang.github.io/#person","name":"Yili Yang","honorificSuffix":"PhD","jobTitle":"AI Scientist – Geospatial \u0026 Remote Sensing","worksFor":{"@type":"Organization","name":"Woodwell Climate Research Center","url":"https://www.woodwellclimate.org"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Edinburgh","url":"https://www.ed.ac.uk"}],"homeLocation":{"@type":"Place","name":"London, UK"},"knowsAbout":["Petrophysics","X-ray Synchrotron µCT","Remote Sensing","Geospatial Info Science","Digital Rocks","Scientific Image/Data Processing","Machine Learning","Deep Learning","Computer Vision","AI for Geoscience","Geospatial Data Science"],"url":"https://yi-li-yang.github.io/","sameAs":["https://github.com/yi-li-yang","https://www.linkedin.com/in/yiliyang","https://scholar.google.com/citations?user=8I00DowAAAAJ","https://orcid.org/0000-0002-1791-3899"]}}</script>
 </head>
 <body>
   <div class="page-shell">
@@ -52,9 +60,8 @@
         <div class="container">
           <div class="hero-inner">
             <div class="hero-copy">
-              <!-- The current job title, filled from data/site.json (js/modules/facts.js). The
-                   no-break space keeps the line's height so the hero does not shift. -->
-              <p class="hero-eyebrow" id="hero-role">&nbsp;</p>
+              <!-- The current job title: the first job in data/experience.json. -->
+              <p class="hero-eyebrow" id="hero-role">AI Scientist – Geospatial &amp; Remote Sensing</p>
               <h1 class="hero-title"><span class="hero-name">Yili Yang<span class="stop" aria-hidden="true"></span></span> <span class="hero-line">AI &amp; Machine Learning for Complex Global Systems.</span></h1>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
@@ -68,6 +75,14 @@
                 <div class="hero-pills-column">
                   <p class="pills-column-label">Geoscience</p>
                   <div id="hero-pills-geoscience" class="pill-cluster"></div>
+                  <div class="pill-cluster" data-fallback-for="hero-pills-geoscience">
+                    <span class="pill-tag">Petrophysics</span>
+                    <span class="pill-tag">X-ray Synchrotron µCT</span>
+                    <span class="pill-tag">Remote Sensing</span>
+                    <span class="pill-tag">Geospatial Info Science</span>
+                    <span class="pill-tag">Digital Rocks</span>
+                    <span class="pill-tag">Scientific Image/Data Processing</span>
+                  </div>
                 </div>
                 <div class="hero-pills-divider" aria-hidden="true">
                   <span class="crossover-mark">&times;</span>
@@ -75,6 +90,13 @@
                 <div class="hero-pills-column">
                   <p class="pills-column-label">Data Science</p>
                   <div id="hero-pills-data-science" class="pill-cluster"></div>
+                  <div class="pill-cluster" data-fallback-for="hero-pills-data-science">
+                    <span class="pill-tag">Machine Learning</span>
+                    <span class="pill-tag">Deep Learning</span>
+                    <span class="pill-tag">Computer Vision</span>
+                    <span class="pill-tag">AI for Geoscience</span>
+                    <span class="pill-tag">Geospatial Data Science</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -86,23 +108,69 @@
       <!-- Rendered by js/modules/flagships.js from data/flagships.json. -->
       <section class="section" id="showcase">
         <div class="container">
-          <div class="section-heading">Featured</div>
+          <h2 class="section-heading">Featured</h2>
           <div class="flagships" id="flagships"></div>
+          <div class="fallback" data-fallback-for="flagships">
+            <article>
+              <p class="fallback-meta">Research · Woodwell Climate</p>
+              <h3><a href="https://abruptthawmapping.projects.earthengine.app/view/south-rts-map">Mapping thaw slumps across the Arctic</a></h3>
+              <p>A deep-learning system that finds retrogressive thaw slumps, the most dramatic form of abrupt permafrost thaw, in satellite imagery. I led it from the training data to a 32-GPU sweep of the circumpolar Arctic and an open, citable map.</p>
+            </article>
+            <article>
+              <p class="fallback-meta">Product · open source</p>
+              <h3><a href="https://yi-li-yang.github.io/Livability-Atlas/">Scoring London by what matters to you</a></h3>
+              <p>An open-source tool for one question: where should I live? It scores every part of London by your own priorities, in your browser, and shows the data behind each score. I designed and built it, from the data pipeline to the web app.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <!-- ── Capabilities ───────────────────────────── -->
       <section class="section capabilities" id="capabilities">
         <div class="container">
-          <div class="section-heading">Skills</div>
+          <h2 class="section-heading">Skills</h2>
           <div id="capabilities-skills" class="skills-board"></div>
+          <div class="fallback" data-fallback-for="capabilities-skills">
+            <h3>AI</h3>
+            <ul>
+              <li>Semantic Segmentation</li>
+              <li>Transfer Learning</li>
+              <li>Object Detection</li>
+              <li>Vision Transformer</li>
+              <li>CNN</li>
+              <li>Vision Foundation Models</li>
+              <li>Geo Foundation Models</li>
+              <li>Time-series Modelling</li>
+              <li>Extreme Data Imbalance</li>
+            </ul>
+            <h3>Geoscience</h3>
+            <ul>
+              <li>Multiphase Fluid Flow</li>
+              <li>Pore-scale Modelling</li>
+              <li>Porous Medium</li>
+              <li>Retrogressive Thaw Slumps</li>
+              <li>Permafrost</li>
+              <li>TEM Emulator</li>
+              <li>PINN</li>
+            </ul>
+            <h3>Engineering</h3>
+            <ul>
+              <li>Agentic Coding</li>
+              <li>Harness Engineering</li>
+              <li>Claude Skills</li>
+              <li>Prompt &amp; Context Engineering</li>
+              <li>GitHub Actions</li>
+              <li>Containerization</li>
+              <li>MLFlow</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ── Skills ─────────────────────────────── -->
       <section class="section" id="skills">
         <div class="container">
-          <div class="section-heading">Tools & Environments</div>
+          <h2 class="section-heading">Tools & Environments</h2>
 
 
           <!-- Working Platforms Logo Cloud -->
@@ -178,23 +246,246 @@
       <!-- ── Thoughts ────────────────────────────── -->
       <section class="section" id="thoughts">
         <div class="container">
-          <div class="section-heading">Projects</div>
+          <h2 class="section-heading">Projects</h2>
           <div class="projects-atlas" id="thoughts-grid"></div>
+          <div class="fallback" data-fallback-for="thoughts-grid">
+            <h3>Earth &amp; climate research</h3>
+            <ul>
+              <li><a href="https://github.com/whrc/RTSmapping_v2">RTSmapping_v2</a>: Automated mapping of pan-Arctic abrupt thaw landscapes using deep learning and remote sensing imagery.</li>
+              <li><a href="https://github.com/whrc/ARTS">ARTS</a>: Arctic Retrogressive Thaw Slumps Data Set</li>
+              <li><a href="https://github.com/whrc/interactive-sam2">interactive-sam2</a>: An interactive geospatial labeling tool for remote sensing imagery, built on the Segment Anything Model (SAM).</li>
+              <li><a href="https://github.com/whrc/Multi-domain-time-series">Multi-domain-time-series</a>: Deep learning pipelines for monthly environmental time series in three domains: emulating the Terrestrial Ecosystem Model&#39;s carbon fluxes across the circumpolar Arctic, predicting river discharge and wildfire in the Amazon basin, and emulating the RangeSTAR carbon-flux model in rangelands. A shared transformer trained on all three tests whether pooling data helps the data-scarce domains. A Woodwell collaboration.</li>
+            </ul>
+            <h3>Claude Code skills</h3>
+            <ul>
+              <li><a href="https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/digest-distill-information">digest-distill-information</a>: What does the actual material say and show: review videos, owner posts and photos, comment threads, reports, pages that need a browser, in any language?</li>
+              <li><a href="https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/i-think-like-this">i-think-like-this</a>: How do I reason, and how do I judge what is true, including what I am told?</li>
+              <li><a href="https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/interview-me-before-answer">interview-me-before-answer</a>: Who is asking, and how do they decide?</li>
+              <li><a href="https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/research-before-buy">research-before-buy</a>: How do I decide a purchase?</li>
+              <li><a href="https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/talk-standard-tech-eng">talk-standard-tech-eng</a>: How do Claude&#39;s technical words stay plain?</li>
+              <li><a href="https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/updated-domain-expert">updated-domain-expert</a>: What does an expert in this field know now? Saves a sourced, dated briefing.</li>
+              <li><a href="https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/visual-preference">visual-preference</a>: How does my work look: colours, type, the mark, figures, documents and slides?</li>
+              <li><a href="https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/wardrobe">wardrobe</a>: What is this piece made of, how well is it made, how does it fit me, and what do I already own like it? It keeps my wardrobe record; taste stays mine.</li>
+              <li><a href="https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/write-like-myself">write-like-myself</a>: How do my words read when I write?</li>
+            </ul>
+            <h3>Tools &amp; apps</h3>
+            <ul>
+              <li><a href="https://github.com/yi-li-yang/Livability-Atlas">Livability-Atlas</a>: An open-source decision tool for one question: where should I live? It scores every part of London by your own weights and hard limits, in your browser, lights up the best areas on a map, and explains every score one layer at a time. Live for London.</li>
+              <li><a href="https://github.com/yi-li-yang/yi-li-yang.github.io">yi-li-yang.github.io</a>: This site, and the single-source-of-truth pipeline behind it. One data layer renders the website and both PDF CVs, then tailors a one-pager and cover letter to a job posting — where every generated sentence must cite the fact it came from, or the build fails. No number on the CV is typed twice.</li>
+              <li><a href="https://github.com/yi-li-yang/desktop-dashboard">desktop-dashboard</a>: A frosted-glass desktop widget (Tauri v2 + Rust) showing live Claude Code usage — session and weekly quota with reset countdowns.</li>
+              <li><a href="https://github.com/yi-li-yang/travel-map">travel-map</a>: My flight log, drawn on an interactive globe.</li>
+              <li><a href="https://github.com/yi-li-yang/Octopus-agile-price-push-notification">Octopus-agile-price-push-notification</a>: A daily email of Octopus Agile energy prices, sent by GitHub Actions.</li>
+              <li>Bookkeeping-auto: LLM-enhanced automatic bookkeeping and a personal finance dashboard.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ── Publications ───────────────────────── -->
       <section class="section" id="publications">
         <div class="container">
-          <div class="section-heading">Publications</div>
+          <h2 class="section-heading">Publications</h2>
           <div class="publications-list" id="publications-grid"></div>
+          <div class="fallback" data-fallback-for="publications-grid">
+            <h3>In progress</h3>
+            <ul>
+              <li>
+                <p>Machine learning projections of fire occurrence in the Arctic-boreal zone for 2025-2100 under different SSP scenarios</p>
+                <p>Andrew A. Clelland, Gareth J. Marshall, Robert Baxter, J. Scott Hosking, Stefano Potter, <strong>Yili Yang</strong>, Anna C. Talucci, Joshua M. Rady, Hélène Genet, Brendan M. Rogers</p>
+                <p class="fallback-meta">In preparation</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.31223/X5TJ4W">Data-driven modeling of carbon dioxide and methane fluxes across the Arctic-boreal region: recent achievements and future opportunities</a></p>
+                <p>Anna-Maria Virkkala, Mathias Göckede, Kyle Arndt, McKenzie Kuhn, Sophia Walther, Jacob Nelson, Olli Peltola, Gerard Rocher-Ros, Annett Bartsch, David Bastviken, Grant Falvo, Alexandra Hamm, Joshua Hashemi, Sarah Ludwig, Susan Natali, David Olefeldt, Martijn Pallandt, Frans-Jan Parmentier, Brendan Rogers, Edward Schuur, Claire Treat, Judith Vogt, Carolina Voigt, Jennifer Watts, Isabel Wargowsky, Birgit Wild, <strong>Yili Yang</strong>, Amanda Armstrong, Valeria Briones, Elchin Jafarov, Kathleen Orndahl, Benjamin Poulter, Qing Ying, Gustaf Hugelius</p>
+                <p class="fallback-meta">submitted to Global Change Biology</p>
+              </li>
+              <li>
+                <p>ABZ-BAM30: Arctic-boreal zone burned area map at 30m</p>
+                <p>Stefano Potter, <strong>Yili Yang</strong>, Anna Talucci, Sander Veraverbeke, James T. Randerson, Scott J. Goetz, Logan T. Berner, Michelle C. Mack, Xanthe J. Walker, Mathew J. Macander, Kathleen Orndahl, Susan M. Natali, Brendan M. Rogers</p>
+                <p class="fallback-meta">In preparation for Earth System Science Data</p>
+              </li>
+              <li>
+                <p>Circumpolar-scale detection of retrogressive thaw slumps with deep learning</p>
+                <p><strong>Yili Yang</strong>, Heidi Rodenhizer, Robb Young, Brendan M. Rogers, Marlena Bartkus, Stefano Potter, Greg Fiske, Scott Zolkos, Wenwen Li, Chia-Yu Hsu, Luigi Marini, Todd C. Nicholson, Benjamin C. Maglio, Jennifer Watts, Anna Liljedahl, Susan M. Natali</p>
+                <p class="fallback-meta">In preparation for Remote Sensing of Environment</p>
+              </li>
+              <li>
+                <p>Artificial intelligence for abrupt permafrost thaw forecasting: Prospects and challenges</p>
+                <p>Wenwen Li, Anna K. Liljedahl, Elchin Jafarov, <strong>Yili Yang</strong>, Simon Zwieback</p>
+                <p class="fallback-meta">Submitted to Current Opinion in Environmental Sustainability</p>
+              </li>
+            </ul>
+            <h3>Published</h3>
+            <ul>
+              <li>
+                <p><a href="https://doi.org/10.18739/A26970107">Retrogressive thaw slump probability map and thresholded mask for the circumpolar Arctic (50–76° north), derived from July–September 2025 PlanetScope basemap imagery at 4.8-meter resolution</a></p>
+                <p><strong>Yili Yang</strong>, Heidi Rodenhizer, Robb Young, Marly Bartkus</p>
+                <p class="fallback-meta">Arctic Data Center, 2026</p>
+              </li>
+              <li>
+                <p>Burned area mapping across the Arctic-boreal zone with Landsat and Sentinel-2 imagery</p>
+                <p>Stefano Potter, <strong>Yili Yang</strong>, Arden Burrell, Anna Talucci, Andrew A Clelland, Sander Veraverbeke, James T Randerson, Scott J Goetz, Logan T Berner, Michelle C Mack, et al.</p>
+                <p class="fallback-meta">International Journal of Remote Sensing, 2026</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.1109/JSTARS.2025.3648673">Pan-Arctic permafrost landform and human-built infrastructure feature detection with vision transformers and location embeddings</a></p>
+                <p>Amal S. Perera, David Fernandez, Chandi Witharana, Elias Manos, Michael Pimenta, Anna K. Liljedahl, Ingmar Nitze, <strong>Yili Yang</strong>, Todd Nicholson, Wenwen Li, Chia-Yu Hsu</p>
+                <p class="fallback-meta">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2026</p>
+              </li>
+              <li>
+                <p>Keeping pace with a changing planet: An interactive segmentation framework for refining delineations of dynamic Earth features with the Segment Anything Model</p>
+                <p><strong>Yili Yang</strong>, Arav Agarwal, Marlena Bartkus, Heidi Rodenhizer, Wenwen Li, Hyunho Lee, Chia-Yu Hsu, Greg Fiske, Stefano Potter, Anna Liljedahl, et al.</p>
+                <p class="fallback-meta">International Journal of Applied Earth Observation and Geoinformation, 2026</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.1038/s41597-025-04372-7">A collaborative and scalable geospatial data set for Arctic retrogressive thaw slumps with data standards</a></p>
+                <p><strong>Yili Yang</strong>, Heidi Rodenhizer, Brendan M Rogers, Jacqueline Dean, Ridhima Singh, Tiffany Windholz, Amanda Poston, Stefano Potter, Scott Zolkos, Greg Fiske, et al.</p>
+                <p class="fallback-meta">Scientific Data, 2025</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.1109/JSTARS.2025.3564310">A multi-scale vision transformer-based multimodal GeoAI model for mapping Arctic permafrost thaw</a></p>
+                <p>Wenwen Li, Chia-Yu Hsu, Sizhe Wang, Zhining Gu, <strong>Yili Yang</strong>, Brendan M. Rogers, Anna Liljedahl</p>
+                <p class="fallback-meta">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 2025</p>
+              </li>
+              <li>
+                <p><a href="https://agu.confex.com/agu/agu25/meetingapp.cgi/Paper/1916917">A circumpolar map of retrogressive thaw slump susceptibility</a></p>
+                <p>Heidi Rodenhizer, Eirini Makopoulou, <strong>Yili Yang</strong>, Brendan M Rogers</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2025</p>
+              </li>
+              <li>
+                <p><a href="https://agu.confex.com/agu/agu25/meetingapp.cgi/Paper/1925339">Enhancing geospatial label accuracy with prompt-based zero-shot Segment Anything Model: a retrogressive thaw slump case study</a></p>
+                <p>Arav Agarwal, <strong>Yili Yang</strong>, Marlena Bartkus, Heidi Rodenhizer, Stefano Potter, Greg Fiske, Brendan M Rogers</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2025</p>
+              </li>
+              <li>
+                <p><a href="https://agu.confex.com/agu/agu25/meetingapp.cgi/Paper/1953514">Burned area mapping across the Arctic-boreal zone with Landsat and Sentinel-2 imagery</a></p>
+                <p>Stefano Potter, <strong>Yili Yang</strong>, Arden Llewellyn Burrell, Anna Talucci, Andrew Clelland, Sander Veraverbeke, James Tremper Randerson, Scott J Goetz, Logan T Berner, Michelle C Mack, Xanthe J Walker, Susan Natali, Brendan M Rogers</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2025</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.3390/rs16050797">Segment anything model can not segment anything: Assessing AI foundation model’s generalizability in permafrost mapping</a></p>
+                <p>Wenwen Li, Chia-Yu Hsu, Sizhe Wang, Yezhou Yang, Hyunho Lee, Anna Liljedahl, Chandi Witharana, <strong>Yili Yang</strong>, Brendan M Rogers, Samantha T Arundel, et al.</p>
+                <p class="fallback-meta">Remote Sensing, 2024</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.5194/egusphere-egu24-1365">ARTS: a scalable data set for Arctic retrogressive thaw slumps</a></p>
+                <p><strong>Yili Yang</strong>, Heidi Rodenhizer, Brendan M Rogers, Jacqueline Dean, Ridhima Singh, Tiffany Windholz, Amanda Poston, Stefano Potter, Scott Zolkos, Greg Fiske, et al.</p>
+                <p class="fallback-meta">EGU general assembly conference abstracts, 2024</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.2139/ssrn.4803815">Mapping Arctic-boreal burned area in North America using a convolutional neural network with Landsat and Sentinel-2 imagery</a></p>
+                <p>Stefano Potter, <strong>Yili Yang</strong>, Arden Burrell, Anna Talucci, Sander Veraverbeke, James T Randerson, Scott Goetz, Logan Berner, Michelle Mack, Xanthe Walker, et al.</p>
+                <p class="fallback-meta">Preprint, SSRN, 2024</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.3390/rs16132361">A comparison of satellite imagery sources for automated detection of retrogressive thaw slumps</a></p>
+                <p>Heidi Rodenhizer, <strong>Yili Yang</strong>, Greg Fiske, Stefano Potter, Tiffany Windholz, Andrew Mullen, Jennifer D Watts, Brendan M Rogers</p>
+                <p class="fallback-meta">Remote Sensing, 2024</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.18739/A2PK0738B">Arctic retrogressive thaw slumps (ARTS): digitisations of pan-Arctic retrogressive thaw slumps, 1985-2021</a></p>
+                <p><strong>Yili Yang</strong>, H Rodenhizer, J Dean</p>
+                <p class="fallback-meta">Arctic Data Center, 2024</p>
+              </li>
+              <li>
+                <p><a href="https://agu.confex.com/agu/agu24/meetingapp.cgi/Paper/1525166">Machine learning projections of fire occurrence in the Arctic-boreal zone for 2025–2100 under different SSP scenarios</a></p>
+                <p>Andrew Clelland, Gareth Marshall, Robert Baxter, J Scott Hosking, Stefano Potter, Anna Talucci, Joshua Michael Rady, <strong>Yili Yang</strong>, Helene Genet, Brendan M Rogers</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2024</p>
+              </li>
+              <li>
+                <p><a href="https://agu.confex.com/agu/agu24/meetingapp.cgi/Paper/1592281">ARTS: a scalable data set for Arctic Retrogressive Thaw Slumps</a></p>
+                <p>Jackie Dean, <strong>Yili Yang</strong>, Heidi Rodenhizer, Brendan M Rogers, Ridhima Singh, Tiffany Windholz, Amanda Poston, Stefano Potter, Scott Zolkos, Greg Fiske, Jennifer Watts, Lingcao Huang, Chandi Witharana, Ingmar Nitze, Nina Nesterova, Sophia Barth, Guido Grosse, Trevor C Lantz, Alexandra Runge, Luigi Lombardo, Ionut Cristi Nicu, Lena Rubensdotter, Eirini Makopoulou, Susan Natali</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2024</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.1016/j.rse.2023.113495">Mapping retrogressive thaw slumps using deep neural networks</a></p>
+                <p><strong>Yili Yang</strong>, Brendan M Rogers, Greg Fiske, Jennifer Watts, Stefano Potter, Tiffany Windholz, Andrew Mullen, Ingmar Nitze, Susan M Natali</p>
+                <p class="fallback-meta">Remote Sensing of Environment, 2023</p>
+              </li>
+              <li>
+                <p>Mapping Alaskan and Canadian wildfires using convolutional neural networks</p>
+                <p>Stefano Potter, Arden Llewellyn Burrell, Anna Talucci, <strong>Yili Yang</strong>, Logan T Berner, Scott J Goetz, Sander Veraverbeke, James T Randerson, Susan Natali, Brendan M Rogers</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2023</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.1029/2022GL102327">Using high-resolution satellite imagery and deep learning to track dynamic seasonality in small water bodies</a></p>
+                <p>Andrew L Mullen, Jennifer D Watts, Brendan M Rogers, Mark L Carroll, Clayton D Elder, Jonas Noomah, Zachary Williams, Jordan A Caraballo-Vega, Allison Bredder, Eliza Rickenbaugh, et al.</p>
+                <p class="fallback-meta">Geophysical Research Letters, 2023</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.5194/egusphere-egu23-1675">Mapping retrogressive thaw slumps using satellite data with deep learning</a></p>
+                <p><strong>Yili Yang</strong>, Brendan M Rogers, Greg Fiske, Jennifer Watts, Stefano Potter, Tiffany Windholz, Andrew Mullen, Ingmar Nitze, Sue Natali</p>
+                <p class="fallback-meta">EGU general assembly conference abstracts, 2023</p>
+              </li>
+              <li>
+                <p>Permafrost Pathways: Connecting science, people, and policy to advance understanding of the local to global impacts of permafrost thaw and develop just and equitable responses</p>
+                <p>Brendan M Rogers, Susan Natali, Robin Bronen, John P Holdren, Patricia Cochran, Kyle Andreas Arndt, Elchin E Jafarov, Melissa Shapiro, Anna Virkkala, <strong>Yili Yang</strong>, et al.</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2023</p>
+              </li>
+              <li>
+                <p>Comparison of three different imagery sources for retrogressive thaw slump detection using a UNet3+ deep learning model</p>
+                <p>Heidi Rodenhizer, <strong>Yili Yang</strong>, Greg Fiske, Stefano Potter, Tiffany Windholz, Andrew Mullen, Jennifer Watts, Brendan M Rogers</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2023</p>
+              </li>
+              <li>
+                <p>GeoAI foundation models for vision: a view from AI augmented environmental mapping</p>
+                <p>Wenwen Li, Chia-Yu Hsu, Sizhe Wang, Yezhou Yang, Anna K Liljedahl, Hyunho Lee, Chandi Witharana, <strong>Yili Yang</strong>, Brendan M Rogers, Samantha T Arundel, et al.</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2023</p>
+              </li>
+              <li>
+                <p><a href="https://ams.confex.com/ams/103ANNUAL/meetingapp.cgi/Paper/416364">The outsized influence of ponds on surface water variability and the carbon cycle in Alaska&#39;s boreal and tundra regions</a></p>
+                <p>Andrew Mullen, Jennifer D Watts, Brendan M Rogers, Mark L Carroll, Clayton D Elder, Jonas Noomah, Zachary Williams, Allison Bredder, Lila Rickenbaugh, Jordan A Caraballo-Vega, Eric Levenson, Sarah W Cooley, Stefano Potter, <strong>Yili Yang</strong>, Gregory Fiske, Charles E Miller, Susan M Natali</p>
+                <p class="fallback-meta">103rd AMS annual meeting, 2023</p>
+              </li>
+              <li>
+                <p><a href="https://cce-datasharing.gsfc.nasa.gov/conferences/absbyid/37/37/h/1">Permafrost Pathways: Connecting science, people, and policy for Arctic justice and global climate</a></p>
+                <p>Brendan Morris Rogers, Susan M Natali, John Holdren, Robin Bronen, Patricia Cochran, Helene Genet, Elchin Jafarov, Jennifer Dawn Watts, Rachael Treharne, Kyle Andreas Arndt, Anna-Maria Virkkala, <strong>Yili Yang</strong>, Melissa Shapiro, Brooke Woods, Greg Fiske, Trevor Smith, Stefano Potter, Patrick Murphy, Jacqueline Hung, Joshua Rady, Heidi Rodenhizer, Valeria Briones, Tiffany Windholz, Marco Montemayor, Jessica Howard</p>
+                <p class="fallback-meta">NASA above 9th science team meeting, 2023</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.1002/essoar.10507074.1">Fast segmentation of 4D microtomography volumes from core-flooding experiments in porous rock using convolutional neural network</a></p>
+                <p><strong>Yili Yang</strong>, Sohan Seth, Ian B Butler, Florian Fusseis</p>
+                <p class="fallback-meta">Preprint, ESS Open Archive, 2022</p>
+              </li>
+              <li>
+                <p>Mapping retrogressive thaw sumps (RTS) using transformer-based neural networks</p>
+                <p>Ridhima Singh, <strong>Yili Yang</strong>, Brendan M Rogers</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2022</p>
+              </li>
+              <li>
+                <p><a href="https://agu.confex.com/agu/fm22/meetingapp.cgi/Paper/1159514">Mapping Alaskan and Canadian wildfires using convolutional neural networks</a></p>
+                <p>Stefano Potter, Arden Llewellyn Burrell, Anna Talucci, <strong>Yili Yang</strong>, Brendan M Rogers</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2022</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.1016/j.epsl.2020.116679">Time-resolved grain-scale 3D imaging of hydrofracturing in halite layers induced by gypsum dehydration and pore fluid pressure buildup</a></p>
+                <p>S Marti, F Fusseis, IB Butler, C Schlepütz, F Marone, J Gilgannon, R Kilian, <strong>Yili Yang</strong></p>
+                <p class="fallback-meta">Earth and Planetary Science Letters, 2021</p>
+              </li>
+              <li>
+                <p><a href="https://doi.org/10.5194/egusphere-egu2020-9560">Chemical-mechanical-hydraulic coupling in deforming, dehydrating halite-gypsum rocks-implications for basal detachments in thin-skinned tectonics</a></p>
+                <p>Sina Marti, Florian Fusseis, Ian B Butler, Christian Schlepütz, Federica Marone Welford, James Gilgannon, Rüdiger Kilian, <strong>Yili Yang</strong></p>
+                <p class="fallback-meta">EGU general assembly conference abstracts, 2020</p>
+              </li>
+              <li>
+                <p><a href="https://events.interpore.org/event/12/contributions/1177/">Fluid displacement and trapping during two-phase steady-state flow in complex carbonate imaged by synchrotron x-ray microtomography</a></p>
+                <p><strong>Yili Yang</strong>, Ian Butler, Florian Fusseis, Rink Dijke, Sebastian Geiger, Xianghui Xiao</p>
+                <p class="fallback-meta">InterPore 2019 annual meeting, 2019</p>
+              </li>
+              <li>
+                <p>Immiscible fluid displacement and trapping during a drainage-imbibition cycle in porous carbonate rock imaged by synchrotron X-ray micro-tomography</p>
+                <p><strong>Yili Yang</strong>, Ian B Butler, Florian Fusseis, Rink Dijke, Sebastian Geiger, Xianghui Xiao</p>
+                <p class="fallback-meta">AGU fall meeting abstracts, 2018</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- ── Live Stats ─────────────────────────── -->
       <section class="section" id="stats-panel">
         <div class="container">
-          <div class="section-heading">Academic metrics</div>
+          <h2 class="section-heading">Academic metrics</h2>
           <p class="section-lede" id="stats-updated"></p>
           <div id="stats"></div>
         </div>
@@ -203,18 +494,27 @@
     </main>
 
     <!-- ── Logo Cloud ─────────────────────────────── -->
+    <!-- Experience: education and jobs with a `logo` in data/education.json and
+         data/experience.json. Collaborations: industry partners with a `logo` in
+         data/collaborations.json. Both via scripts/build-site-json.js. The name under each logo
+         is drawn by CSS from its aria-label (.logo-item::after). -->
     <section class="logo-cloud">
       <div class="container logo-cloud-grid">
         <div class="logo-cloud-group">
           <p class="logo-cloud-label">Experience</p>
-          <!-- Education and jobs with a `logo` in data/education.json and data/experience.json,
-               via data/site.json (js/modules/facts.js). -->
-          <div class="logo-cloud-items" id="logos-experience"></div>
+          <div class="logo-cloud-items" id="logos-experience">
+            <a class="logo-item" href="https://www.ed.ac.uk" target="_blank" rel="noopener noreferrer" aria-label="University of Edinburgh"><img src="assets/logos/edinburgh.png" alt="University of Edinburgh" class="logo-img" width="831" height="199" loading="lazy"></a>
+            <a class="logo-item" href="https://faculty.ai" target="_blank" rel="noopener noreferrer" aria-label="Faculty.ai"><img src="assets/logos/faculty-ai.png" alt="Faculty.ai" class="logo-img" width="2288" height="405" loading="lazy"></a>
+            <a class="logo-item" href="https://www.woodwellclimate.org" target="_blank" rel="noopener noreferrer" aria-label="Woodwell Climate Research Center"><img src="assets/logos/woodwell.png" alt="Woodwell Climate Research Center" class="logo-img" width="165" height="33" loading="lazy"></a>
+          </div>
         </div>
         <div class="logo-cloud-group">
           <p class="logo-cloud-label">Collaborations</p>
-          <!-- Industry partners with a `logo` in data/collaborations.json, via data/site.json. -->
-          <div class="logo-cloud-items" id="logos-collaborations"></div>
+          <div class="logo-cloud-items" id="logos-collaborations">
+            <a class="logo-item" href="https://www.petrobras.com.br" target="_blank" rel="noopener noreferrer" aria-label="Petrobras"><img src="assets/logos/petrobras.svg" alt="Petrobras" class="logo-img" width="216" height="43" loading="lazy"></a>
+            <a class="logo-item" href="https://www.google.com" target="_blank" rel="noopener noreferrer" aria-label="Google"><img src="https://cdn.simpleicons.org/google" alt="Google" class="logo-img" width="24" height="24" loading="lazy"></a>
+            <a class="logo-item" href="https://www.esri.com" target="_blank" rel="noopener noreferrer" aria-label="Esri"><img src="https://cdn.simpleicons.org/esri" alt="Esri" class="logo-img" width="24" height="24" loading="lazy"></a>
+          </div>
         </div>
       </div>
     </section>
@@ -222,6 +522,7 @@
     <footer class="site-footer">
       <div class="container site-footer-inner">
         <p>Yili Yang &middot; Geospatial AI &amp; climate science.</p>
+        <!-- js/modules/contact.js copies these links into the hero as icons. -->
         <div class="footer-links" id="contact">
           <a href="https://github.com/yi-li-yang" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/yiliyang" target="_blank" rel="noopener noreferrer">LinkedIn</a>

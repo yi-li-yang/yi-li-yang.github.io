@@ -150,6 +150,16 @@ export function loadData() {
   const initiatives = readJson('data/initiatives.json');
   const profile = readJson('data/profile.json');
 
+  // What the website shows beyond the CV facts, for the static page that
+  // scripts/render-site.js writes (index.html). The browser modules fetch the same files.
+  // Optional: the CV builds never read them, and a missing file leaves that part of the page
+  // to the browser. livability-atlas.json is ingest-written and may be absent in a checkout.
+  // A show_repo.json entry with `expand` names its own data file, which render-site.js reads.
+  const pillTags = readJsonIfExists('data/pill-tags.json');
+  const flagships = readJsonIfExists('data/flagships.json')?.flagships ?? [];
+  const showRepo = readJsonIfExists('data/show_repo.json')?.repos ?? [];
+  const atlas = readJsonIfExists('data/livability-atlas.json');
+
   return validateData({
     stats,
     service,
@@ -164,6 +174,10 @@ export function loadData() {
     talks,
     initiatives,
     profile,
+    pillTags,
+    flagships,
+    showRepo,
+    atlas,
   });
 }
 

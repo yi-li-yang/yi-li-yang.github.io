@@ -15,6 +15,7 @@
 import { enhanceCardRow } from './card-row.js';
 import { flipIn } from './flip.js';
 import { categoryOf } from './pub-category.js';
+import { dropFallback, showFallback } from './fallback.js';
 
 function escapeHtml(s) {
   return String(s ?? '')
@@ -150,6 +151,7 @@ export async function initPublications() {
     publishedGroup.append(publishedLabel, grid);
 
     container.append(chips, progressGroup, publishedGroup);
+    dropFallback('publications-grid');
     flipIn(container.querySelectorAll('.filter-chip-count, .pub-group-count'));
     const row = enhanceCardRow(grid, { kind: 'papers', label: 'Published papers' });
 
@@ -198,7 +200,8 @@ export async function initPublications() {
     fromHash();
   } catch (err) {
     console.error('Failed to load publications:', err);
-    container.innerHTML =
-      '<p style="color:var(--muted);padding:2rem 0">Publications temporarily unavailable.</p>';
+    // The page's own plain list of every paper (scripts/render-site.js) takes the place.
+    container.replaceChildren();
+    showFallback('publications-grid');
   }
 }

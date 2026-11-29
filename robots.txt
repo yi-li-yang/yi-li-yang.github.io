@@ -1,5 +1,25 @@
 # SOURCE — you own this file. Edit freely, by hand or by agent.
+#
+# GitHub Pages serves the whole repo, so this keeps search engines on the site itself and off
+# the files that only build it: job applications, notes, templates, scripts and tests, and the
+# profile file that holds a phone number. It is a request to crawlers, not access control:
+# each file stays reachable by its URL, and the repo is public on github.com.
+#
+# Never block /data/, /js/, /css/ or /assets/. Google draws the page with them, and a page it
+# cannot draw ranks as a page with nothing on it (test/site.test.js checks this).
 User-agent: *
-Allow: /
+Disallow: /applications/
+Disallow: /docs/
+Disallow: /cv/
+Disallow: /site/
+Disallow: /scripts/
+Disallow: /test/
+Disallow: /build/
+Disallow: /.claude/
+Disallow: /.github/
+Disallow: /CLAUDE.md
+Disallow: /README.md
+Disallow: /DESIGN.md
+Disallow: /data/profile.json
 
 Sitemap: https://yi-li-yang.github.io/sitemap.xml

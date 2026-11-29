@@ -3,8 +3,8 @@
   "_comment": [
     "Who Yili is and how to reach them: the CV headers and Links, the biosketch research",
     "scope, the cover-letter sender, and the profile ids that scripts/update-stats.js",
-    "fetches. The site's static contact links and meta description are hand-written in",
-    "index.html for crawlers; test/site.test.js fails when they drift from this file.",
+    "fetches. scripts/render-site.js writes the site's contact links, meta description and",
+    "structured data into index.html from this file. phone and workEmail never go on the site.",
     "Cited from an application as `profile.<key>`."
   ],
   "name": "Yili Yang",

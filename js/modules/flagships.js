@@ -20,6 +20,8 @@
 import { enhanceCardRow } from './card-row.js';
 import { flipIn } from './flip.js';
 import { mountMotion, cssTime } from './motion.js';
+import { fill, fillLoose } from './fill-tokens.js';
+import { dropFallback, showFallback } from './fallback.js';
 
 async function fetchJson(path) {
   const res = await fetch(path);
@@ -41,21 +43,6 @@ function external(href, label, className) {
   a.rel = 'noopener noreferrer';
   return a;
 }
-
-// Fills {source.key} tokens from `sources` (e.g. { atlas: {...} }). Returns null when a token
-// has no number, so the caller can leave that line out.
-function fill(text, sources) {
-  let missing = false;
-  const out = String(text).replace(/\{(\w+)\.(\w+)\}/g, (_, source, key) => {
-    const value = sources[source]?.[key];
-    if (typeof value !== 'number') { missing = true; return ''; }
-    return value.toLocaleString('en-GB');
-  });
-  return missing ? null : out;
-}
-
-// Body text reads fine without a missing number ("fetches public datasets"), so drop just the token.
-const fillLoose = (text, sources) => fill(text, sources) ?? String(text).replace(/\{\w+\.\w+\}\s?/g, '');
 
 function makeCard(item, sources) {
   const card = el('article', 'flagship-card');
@@ -229,6 +216,7 @@ export async function initFlagships() {
       drawers.push(makeDrawer(item, sources));
     }
     host.append(track, ...drawers);
+    dropFallback('flagships');
     flipIn(track.querySelectorAll('.flagship-stat dd'));
 
     enhanceCardRow(track, { kind: 'flagships', label: 'Featured projects' });
@@ -248,6 +236,8 @@ export async function initFlagships() {
     }));
   } catch (err) {
     console.error('Failed to load flagships:', err);
-    host.innerHTML = '<p style="color:var(--muted);padding:2rem 0">Featured projects temporarily unavailable.</p>';
+    // The page's own plain list of the same items (scripts/render-site.js) takes the place.
+    host.replaceChildren();
+    showFallback('flagships');
   }
 }

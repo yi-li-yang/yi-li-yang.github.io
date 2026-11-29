@@ -4,7 +4,7 @@ One body of facts in `data/` and `cv/publications.bib`. Three things derived fro
 
 | | Concern | Lives in | Produces |
 |---|---------|----------|----------|
-| ① | **Website** | `index.html`, `css/`, `js/`, `assets/` | the public site, served from the repo root |
+| ① | **Website** | `site/index.njk` → `index.html`, `css/`, `js/`, `assets/` | the public site, served from the repo root |
 | ② | **CV generator** | `cv/` (templates, `.tex` shells, fonts) | `assets/cv.pdf`, `assets/biosketch.pdf` |
 | ③ | **Tailored CVs** | `applications/` → `build/` | one CV + cover letter per job applied to |
 

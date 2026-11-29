@@ -22,6 +22,7 @@ render-og-card.js : data/* + site/og-card.njk ──→ assets/og-card.png, the 
 bib-to-json.js   : cv/publications.bib ──→ data/publications.json        (site)
 emit-metrics-tex : data/stats.json + bib ──→ cv/**/generated/metrics.tex (CV numbers)
 render-cv.js     : data/* + templates/*.njk ──→ cv/**/generated/*.tex    (CV bodies)
+render-site.js   : data/* + site/index.njk ──→ index.html               (the site's page)
 latexmk (CI only): cv/**/*.tex ──→ assets/cv.pdf, assets/biosketch.pdf
 tectonic (local) : cv/**/*.tex ──→ build/preview/*.pdf                  (a preview, never of record)
 ```
@@ -37,6 +38,7 @@ node scripts/update-stats.js      # refresh metrics (network) — optional; rend
 node scripts/bib-to-json.js       # publications.bib → data/publications.json
 node scripts/emit-metrics-tex.js  # → cv/**/generated/metrics.tex
 node scripts/render-cv.js         # → cv/**/generated/*.tex (all prose blocks)
+npm run site                      # site/index.njk + data/ → index.html (the page; also in `npm run build`)
 
 # job applications (Phase D) — see docs/APPLICATIONS.md
 npm run verify:app -- <slug>          # firewall: every claim must cite a source
@@ -60,7 +62,14 @@ else. Tectonic is XeTeX-based, so the biosketch — which CI builds with pdfLaTe
 missing-character warnings locally that CI never sees. That is engine noise, not a regression.
 
 Preview the site with the existing Live Server config (`.vscode/settings.json`, port 5501) or
-any static server — it just fetches `data/*.json`.
+any static server — it just fetches `data/*.json`. `index.html` is rendered from
+`site/index.njk`, so after editing the template (or any `data/` file the page prints) run
+`npm run site` first. Commit the rendered `index.html` only in a pull request that changes the
+template itself; otherwise CI on main regenerates it, as it does the other derived files.
+
+To see what a crawler without JavaScript reads, open the page in a frame with scripts off, or
+strip the tags from `index.html`: every section JavaScript draws has a plain copy
+(`data-fallback-for`) beside its container, and `test/site.test.js` checks what it holds.
 
 ---
 

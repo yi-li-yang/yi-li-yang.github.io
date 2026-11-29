@@ -8,11 +8,10 @@ import { initFlagships } from './modules/flagships.js';
 import { initNav } from './modules/nav.js';
 import { initLinks } from './modules/links.js';
 import { initContact } from './modules/contact.js';
-import { initSeo } from './modules/seo.js';
-import { initFacts } from './modules/facts.js';
 
+// The job title, the logo walls, the contact links and the structured data for search engines
+// are in index.html already (scripts/render-site.js), so no module draws them.
 document.addEventListener('DOMContentLoaded', () => {
-  initFacts();
   initLinks();
   initNav();
   initContact();
@@ -22,5 +21,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initTools();
   initPublications();
   initFlagships();
-  initSeo();
 });

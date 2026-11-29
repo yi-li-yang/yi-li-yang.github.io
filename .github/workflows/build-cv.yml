@@ -1,7 +1,7 @@
 name: Build CV
 
-# Regenerates the derived layer (publications.json, metrics.tex, experience.tex) and
-# compiles both PDFs whenever a source of truth changes. This is the PURE/offline render
+# Regenerates the derived layer (publications.json, metrics.tex, experience.tex, the site's
+# index.html) and compiles both PDFs whenever a source of truth changes. This is the PURE/offline render
 # arm of the SSOT pipeline — it makes no network calls; it only reads files already on disk
 # (data/* written by Update Stats, cv/publications.bib + data/experience.json hand-curated).
 #
@@ -20,6 +20,14 @@ on:
       - 'scripts/emit-metrics-tex.js'
       - 'scripts/bib-to-json.js'
       - 'scripts/build-site-json.js'
+      - 'scripts/render-site.js'
+      # The website's page template, the two browser modules render-site.js shares, and the
+      # share card, whose size and alt text the page's og:image tags print.
+      - 'site/**'
+      - 'js/modules/pub-category.js'
+      - 'js/modules/fill-tokens.js'
+      - 'scripts/render-og-card.js'
+      - 'assets/og-card.png'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/build-cv.yml'
@@ -97,7 +105,7 @@ jobs:
           # cv/onepage/generated now holds a partial per prose block (tagline, skills,
           # publications, awards, collaborations) alongside experience/metrics. Tailored
           # app-*/ subdirectories are gitignored and never land here.
-          git add data/publications.json data/site.json \
+          git add index.html data/publications.json data/site.json \
                   cv/onepage/generated cv/biosketch/generated \
                   assets/cv.pdf assets/biosketch.pdf
           # [skip ci] so this automated commit does not retrigger this workflow.

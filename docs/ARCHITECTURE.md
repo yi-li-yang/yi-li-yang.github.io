@@ -30,7 +30,8 @@ Every fact has an owner (who may write it). Partition storage by owner:
 | You (web cards) | hand | `data/pill-tags.json`, `data/show_repo.json` | you only |
 | You (publications) | curated; APIs *propose* | `cv/publications.bib` | you only |
 | You (CV facts) | hand | `data/experience.json`, `education.json`, `mentorship.json`, `talks.json`, `initiatives.json`, `profile.json`, `awards.json`, `service.json`, … (the `.tex` shells hold layout only) | you only |
-| Derived | pure render | `cv/**/generated/*`, `data/publications.json`, `data/site.json`, `assets/*.pdf` | scripts only |
+| You (the page layout) | hand | `site/index.njk` | you only |
+| Derived | pure render | `index.html`, `cv/**/generated/*`, `data/publications.json`, `data/site.json`, `assets/*.pdf` | scripts only |
 | Each project repo (its `docs/preview.webp`) | ingest | `assets/previews/*`, `data/previews.json` | `scripts/fetch-previews.js` only |
 | The two Featured apps, live (the Earth Engine map, the Livability Atlas) | capture, run by hand | `assets/showcase/rts-zoom/*`, `assets/showcase/atlas-presets/*`, `assets/showcase/featured-record.json` | `scripts/capture-featured.js` only |
 | Derived (needs a browser) | render, run by hand | `assets/og-card.png` (the share card) | `scripts/render-og-card.js` only |

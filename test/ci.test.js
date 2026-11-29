@@ -18,4 +18,13 @@ test('build-cv.yml triggers on every script that npm run build runs', () => {
   for (const s of scripts) {
     assert.ok(paths.includes(s), `${s} is missing from build-cv.yml paths`);
   }
+  // render-site.js also reads the page template, two browser modules and the share card.
+  for (const p of ['site/**', 'js/modules/pub-category.js', 'js/modules/fill-tokens.js',
+    'scripts/render-og-card.js', 'assets/og-card.png']) {
+    assert.ok(paths.includes(p), `${p} is missing from build-cv.yml paths`);
+  }
+});
+
+test('build-cv.yml commits the rendered page with the other derived files', () => {
+  assert.match(read('.github/workflows/build-cv.yml'), /git add index\.html /);
 });

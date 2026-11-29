@@ -19,21 +19,31 @@ import { dirname, join } from 'node:path';
 import { ROOT } from './data.js';
 import { untex } from './text.js';
 
+const TAGS = {
+  variableStart: '<<',
+  variableEnd: '>>',
+  blockStart: '<%',
+  blockEnd: '%>',
+  commentStart: '<#',
+  commentEnd: '#>',
+};
+
 export const env = new nunjucks.Environment(
   new nunjucks.FileSystemLoader(join(ROOT, 'cv', 'templates')),
   {
     autoescape: false, // LaTeX output, not HTML — never HTML-escape
     trimBlocks: true, // drop the newline right after a <% ... %> tag
     lstripBlocks: true, // drop leading whitespace before a line-leading <% ... %>
-    tags: {
-      variableStart: '<<',
-      variableEnd: '>>',
-      blockStart: '<%',
-      blockEnd: '%>',
-      commentStart: '<#',
-      commentEnd: '#>',
-    },
+    tags: TAGS,
   },
+);
+
+// The website's page, site/index.njk, renders through its own environment: the same tags, so
+// one syntax covers every template in the repo, but HTML output, so every value is escaped
+// unless the template marks it `| safe`. scripts/render-site.js is its only user.
+export const htmlEnv = new nunjucks.Environment(
+  new nunjucks.FileSystemLoader(join(ROOT, 'site')),
+  { autoescape: true, trimBlocks: true, lstripBlocks: true, tags: TAGS },
 );
 
 // Escape text that arrives from a source which is NOT LaTeX — publication titles and venues

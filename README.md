@@ -14,7 +14,7 @@ it was read from the data layer, not retyped into a `.tex` file.
 ## The three concerns
 
 ```text
-① WEBSITE          index.html  css/  js/  assets/        served from the repo root
+① WEBSITE          site/ → index.html  css/  js/  assets/   served from the repo root
 ② CV GENERATOR     cv/  ← templates, .tex shells, fonts   two PDFs from the same facts
 ③ TAILORED CVs     applications/  → build/               one per job, cited and checked
 

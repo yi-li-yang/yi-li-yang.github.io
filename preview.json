@@ -3,7 +3,7 @@
   "url": "http://localhost:5512/",
   "data": "public",
   "dataNote": "Everything in the frame is Yili's own public profile as the live site shows it: his name, job title, expertise tags and two published map projects with their published figures. It holds no data about anyone else and nothing private.",
-  "watch": ["index.html", "css/", "js/", "assets/showcase/", "data/flagships.json", "data/pill-tags.json"],
+  "watch": ["index.html", "site/", "css/", "js/", "assets/showcase/", "data/flagships.json", "data/pill-tags.json"],
   "start": {
     "command": "npx --yes http-server@14.1.1 -p 5512 -c-1 --silent",
     "waitUrl": "http://localhost:5512/",

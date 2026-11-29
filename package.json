@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/bib-to-json.js && node scripts/emit-metrics-tex.js && node scripts/render-cv.js && node scripts/build-site-json.js",
+    "build": "node scripts/bib-to-json.js && node scripts/emit-metrics-tex.js && node scripts/render-cv.js && node scripts/build-site-json.js && node scripts/render-site.js",
     "apps": "node scripts/apps.js",
     "tailor": "node scripts/tailor.js",
     "app:status": "node scripts/app-status.js",
@@ -21,6 +21,7 @@
     "bib": "node scripts/bib-to-json.js",
     "metrics": "node scripts/emit-metrics-tex.js",
     "render": "node scripts/render-cv.js",
+    "site": "node scripts/render-site.js",
     "ingest:skills": "node scripts/fetch-skills.js",
     "ingest:atlas": "node scripts/fetch-atlas.js",
     "ingest:previews": "node scripts/fetch-previews.js",

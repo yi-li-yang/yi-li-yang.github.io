@@ -25,9 +25,15 @@ derive from one set of facts. The CV's numbers stop being hand-typed; logging ha
 ## ⚠️ Ground truth about the ACTUAL stack (read before doing anything)
 
 The real, implemented site is **vanilla**:
-- `index.html` at root, `css/visual-preference/{fonts,tokens}.css` (Yili's visual system, copied
+- `index.html` at root is **DERIVED**: `scripts/render-site.js` renders it from `site/index.njk`
+  (the file you edit) and `data/`, as the last step of `npm run build`. It carries, in plain HTML,
+  what search engines and AI crawlers need without running JavaScript: the head tags, a
+  schema.org ProfilePage/Person, the job title, logos, contact links, and a plain copy of each
+  JS-drawn section (`data-fallback-for`, see `js/modules/fallback.js`). After editing the
+  template, run `npm run build` (or `npm run site`) before you preview,
+- `css/visual-preference/{fonts,tokens}.css` (Yili's visual system, copied
   at a stated version — never edit) + `css/variables.css` + `base.css` + `components.css`,
-- ES modules: `js/main.js` → `js/modules/{nav,links,contact,stats,flagships,thoughts,skills,tools,publications,seo}.js`,
+- ES modules: `js/main.js` → `js/modules/{nav,links,contact,stats,flagships,thoughts,skills,tools,publications}.js`,
   plus `card-row.js`, the sideways card row that `flagships`, `thoughts` and `publications` share,
   `flip.js`, which flips every number in the first time it scrolls into view,
   and `motion.js` with `motion-timeline.js`, which move each Featured image through a stack of
@@ -113,7 +119,9 @@ from data, not a literal).
 
 ```
 yi-li-yang.github.io/                 CURRENT (keep)
+├── site/index.njk                    the page template (SOURCE) -> index.html (DERIVED, `npm run build`)
 ├── index.html  css/  js/modules/     vanilla site
+├── robots.txt                        keeps crawlers off applications/, docs/, cv/, … (never data/ js/ css/ assets/)
 ├── data/ stats.json claude-skills.json livability-atlas.json previews.json  (script-written)
 │         pill-tags.json show_repo.json flagships.json          (hand-written)
 │         education.json mentorship.json talks.json initiatives.json profile.json
@@ -190,7 +198,8 @@ The ingest arm ("fetch metrics") is **already done** — do not rebuild it.
 **Ownership is declared in each file's first line, not in a list here.** Every file opens with
 `SOURCE` (you own it — edit freely, by hand or by agent) or `DERIVED` (the build owns it — never
 edit, by hand *or* by agent; the next build reverts you, and derived markers name the command that
-regenerates them). `grep -rl DERIVED data/ cv/ scripts/` enumerates the untouchable set.
+regenerates them). `grep -rl DERIVED index.html data/ cv/ scripts/` enumerates the untouchable set (index.html
+carries its marker on line 2, after the doctype).
 
 A list in this file would rot the first time something moved; the marker travels with the file.
 

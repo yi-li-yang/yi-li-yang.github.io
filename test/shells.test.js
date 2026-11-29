@@ -45,8 +45,10 @@ for (const shell of SHELLS) {
 // out with CRLF, so without a rule in .gitattributes the same data renders differently there
 // than in CI.
 test('templates are checked out with LF line endings', () => {
-  for (const name of readdirSync(join(ROOT, 'cv/templates'))) {
-    assert.ok(!read(`cv/templates/${name}`).includes('\r'), `cv/templates/${name} has CRLF; see .gitattributes`);
+  for (const dir of ['cv/templates', 'site']) {
+    for (const name of readdirSync(join(ROOT, dir)).filter((n) => n.endsWith('.njk'))) {
+      assert.ok(!read(`${dir}/${name}`).includes('\r'), `${dir}/${name} has CRLF; see .gitattributes`);
+    }
   }
 });
 
