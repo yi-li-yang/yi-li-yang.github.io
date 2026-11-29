@@ -26,6 +26,7 @@
     "ingest:previews": "node scripts/fetch-previews.js",
     "capture:featured": "node scripts/capture-featured.js",
     "featured:status": "node scripts/capture-featured.js --status",
+    "og-card": "node scripts/render-og-card.js",
     "test": "node --test"
   },
   "dependencies": {
