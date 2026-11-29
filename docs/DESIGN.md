@@ -23,7 +23,7 @@ moved to the system.
 
 No colour, size or font is typed in the site's own CSS or JS: they use `var(--ink)`,
 `var(--lichen)`, `var(--space-4)` and so on. The exceptions are the two `theme-color` meta tags in
-`index.html`, which cannot read CSS.
+`site/index.njk` (rendered into `index.html`), which cannot read CSS.
 
 ## What the system decided
 

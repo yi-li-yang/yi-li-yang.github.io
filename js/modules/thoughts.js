@@ -17,6 +17,7 @@
 import { enhanceCardRow } from './card-row.js';
 import { loadPreviews } from './previews.js';
 import { flipIn } from './flip.js';
+import { dropFallback, showFallback } from './fallback.js';
 
 const DETAIL_ID = 'atlas-pop';
 const HOVER_OPEN_MS = 120;
@@ -530,6 +531,7 @@ export async function initThoughts() {
       frag.appendChild(block);
     }
     container.appendChild(frag);
+    dropFallback('thoughts-grid');
     flipIn(container.querySelectorAll('.atlas-count, .atlas-group-count'));
 
     // The rows are made once the tracks are in the page, so they can measure themselves. A
@@ -586,6 +588,8 @@ export async function initThoughts() {
     });
   } catch (err) {
     console.error('Failed to load thoughts:', err);
-    container.innerHTML = '<p style="color:var(--muted);padding:2rem 0">Projects temporarily unavailable.</p>';
+    // The page's own plain list of the projects (scripts/render-site.js) takes the place.
+    container.replaceChildren();
+    showFallback('thoughts-grid');
   }
 }

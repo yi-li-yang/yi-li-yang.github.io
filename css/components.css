@@ -2104,53 +2104,55 @@
 /* ── Load placeholders ───────────────────────── */
 /* Sections filled by JS hold roughly their finished height while their data loads, so the
    page doesn't jump as each one arrives, and a deep link (#publications, #projects/…) lands
-   where it was aimed. :empty stops matching the moment a module appends anything, error
-   messages included, so no JS is involved. Heights are measured renders, rounded down. */
-#flagships:empty,
-#capabilities-skills:empty,
-#lang-chart-skills:empty,
-#thoughts-grid:empty,
-#publications-grid:empty,
-#stats:empty {
+   where it was aimed. :empty stops matching the moment a module appends anything, so the placeholder needs no
+   code of its own. Heights are measured renders, rounded down. Only under .js (set by the inline script
+   in <head>): without JavaScript nothing will fill these boxes, and the plain copies that
+   index.html carries beside them (js/modules/fallback.js) are what the reader sees. */
+.js #flagships:empty,
+.js #capabilities-skills:empty,
+.js #lang-chart-skills:empty,
+.js #thoughts-grid:empty,
+.js #publications-grid:empty,
+.js #stats:empty {
   border-radius: 0;
   background: transparent;
 }
 
-#flagships:empty           { min-height: 770px; }
-#capabilities-skills:empty { min-height: 300px; }
-#lang-chart-skills:empty   { min-height: 290px; }
-#thoughts-grid:empty       { min-height: 650px; }
-#publications-grid:empty   { min-height: 640px; }
-#stats:empty               { min-height: 240px; }
+.js #flagships:empty           { min-height: 770px; }
+.js #capabilities-skills:empty { min-height: 300px; }
+.js #lang-chart-skills:empty   { min-height: 290px; }
+.js #thoughts-grid:empty       { min-height: 650px; }
+.js #publications-grid:empty   { min-height: 640px; }
+.js #stats:empty               { min-height: 240px; }
 
 @media (max-width: 1200px) {
-  #flagships:empty           { min-height: 730px; }
-  #publications-grid:empty   { min-height: 660px; }
+  .js #flagships:empty           { min-height: 730px; }
+  .js #publications-grid:empty   { min-height: 660px; }
 }
 
 @media (max-width: 900px) {
-  #flagships:empty           { min-height: 770px; }
-  #capabilities-skills:empty { min-height: 845px; }
-  #lang-chart-skills:empty   { min-height: 320px; }
-  #publications-grid:empty   { min-height: 700px; }
-  #stats:empty               { min-height: 280px; }
-  .pill-cluster:empty        { min-height: 25px; }
+  .js #flagships:empty           { min-height: 770px; }
+  .js #capabilities-skills:empty { min-height: 845px; }
+  .js #lang-chart-skills:empty   { min-height: 320px; }
+  .js #publications-grid:empty   { min-height: 700px; }
+  .js #stats:empty               { min-height: 280px; }
+  .js .pill-cluster:empty        { min-height: 25px; }
 }
 
 @media (max-width: 600px) {
-  #flagships:empty           { min-height: 670px; }
-  #lang-chart-skills:empty   { min-height: 380px; }
-  #thoughts-grid:empty       { min-height: 580px; }
-  #publications-grid:empty   { min-height: 870px; }
-  #stats:empty               { min-height: 515px; }
-  #stats-updated:empty       { min-height: 3em; }
+  .js #flagships:empty           { min-height: 670px; }
+  .js #lang-chart-skills:empty   { min-height: 380px; }
+  .js #thoughts-grid:empty       { min-height: 580px; }
+  .js #publications-grid:empty   { min-height: 870px; }
+  .js #stats:empty               { min-height: 515px; }
+  .js #stats-updated:empty       { min-height: 3em; }
 }
 
 @media (max-width: 480px) {
-  #flagships:empty           { min-height: 730px; }
-  #lang-chart-skills:empty   { min-height: 640px; }
-  #publications-grid:empty   { min-height: 1030px; }
-  #stats:empty               { min-height: 515px; }
+  .js #flagships:empty           { min-height: 730px; }
+  .js #lang-chart-skills:empty   { min-height: 640px; }
+  .js #publications-grid:empty   { min-height: 1030px; }
+  .js #stats:empty               { min-height: 515px; }
 }
 
 /* ── Language Chart Tooltip ──────────────────── */

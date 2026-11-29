@@ -2,8 +2,9 @@
 // js/modules/contact.js
 //
 // A row of contact icons in the hero, built by cloning the footer's #contact links. The footer
-// stays the one hand-written list of addresses (and works without JS); this only re-presents
-// it higher up, so no URL is typed twice. Icons are inline Simple Icons paths (CC0) and follow
+// is the page's one list of addresses, written into index.html from data/profile.json by
+// scripts/render-site.js (so it works without JS); this only re-presents it higher up, so no
+// URL is built twice. Icons are inline Simple Icons paths (CC0) and follow
 // currentColor; LinkedIn's comes from simple-icons v8, the last release that shipped it.
 
 const ICONS = {

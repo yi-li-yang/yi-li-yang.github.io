@@ -13,7 +13,7 @@
 // screen, and each row of logos lights up as it scrolls through the band.
 //
 // Each logo is drawn twice: in ink (how it rests) and, over it, in its own colours with
-// opacity --lit (0 to 1). A mark whose own colour is black (data-mono in index.html) lights up
+// opacity --lit (0 to 1). A mark whose own colour is black (data-mono in site/index.njk) lights up
 // in ink instead, because black would vanish on the dark ground. Without this script, a logo
 // takes its colours on hover only, as before (css/components.css).
 

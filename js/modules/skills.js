@@ -1,5 +1,6 @@
 // SOURCE — you own this file. Edit freely, by hand or by agent.
 import { flipIn } from './flip.js';
+import { dropFallback, showFallback } from './fallback.js';
 
 // Languages are groups, so they take the visual system's group colours, in order of size:
 // Earth 6 for up to six languages, Earth 8 for seven or eight. The values are custom
@@ -101,11 +102,30 @@ async function fetchPillTags() {
   }
 }
 
+// Each part of the page that pill-tags.json fills: the container, its list, how it is drawn.
+const PILL_PARTS = [
+  ['hero-pills-geoscience', (d) => d.hero?.geoscience, renderPillCluster],
+  ['hero-pills-data-science', (d) => d.hero?.dataScience, renderPillCluster],
+  ['capabilities-skills', (d) => d.skillSections, renderPillCategories],
+];
+
+// A part with no list, or one that fails to draw, shows the page's plain copy instead
+// (scripts/render-site.js), so the hero never loses its pills.
 function renderPillTags(tagData) {
-  if (!tagData) return;
-  renderPillCluster(document.getElementById('hero-pills-geoscience'), tagData.hero?.geoscience);
-  renderPillCluster(document.getElementById('hero-pills-data-science'), tagData.hero?.dataScience);
-  renderPillCategories(document.getElementById('capabilities-skills'), tagData.skillSections);
+  for (const [id, pick, render] of PILL_PARTS) {
+    const container = document.getElementById(id);
+    const items = tagData ? pick(tagData) : null;
+    if (!container) continue;
+    try {
+      if (!Array.isArray(items)) throw new Error(`no list for #${id}`);
+      render(container, items);
+      dropFallback(id);
+    } catch (err) {
+      console.warn('Pills not drawn:', err.message);
+      container.replaceChildren();
+      showFallback(id);
+    }
+  }
 }
 
 function normalizeLangs(languages) {
@@ -211,14 +231,12 @@ function renderInteractiveLangChart(container, languages) {
 export async function initSkills() {
   const githubEl = document.getElementById('github-stats');
   const langEl   = document.getElementById('lang-chart-skills');
-  const pillEl   = document.getElementById('capabilities-skills');
-  if (!githubEl && !langEl && !pillEl) return;
+  // The pills need only pill-tags.json, so they render whatever happens to the stats below.
+  fetchPillTags().then(renderPillTags);
+  if (!githubEl && !langEl) return;
 
   try {
-    const [statsRes, pillData] = await Promise.all([
-      fetch('data/stats.json'),
-      fetchPillTags()
-    ]);
+    const statsRes = await fetch('data/stats.json');
 
     if (statsRes.ok) {
       const { profiles, github } = await statsRes.json();
@@ -257,8 +275,6 @@ export async function initSkills() {
     } else {
       console.warn(`Stats fetch failed: ${statsRes.status}`);
     }
-
-    renderPillTags(pillData);
   } catch (err) {
     console.error('Failed to load skills data:', err);
   }

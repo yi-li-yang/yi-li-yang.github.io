@@ -361,3 +361,39 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Plain copies for crawlers ───────────────── */
+/* index.html carries a plain copy of each section that JavaScript draws, written at build time
+   (scripts/render-site.js), for search engines and AI crawlers that run no JavaScript. With
+   JavaScript on, the copy is hidden from the first paint (the inline script in <head> adds
+   .js), then js/modules/fallback.js removes it, or shows it if the section could not render. */
+.js [data-fallback-for]:not(.is-shown) {
+  display: none;
+}
+
+.fallback {
+  max-width: var(--measure);
+  color: var(--ink);
+}
+
+.fallback h3 {
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.fallback h3:first-child {
+  margin-top: 0;
+}
+
+.fallback ul {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.fallback article + article {
+  margin-top: var(--space-6);
+}
+
+.fallback-meta {
+  color: var(--muted);
+}
