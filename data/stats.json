@@ -15,59 +15,59 @@
   },
   "github": {
     "repos": 27,
-    "commits": 1201,
+    "commits": 1508,
     "languages": [
       {
         "name": "Jupyter Notebook",
         "bytes": 58880512,
-        "percent": 92.9
+        "percent": 90
       },
       {
         "name": "Python",
-        "bytes": 1632817,
+        "bytes": 1838597,
+        "percent": 2.8
+      },
+      {
+        "name": "JavaScript",
+        "bytes": 1729841,
         "percent": 2.6
       },
       {
         "name": "HTML",
-        "bytes": 1316697,
-        "percent": 2.1
+        "bytes": 1331333,
+        "percent": 2
       },
       {
         "name": "TeX",
-        "bytes": 837464,
+        "bytes": 849101,
         "percent": 1.3
       },
       {
         "name": "TypeScript",
-        "bytes": 404208,
-        "percent": 0.6
-      },
-      {
-        "name": "JavaScript",
-        "bytes": 196013,
-        "percent": 0.3
+        "bytes": 538457,
+        "percent": 0.8
       },
       {
         "name": "CSS",
-        "bytes": 66858,
-        "percent": 0.1
+        "bytes": 107172,
+        "percent": 0.2
       },
       {
         "name": "Rust",
-        "bytes": 55141,
+        "bytes": 67477,
         "percent": 0.1
       },
       {
         "name": "Other",
-        "bytes": 20563,
-        "percent": 0
+        "bytes": 103649,
+        "percent": 0.2
       }
     ]
   },
   "scholar": {
-    "citations": 315,
+    "citations": 331,
     "hIndex": 8,
     "i10Index": 7
   },
-  "lastUpdated": "2026-11-01T03:11:38.661Z"
+  "lastUpdated": "2026-12-01T12:59:30.992Z"
 }
