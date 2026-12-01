@@ -17,7 +17,19 @@ import {
   resolveStatsPath,
 } from './data.js';
 import { derivedFacts } from './derive.js';
-import { educationView } from './cv-jobs.js';
+import { educationView, awardsView } from './cv-jobs.js';
+
+// The award as the provenance report shows it beside a sentence: the title, the amount and what
+// it is held as, and your part if you were not the PI. A sentence that cites it cannot read
+// "PI" or "cash" out of a source that says neither.
+function awardCitation(award) {
+  const [a] = awardsView([award]);
+  return [
+    `${a.title}: ${a.project} (${a.period})`,
+    ...(a.role ? [a.role] : []),
+    `$${a.amountText}${a.inKindText}`,
+  ].join(', ');
+}
 
 const DOTTED = ['stats', 'service', 'profile', 'derived'];
 
@@ -67,7 +79,7 @@ export function makeResolver(data, { jobText = null } = {}) {
       }
       case 'award': {
         const a = awardById.get(arg);
-        return a ? { text: `${a.title}: ${a.project} (${a.period})`, kind: 'award' } : null;
+        return a ? { text: awardCitation(a), kind: 'award' } : null;
       }
       case 'collab': {
         const c = collabById.get(arg);

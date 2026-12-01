@@ -91,6 +91,39 @@ test('one-pager prints each award with its own amount, not the total', () => {
   assert.ok(!tex.includes('\\funding'), 'never the total macro');
 });
 
+// An award held as credits, by someone who is not its PI, must say so on both CVs. A cash award
+// with no role prints as it always did.
+const credits = {
+  id: 'c', title: 'Credit Grant', location: 'Somewhere', org: 'Funder', role: 'Collaborator',
+  amount: { value: 70000, currency: 'USD', inKind: 'Cloud credits' },
+  period: '2026', project: 'The Project', objectives: 'Cloud use.',
+};
+const withCredits = { ...data, awards: { awards: [...data.awards.awards.filter((a) => !a.amount?.inKind), credits] } };
+const renderWith = (d, suffix) => {
+  const job = canonicalJobs(d).find((j) => j.out.endsWith(suffix));
+  return env.render(job.template, job.context);
+};
+
+test('one-pager says an award is in-kind and names your role, and only then', () => {
+  const lines = renderWith(withCredits, 'onepage/generated/awards.tex').split('\n');
+  assert.ok(lines.includes('\\$70,000 in Cloud credits | 2026 | Collaborator | The Project'), 'the credits line');
+  assert.ok(lines.some((l) => l.startsWith('\\$99,749 | 2025-2026 | A Generic')), 'the cash award is unchanged');
+});
+
+test('biosketch funding says an award is in-kind and names your role, and only then', () => {
+  const tex = renderWith(withCredits, 'biosketch/generated/funding.tex');
+  assert.match(tex, /Credit Grant: The Project, Funder, \\\$70,000 in Cloud credits\n\nRole: Collaborator\n\nOverall Objectives: Cloud use\./);
+  assert.equal((tex.match(/^Role:/gm) ?? []).length, 1, 'only the award with a role prints one');
+  assert.match(tex, /Woodwell Climate Research Center, \\\$99,749\n\nOverall Objectives: This project/);
+});
+
+test('the real data lists the Google.org credits after the cash award, with the role', () => {
+  const tex = render('onepage/generated/awards.tex');
+  assert.ok(tex.indexOf('Funding for Climate Solutions') < tex.indexOf('Google.org Cloud Credits'));
+  assert.ok(tex.includes('\\$70,000 in Google Cloud Platform credits | 2026 | Collaborator |'));
+  assert.match(render('biosketch/generated/funding.tex'), /Role: Collaborator/);
+});
+
 test('a tailored build covers every partial the one-pager inputs', () => {
   const covered = new Set([...TAILORED_BLOCKS, ...SHARED_BLOCKS, 'metrics']);
   for (const [, name] of read('cv/onepage/ONE-PAGE.tex').matchAll(/\\input\{generated\/([\w-]+)\.tex\}/g)) {

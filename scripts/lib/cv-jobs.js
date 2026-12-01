@@ -35,10 +35,12 @@ export function educationView(education) {
 
 // Each award with its OWN amount, ready to print. The one-pager and the biosketch both use
 // it, so neither can print the funding total (the \funding macro) beside a single award.
+// `inKindText` follows the amount (" in Google Cloud Platform credits"); it is empty for cash.
 export function awardsView(awards) {
   return (awards ?? []).map((a) => ({
     ...a,
     amountText: (a.amount?.value ?? 0).toLocaleString('en-US'),
+    inKindText: a.amount?.inKind ? ` in ${a.amount.inKind}` : '',
   }));
 }
 

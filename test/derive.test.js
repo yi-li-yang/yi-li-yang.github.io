@@ -9,6 +9,7 @@ import {
   menteeCount,
   talkCounts,
   fundingDisplay,
+  compactAmount,
   derivedFacts,
   validateMentorship,
   validateTalks,
@@ -35,9 +36,50 @@ test('real data: the counts the CV and the site print', () => {
   assert.equal(f.conferenceEvents, 15);
   assert.equal(f.conferences, undefined, 'the abstract count is \\conferences; this one is conferenceEvents');
   assert.equal(f.invitedCount, 7);
-  assert.equal(f.fundingTotal, 99749);
-  assert.equal(f.fundingDisplay, '~$100K');
+  // FCS $99,749 in cash, plus $70,000 of Google Cloud credits that the total counts too.
+  assert.equal(f.fundingTotal, 169749);
+  assert.equal(f.fundingDisplay, '~$170K');
+  assert.equal(f.fundingCash, 99749);
+  assert.equal(f.fundingInKind, 70000);
   assert.equal(talkCounts(data.talks).occurrences, 20);
+});
+
+const award = (id, amount) => ({ id, ...(amount && { amount: { currency: 'USD', ...amount } }) });
+
+test('the funding total counts every award; the split keeps cash apart from in-kind', () => {
+  const awards = {
+    awards: [
+      award('cash', { value: 100000 }),
+      award('credits', { value: 70000, inKind: 'Cloud credits' }),
+      award('no-amount'),
+    ],
+  };
+  const f = derivedFacts({ ...loadData(), awards });
+  assert.equal(f.fundingTotal, 170000);
+  assert.equal(f.fundingCash, 100000);
+  assert.equal(f.fundingInKind, 70000);
+});
+
+test('with no in-kind award the in-kind sum is 0 and the total is all cash', () => {
+  const f = derivedFacts({ ...loadData(), awards: { awards: [award('cash', { value: 5000 })] } });
+  assert.deepEqual([f.fundingTotal, f.fundingCash, f.fundingInKind], [5000, 5000, 0]);
+});
+
+test('compactAmount writes "$70K", and adds "~" only when rounding changed the value', () => {
+  assert.equal(compactAmount(70000), '$70K');
+  assert.equal(compactAmount(72500), '~$73K');
+  assert.equal(compactAmount(2000000), '$2M');
+  assert.equal(compactAmount(1250000), '~$1.3M');
+  assert.equal(compactAmount(0), null);
+});
+
+test('inKind and role, when present, must be non-empty text', () => {
+  const ok = { id: 'x', amount: { value: 1, currency: 'USD', inKind: 'credits' }, role: 'Collaborator' };
+  assert.doesNotThrow(() => validateAwards({ awards: [ok] }));
+  assert.throws(() => validateAwards({ awards: [{ ...ok, amount: { ...ok.amount, inKind: '' } }] }), /"x".*inKind/);
+  assert.throws(() => validateAwards({ awards: [{ ...ok, amount: { ...ok.amount, inKind: 5 } }] }), /"x".*inKind/);
+  assert.throws(() => validateAwards({ awards: [{ ...ok, amount: { ...ok.amount, inKindShort: ' ' } }] }), /"x".*inKindShort/);
+  assert.throws(() => validateAwards({ awards: [{ ...ok, role: '' }] }), /"x".*role/);
 });
 
 test('a person mentored on two projects counts once', () => {

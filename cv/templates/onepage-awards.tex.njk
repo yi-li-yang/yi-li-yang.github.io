@@ -1,11 +1,13 @@
 <# SOURCE — you own this file. Edit freely, by hand or by agent. #>
 <# Awards & Grants for the one-pager, from data/awards.json. Each award prints its OWN amount
    (`amountText`, from `amount.value`); the funding total (\funding) belongs to summaries, never
-   to a single award. #>
+   to a single award. An in-kind award says what it is held as (`inKindText`), and an award with
+   a `role` names it between the year and the project, so credits are not read as cash nor a
+   collaborator as the PI. #>
 <% for a in awards %>
 \subsection{<< a.title >>}
 \location{<< a.location >>}
 
-\$<< a.amountText >> | << a.period >> | << a.project >>
+\$<< a.amountText >><< a.inKindText >> | << a.period >> | <% if a.role %><< a.role >> | <% endif %><< a.project >>
 \sectionsep
 <% endfor %>

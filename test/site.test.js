@@ -26,8 +26,14 @@ test('site.json service counts match the CV', () => {
     { peer: s.peerReviews, nsf: s.nsfProposalReviews, mentees: s.mentees, invited: s.invitedTalksPanels,
       conferences: s.conferenceEvents, anyInvited: s.invited, funding: s.funding },
     { peer: 8, nsf: 1, mentees: 8, invited: 5, conferences: 15, anyInvited: 7,
-      funding: { value: 99749, display: '~$100K' } },
+      funding: { value: 169749, display: '~$170K', inKind: { value: 70000, display: '$70K', label: 'GCP credits' } } },
   );
+});
+
+test('site.json funding has no in-kind part when no award is in-kind', () => {
+  const cashOnly = { ...data, awards: { awards: data.awards.awards.filter((a) => !a.amount?.inKind) } };
+  const { funding } = buildSiteJson(cashOnly).service;
+  assert.deepEqual(funding, { value: 99749, display: '~$100K', inKind: null });
 });
 
 test('site.json logo walls: education first, then jobs; partners with a logo only', () => {

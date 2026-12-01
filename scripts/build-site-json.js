@@ -14,7 +14,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadData, ROOT } from './lib/data.js';
-import { derivedFacts } from './lib/derive.js';
+import { derivedFacts, compactAmount } from './lib/derive.js';
 import { untex } from './lib/text.js';
 
 const logoOf = ({ logo }) => ({
@@ -24,6 +24,20 @@ const logoOf = ({ logo }) => ({
   width: logo.width,
   height: logo.height,
 });
+
+// The part of the funding total that is not cash, as the website card's note names it
+// ("$70K", "GCP credits"), or null when every award is cash.
+function inKindFunding(data, facts) {
+  if (!facts.fundingInKind) return null;
+  const labels = (data.awards.awards ?? [])
+    .filter((a) => a.amount?.inKind)
+    .map((a) => a.amount.inKindShort ?? a.amount.inKind);
+  return {
+    value: facts.fundingInKind,
+    display: compactAmount(facts.fundingInKind),
+    label: [...new Set(labels)].join(' + '),
+  };
+}
 
 export function buildSiteJson(data) {
   const facts = derivedFacts(data);
@@ -41,7 +55,11 @@ export function buildSiteJson(data) {
       invitedTalksPanels: facts.invitedTalksPanels,
       conferenceEvents: facts.conferenceEvents,
       invited: facts.invitedCount,
-      funding: { value: facts.fundingTotal, display: facts.fundingDisplay },
+      funding: {
+        value: facts.fundingTotal,
+        display: facts.fundingDisplay,
+        inKind: inKindFunding(data, facts),
+      },
     },
     logoWalls: {
       // Oldest first, like a timeline: education, then jobs. data/experience.json lists jobs

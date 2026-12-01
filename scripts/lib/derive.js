@@ -78,10 +78,21 @@ export function talkCounts(talks) {
   };
 }
 
+// Three optional fields say what an award is, so a reader cannot take credits for cash or a
+// collaborator for a PI: `role`, `amount.inKind` (what the money is held as, printed after the
+// amount) and `amount.inKindShort` (the same, short enough for a website card).
+const optionalText = (a, path, value) => {
+  if (value === undefined) return;
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error(`data/awards.json award "${a.id}": ${path} must be non-empty text when present.`);
+  }
+};
+
 // Every award's amount is printed with a $ and summed into one total, so a second currency
 // would be both mislabelled and added to dollars. Refuse it until currencies are designed.
 export function validateAwards(awards) {
   for (const a of awards.awards ?? []) {
+    optionalText(a, 'role', a.role);
     if (!a.amount) continue;
     if (typeof a.amount.value !== 'number') {
       throw new Error(`data/awards.json award "${a.id}": amount.value must be a number.`);
@@ -92,6 +103,8 @@ export function validateAwards(awards) {
           'the CVs and the site print every amount in USD.',
       );
     }
+    optionalText(a, 'amount.inKind', a.amount.inKind);
+    optionalText(a, 'amount.inKindShort', a.amount.inKindShort);
   }
 }
 
@@ -114,16 +127,32 @@ export function validateEducation(education) {
   }
 }
 
-export function fundingTotal(awards) {
-  return (awards.awards ?? []).reduce((sum, a) => sum + (a.amount?.value ?? 0), 0);
-}
+// The total counts every award. An in-kind award (credits, an allocation) is money you got and
+// used, so it is in the total; the two sums below keep the total from being read as all cash.
+const sumAmounts = (awards, keep) =>
+  (awards.awards ?? []).filter(keep).reduce((sum, a) => sum + (a.amount?.value ?? 0), 0);
 
-// "~$100K" for 99,749: two significant figures, K below a million, M from a million.
-export function fundingDisplay(value) {
-  if (!value) return null;
+export const fundingTotal = (awards) => sumAmounts(awards, () => true);
+export const fundingCash = (awards) => sumAmounts(awards, (a) => !a.amount?.inKind);
+export const fundingInKind = (awards) => sumAmounts(awards, (a) => Boolean(a.amount?.inKind));
+
+// Two significant figures, K below a million, M from a million: "$100K" for 99,749.
+function compact(value) {
   const rounded = Number(value.toPrecision(2)); // 999,999 rounds to 1,000,000, so pick the unit after
   const [unit, div] = rounded >= 1e6 ? ['M', 1e6] : ['K', 1e3];
-  return `~$${Number((rounded / div).toPrecision(2))}${unit}`;
+  return { text: `$${Number((rounded / div).toPrecision(2))}${unit}`, exact: rounded === value };
+}
+
+// "~$100K" for 99,749. Always approximate: the site's headline total.
+export function fundingDisplay(value) {
+  return value ? `~${compact(value).text}` : null;
+}
+
+// "$70K" for 70,000, "~$73K" for 72,500: the "~" only when rounding changed the number.
+export function compactAmount(value) {
+  if (!value) return null;
+  const { text, exact } = compact(value);
+  return exact ? text : `~${text}`;
 }
 
 export function derivedFacts(data) {
@@ -136,6 +165,8 @@ export function derivedFacts(data) {
     invitedCount: talks.invited,
     fundingTotal: total,
     fundingDisplay: fundingDisplay(total),
+    fundingCash: fundingCash(data.awards),
+    fundingInKind: fundingInKind(data.awards),
   };
 }
 

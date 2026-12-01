@@ -101,7 +101,10 @@ next build silently reverts it.
 
 A count is never typed next to its list. Mentees, talks and the funding total are counted
 from `data/mentorship.json`, `data/talks.json` and `data/awards.json` by
-`scripts/lib/derive.js`; `data/service.json` keeps only numbers no list stands behind.
+`scripts/lib/derive.js`; `data/service.json` keeps only numbers no list stands behind. The
+funding total counts every award, in-kind ones (cloud credits) included; an award's
+`amount.inKind` and `role` say what it is and what part you played, and `fundingCash` and
+`fundingInKind` split the total, so the website card can say "incl. $70K GCP credits".
 
 ---
 

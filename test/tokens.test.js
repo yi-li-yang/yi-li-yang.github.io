@@ -23,9 +23,22 @@ test('the new lists can be cited', () => {
 test('derived counts can be cited and carry their value', () => {
   assert.match(cite('derived.menteeCount').text, /= 8$/);
   assert.match(cite('derived.invitedTalksPanels').text, /= 5$/);
-  assert.match(cite('derived.fundingTotal').text, /= 99749$/);
+  assert.match(cite('derived.fundingTotal').text, /= 169749$/);
+  assert.match(cite('derived.fundingCash').text, /= 99749$/);
+  assert.match(cite('derived.fundingInKind').text, /= 70000$/);
   assert.match(cite('derived.conferenceEvents').text, /= 15$/);
   assert.equal(cite('derived.conferences'), null, 'ambiguous with the abstract count');
+});
+
+test('an award is cited with its amount, its form and the part you played', () => {
+  // A sentence that cites these must not be able to read "PI" or "cash" out of a source that says
+  // neither: the provenance report prints this text beside the sentence.
+  const credits = cite('award:gcp-rts-2026').text;
+  assert.match(credits, /Collaborator/);
+  assert.match(credits, /\$70,000 in Google Cloud Platform credits/);
+  const fcs = cite('award:fcs-2025').text;
+  assert.match(fcs, /\$99,749$/);
+  assert.doesNotMatch(fcs, /Collaborator|credits/);
 });
 
 test('an unknown id in a new scheme does not resolve', () => {

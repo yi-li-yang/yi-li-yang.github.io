@@ -10,6 +10,17 @@
     "`objectives` is printed under the award in the biosketch. Ids are referenced as",
     "`award:<id>` from an application manifest.",
     "",
+    "Three optional fields say what an award is, so credits are not read as cash and a",
+    "collaborator is not read as the PI:",
+    "  `amount.inKind`      what the money is held as, e.g. 'Google Cloud Platform credits'. Both",
+    "                       CVs print it after the amount. The award is still in the funding total;",
+    "                       `derived.fundingCash` and `derived.fundingInKind` split the total.",
+    "  `amount.inKindShort` the same in a few words ('GCP credits'), for the site's funding card.",
+    "  `role`               your part when you are not the awardee, e.g. 'Collaborator'. Both CVs",
+    "                       print it. Leave it out when you are the PI.",
+    "An application that says 'cash' or 'as PI' cites `derived.fundingCash` or the award itself,",
+    "never `derived.fundingTotal`.",
+    "",
     "Typos corrected during extraction: 'Reserach' -> 'Research', 'Pre-diction' -> 'Prediction'."
   ],
   "awards": [
@@ -22,6 +33,22 @@
       "period": "2025-2026",
       "project": "A Generic Climate AI Framework for Multi-domain Time Series Prediction",
       "objectives": "This project will attempt to develop a generic climate AI framework that will unify and accelerate time-series inferences across Woodwell Climate Research Center's diverse research domains, from Arctic carbon fluxes to tropical forest dynamics."
+    },
+    {
+      "id": "gcp-rts-2026",
+      "title": "Google.org Cloud Credits",
+      "location": "Permafrost Discovery Gateway, Google.org",
+      "org": "Google.org",
+      "role": "Collaborator",
+      "amount": {
+        "value": 70000,
+        "currency": "USD",
+        "inKind": "Google Cloud Platform credits",
+        "inKindShort": "GCP credits"
+      },
+      "period": "2026",
+      "project": "Pan-Arctic Retrogressive Thaw Slump (RTS) Mapping",
+      "objectives": "Additional Google Cloud Platform credits from the Google.org partnership with the Permafrost Discovery Gateway, usable on all GCP services, including virtual machines and storage. The allocation is held by the pan-Arctic retrogressive thaw slump mapping project, which I lead, and I direct its use."
     }
   ]
 }

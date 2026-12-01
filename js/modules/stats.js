@@ -40,6 +40,10 @@ export async function initStats() {
     // data/talks.json, so "invited" means invited, as on the CV.
     const nsf = hand?.nsfProposalReviews;
     const funding = hand?.funding;
+    // The total counts credits as well as cash, so the note says how much of it is not cash:
+    // "incl. $70K GCP credits". Without an in-kind award the note is "Awarded".
+    const inKind = funding?.inKind;
+    const fundingNote = inKind ? `incl. ${inKind.display} ${inKind.label}` : 'Awarded';
     const conferences = hand?.conferenceEvents;
     const service = [
       {
@@ -47,7 +51,7 @@ export async function initStats() {
         label: 'Peer reviews',
         note: nsf ? `+ ${nsf} NSF proposal review${nsf === 1 ? '' : 's'}` : (hand ? 'Curated' : 'ORCID'),
       },
-      { value: funding?.display ?? funding?.value ?? null, label: 'USD Funding', note: 'Awarded' },
+      { value: funding?.display ?? funding?.value ?? null, label: 'USD Funding', note: fundingNote },
       { value: hand?.mentees, label: 'Mentees', note: 'Supervised' },
       {
         value: hand?.invitedTalksPanels,

@@ -1,9 +1,14 @@
 <# SOURCE — you own this file. Edit freely, by hand or by agent. #>
 <# Biosketch Research Fundings: each award with its own amount and objectives, from
-   data/awards.json. Pending applications are not listed. #>
+   data/awards.json. Pending applications are not listed. An in-kind award says what it is held
+   as, and an award with a `role` names it on its own line. #>
 <% for a in awards %>
-<< a.title >>: << a.project >>, << a.org >>, \$<< a.amountText >>
+<< a.title >>: << a.project >>, << a.org >>, \$<< a.amountText >><< a.inKindText >>
 
+<% if a.role %>
+Role: << a.role >>
+
+<% endif %>
 Overall Objectives: << a.objectives >>
 
 <% endfor %>

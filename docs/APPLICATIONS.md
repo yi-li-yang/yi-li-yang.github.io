@@ -130,7 +130,7 @@ So the design removes the opportunity rather than relying on vigilance:
 | `profile.<key>` | `data/profile.json` — e.g. `profile.location` |
 | `stats.<dotted.path>` | `data/stats.json` — machine-written ingest figures |
 | `service.<key>` | `data/service.json` — reviews and proposals written: numbers no list stands behind |
-| `derived.<key>` | counted from a list by `scripts/lib/derive.js`: `menteeCount`, `invitedTalksPanels`, `conferenceEvents` (event-years, not abstracts), `invitedCount`, `fundingTotal`, `fundingDisplay` |
+| `derived.<key>` | counted from a list by `scripts/lib/derive.js`: `menteeCount`, `invitedTalksPanels`, `conferenceEvents` (event-years, not abstracts), `invitedCount`, `fundingTotal`, `fundingDisplay`, `fundingCash`, `fundingInKind`. `fundingTotal` counts credits as well as cash: a sentence that says "cash", or "as PI", cites `derived.fundingCash` or the award itself (`award:<id>` shows the amount, what it is held as and your role), never the total |
 | `job:<field>` | `job.md` — naming the company or role you are applying to is not a claim about yourself |
 | `none` | connective or motivational prose asserting no fact; triggers the smell test |
 
