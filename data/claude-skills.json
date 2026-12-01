@@ -7,6 +7,13 @@
   ],
   "skills": [
     {
+      "name": "auto-note-taking",
+      "owner": "yili-skills",
+      "description": "Use when the user wants the core of a piece of material taken in and kept as a note for later: a video, a podcast, an interview, a talk, an article or a thread, in any words and any language, including a link they watched only part of.",
+      "url": "https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/auto-note-taking",
+      "image": ""
+    },
+    {
       "name": "digest-distill-information",
       "owner": "yili-skills",
       "description": "What does the actual material say and show: review videos, owner posts and photos, comment threads, reports, pages that need a browser, in any language?",
@@ -25,6 +32,13 @@
       "owner": "yili-skills",
       "description": "Who is asking, and how do they decide?",
       "url": "https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/interview-me-before-answer",
+      "image": ""
+    },
+    {
+      "name": "invest-with-reasons",
+      "owner": "yili-skills",
+      "description": "How do I invest: does what I hold still match my reasons, and what do my reasons point to that I do not hold? It reads my notebook of reasons; the decision stays mine.",
+      "url": "https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/invest-with-reasons",
       "image": ""
     },
     {
