@@ -9,8 +9,13 @@
     "conferenceEvents": 15,
     "invited": 7,
     "funding": {
-      "value": 99749,
-      "display": "~$100K"
+      "value": 169749,
+      "display": "~$170K",
+      "inKind": {
+        "value": 70000,
+        "display": "$70K",
+        "label": "GCP credits"
+      }
     }
   },
   "logoWalls": {
