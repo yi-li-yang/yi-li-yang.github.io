@@ -34,7 +34,7 @@ export async function initStats() {
     ];
 
     // Curated total: ORCID tracks fewer reviews, because some aren't ORCID-registered. The true
-    // count lives in data/service.json; fall back to ORCID if it didn't load. The NSF proposal
+    // count is derived from data/peer-reviews.json; fall back to ORCID if it didn't load. The NSF proposal
     // reviews are reviews too, so they are the peer-review readout's note, not a fifth cell.
     // Invited talks & panels and the conferences beside them are both counted from
     // data/talks.json, so "invited" means invited, as on the CV.
