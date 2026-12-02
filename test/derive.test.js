@@ -15,6 +15,9 @@ import {
   validateTalks,
   validateAwards,
   validateEducation,
+  validatePeerReviews,
+  peerReviewCount,
+  peerReviewJournals,
   assertNoBareSpecials,
 } from '../scripts/lib/derive.js';
 
@@ -31,6 +34,7 @@ const projects = (...mentees) => ({
 test('real data: the counts the CV and the site print', () => {
   const data = loadData();
   const f = derivedFacts(data);
+  assert.equal(f.peerReviewCount, 9);
   assert.equal(f.menteeCount, 8);
   assert.equal(f.invitedTalksPanels, 5);
   assert.equal(f.conferenceEvents, 15);
@@ -195,4 +199,34 @@ test('sortPublications puts undated work first, then newest first, keeping file 
     { key: 'new-b', year: 2025 },
   ];
   assert.deepEqual(sortPublications(pubs).map((p) => p.key), ['undated', 'new-a', 'new-b', 'old']);
+});
+
+const reviews = (...rows) => ({ reviews: rows.map(([journal, year, status]) => ({ journal, year, ...(status ? { status } : {}) })) });
+
+test('peer reviews: every report counts, an in-progress one too', () => {
+  const r = reviews(['A', 2024], ['A', 2025], ['A', 2025], ['B', 2026, 'in progress']);
+  assert.equal(peerReviewCount(r), 4);
+});
+
+test('peer reviews: one row per journal, most recent journal first, each year once', () => {
+  const r = reviews(['Old', 2022], ['Twice', 2023], ['Twice', 2025], ['Twice', 2025], ['Alpha', 2025]);
+  assert.deepEqual(peerReviewJournals(r), [
+    { journal: 'Alpha', count: 1, years: [2025] },
+    { journal: 'Twice', count: 3, years: [2023, 2025] },
+    { journal: 'Old', count: 1, years: [2022] },
+  ]);
+});
+
+test('peer reviews: a malformed entry names itself', () => {
+  assert.throws(() => validatePeerReviews({}), /must be a list/);
+  assert.throws(() => validatePeerReviews(reviews(['', 2025])), /reviews\[0\]: journal/);
+  assert.throws(() => validatePeerReviews(reviews(['A', '2025'])), /\(A\): year must be an integer/);
+  assert.throws(() => validatePeerReviews(reviews(['A', 2025, 'done'])), /unknown status "done"/);
+});
+
+test('peer reviews: a title or manuscript ID is refused, because the list is public', () => {
+  for (const field of ['title', 'manuscript', 'authors']) {
+    const bad = { reviews: [{ journal: 'A', year: 2025, [field]: 'x' }] };
+    assert.throws(() => validatePeerReviews(bad), new RegExp(`unknown field "${field}"`));
+  }
 });

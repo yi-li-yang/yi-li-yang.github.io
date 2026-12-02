@@ -20,6 +20,7 @@ import {
   validateTalks,
   validateAwards,
   validateEducation,
+  validatePeerReviews,
   assertNoBareSpecials,
 } from './derive.js';
 
@@ -147,6 +148,7 @@ export function loadData() {
   const education = readJson('data/education.json');
   const mentorship = readJson('data/mentorship.json');
   const talks = readJson('data/talks.json');
+  const peerReviews = readJson('data/peer-reviews.json');
   const initiatives = readJson('data/initiatives.json');
   const profile = readJson('data/profile.json');
 
@@ -172,6 +174,7 @@ export function loadData() {
     education,
     mentorship,
     talks,
+    peerReviews,
     initiatives,
     profile,
     pillTags,
@@ -188,10 +191,12 @@ export function validateData(data) {
   validateTalks(data.talks);
   validateAwards(data.awards);
   validateEducation(data.education);
+  validatePeerReviews(data.peerReviews);
   for (const [file, value] of Object.entries({
     'data/education.json': data.education,
     'data/mentorship.json': data.mentorship,
     'data/talks.json': data.talks,
+    'data/peer-reviews.json': data.peerReviews,
     'data/initiatives.json': data.initiatives,
     'data/profile.json': data.profile,
     'data/awards.json': data.awards,

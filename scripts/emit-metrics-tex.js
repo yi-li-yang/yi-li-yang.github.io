@@ -8,8 +8,8 @@
 // hand-authored lists in data/) and both PDFs update on the next build.
 //
 // Counts come BY BIB TYPE from cv/publications.bib (journal papers = @article, etc.);
-// citations from data/stats.json; mentees, talks and funding from scripts/lib/derive.js;
-// reviews from data/service.json. Never hand-edit the output.
+// citations from data/stats.json; mentees, talks, funding and manuscript peer reviews from
+// scripts/lib/derive.js; NSF proposal reviews from data/service.json. Never hand-edit the output.
 
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,8 +19,8 @@ import { derivedFacts } from './lib/derive.js';
 const data = loadData();
 const { stats, service, publications } = data;
 const counts = pubCounts(publications);
-// Mentees, talks and funding are counted from their lists (data/mentorship.json,
-// data/talks.json, data/awards.json), never typed beside them.
+// Mentees, talks, funding and peer reviews are counted from their lists (data/mentorship.json,
+// data/talks.json, data/awards.json, data/peer-reviews.json), never typed beside them.
 const derived = derivedFacts(data);
 const funding = derived.fundingTotal;
 
@@ -44,8 +44,9 @@ const macros = {
   invitedtalks: derived.invitedTalksPanels,
   conferenceevents: derived.conferenceEvents,
   mentees: derived.menteeCount,
+  // counted from data/peer-reviews.json: one entry per manuscript review report
+  peerreviews: derived.peerReviewCount,
   // numbers no list stands behind, typed once in data/service.json
-  peerreviews: service.peerReviews ?? stats.orcid?.reviews ?? 0,
   nsfreviews: service.nsfProposalReviews ?? 0,
   // funding, formatted with thousands separators (no leading $ — the .tex supplies it)
   funding: funding.toLocaleString('en-US'),

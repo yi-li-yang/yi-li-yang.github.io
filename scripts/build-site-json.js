@@ -49,7 +49,7 @@ export function buildSiteJson(data) {
     // The current job is the first in data/experience.json.
     role: untex(data.experience[0]?.role ?? ''),
     service: {
-      peerReviews: data.service.peerReviews ?? null,
+      peerReviews: facts.peerReviewCount,
       nsfProposalReviews: data.service.nsfProposalReviews ?? null,
       mentees: facts.menteeCount,
       invitedTalksPanels: facts.invitedTalksPanels,

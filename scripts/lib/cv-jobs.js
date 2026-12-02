@@ -9,6 +9,7 @@
 // scripts/emit-metrics-tex.js writes).
 
 import { sortPublications } from './data.js';
+import { peerReviewJournals } from './derive.js';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monthYear = (ym) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
@@ -63,6 +64,14 @@ const INVITED_PREFIX = { talk: 'Invited talk: ', panel: 'Invited panel: ', parti
 // Talks entries newest first by their latest year; Array.prototype.sort is stable, so ties
 // keep data/talks.json's order. validateTalks() guarantees one invited flag (and, for invited
 // entries, one role) per entry, so one prefix per line is enough.
+// The biosketch's list of journals reviewed for, newest first, with a count when there was
+// more than one review: "Remote Sensing of Environment (2); npj Natural Hazards".
+export function reviewJournalsText(peerReviews) {
+  return peerReviewJournals(peerReviews)
+    .map((r) => (r.count > 1 ? `${r.journal} (${r.count})` : r.journal))
+    .join('; ');
+}
+
 export function talksView(talks) {
   const latest = (e) => Math.max(...e.occurrences.map((o) => o.year));
   return [...(talks.entries ?? [])]
@@ -167,6 +176,9 @@ export function canonicalJobs(data) {
         mentees: p.mentees.map((m, i) => ({ ...m, end: i < p.mentees.length - 1 ? '\\\\' : '' })),
       })),
     }),
-    bio('services', 'data/talks.json + data/service.json', { talks: talksView(data.talks) }),
+    bio('services', 'data/peer-reviews.json + data/talks.json + data/service.json', {
+      reviewJournals: reviewJournalsText(data.peerReviews),
+      talks: talksView(data.talks),
+    }),
   ];
 }

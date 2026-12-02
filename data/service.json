@@ -1,7 +1,7 @@
 {
   "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
   "_comment": [
-    "Numbers that no list stands behind: reviews done and proposals written.",
+    "Numbers that no list stands behind: NSF proposal reviews and proposals written.",
     "",
     "The rule (docs/superpowers/specs/2026-11-27-cv-site-ssot-design.md): a number is either",
     "typed alone, when no list of the counted things exists anywhere, or counted from a list.",
@@ -9,7 +9,8 @@
     "  mentees  -> counted from data/mentorship.json (distinct people)",
     "  talks    -> counted from data/talks.json",
     "  funding  -> summed from data/awards.json amounts",
-    "All three are derived by scripts/lib/derive.js and cited as `derived.<key>`.",
+    "  manuscript peer reviews -> counted from data/peer-reviews.json",
+    "All four are derived by scripts/lib/derive.js and cited as `derived.<key>`.",
     "",
     "Read by scripts/emit-metrics-tex.js (CV macros), scripts/build-site-json.js (the site's",
     "stats cards), and citable from an application as `service.<key>`.",
@@ -17,7 +18,6 @@
     "Update these by hand when the numbers change. Nothing will do it for you."
   ],
 
-  "peerReviews": 8,
   "nsfProposalReviews": 1,
 
   "_comment_proposals": [

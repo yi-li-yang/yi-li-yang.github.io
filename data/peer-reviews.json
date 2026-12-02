@@ -1,0 +1,40 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Manuscript peer reviews: one entry per review report you wrote. A re-review of a revised",
+    "manuscript is its own entry, because it is its own report (journals and Web of Science",
+    "count it the same way).",
+    "",
+    "CONFIDENTIAL BY DEFAULT. This repo is public. Record only the journal and the year, as ORCID",
+    "and Web of Science do. Never add the manuscript title, the manuscript ID, the authors or the",
+    "editor, here or in a commit message.",
+    "",
+    "`status` is optional. Leave it out for a finished review. Use \"in progress\" for a review",
+    "you accepted but have not submitted yet; it is counted, and it is never printed. Remove the",
+    "field when you submit the report.",
+    "",
+    "The count is derived from this list by scripts/lib/derive.js (peerReviewCount) and printed",
+    "by both CVs (\\peerreviews) and the site's Peer reviews card. The biosketch also lists the",
+    "journals. NSF proposal reviews are not manuscripts: they stay in data/service.json."
+  ],
+
+  "reviews": [
+    { "journal": "Earth System Science Data", "year": 2022 },
+    { "journal": "Remote Sensing of Environment", "year": 2023 },
+    { "journal": "Remote Sensing of Environment", "year": 2024 },
+    { "journal": "Journal of Geophysical Research: Biogeosciences", "year": 2025 },
+    { "journal": "Journal of Geophysical Research: Biogeosciences", "year": 2025 },
+    { "journal": "Journal of Geophysical Research: Biogeosciences", "year": 2025 },
+    { "journal": "npj Natural Hazards", "year": 2025 },
+    {
+      "journal": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+      "year": 2026,
+      "status": "in progress"
+    },
+    {
+      "journal": "Journal of Geophysical Research: Machine Learning and Computation",
+      "year": 2026,
+      "status": "in progress"
+    }
+  ]
+}

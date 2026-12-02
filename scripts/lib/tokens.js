@@ -117,12 +117,12 @@ export function makeResolver(data, { jobText = null } = {}) {
       case 'stats':
         return value('stats', arg, resolveStatsPath(data.stats, arg));
       case 'service':
-        // Numbers no list stands behind: reviews and proposals written.
+        // Numbers no list stands behind: NSF proposal reviews and proposals written.
         return value('service', arg, resolveStatsPath(data.service, arg));
       case 'profile':
         return value('profile', arg, resolveStatsPath(data.profile, arg));
       case 'derived':
-        // Counted from a list by scripts/lib/derive.js: mentees, talks, funding.
+        // Counted from a list by scripts/lib/derive.js: mentees, talks, funding, peer reviews.
         return value('derived', arg, Object.hasOwn(derived, arg) ? derived[arg] : undefined);
       default:
         return null;
