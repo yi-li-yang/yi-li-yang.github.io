@@ -186,22 +186,6 @@ export function validatePeerReviews(peerReviews) {
 
 export const peerReviewCount = (peerReviews) => (peerReviews.reviews ?? []).length;
 
-// One row per journal, the journal reviewed for most recently first (ties by name):
-// [{ journal, count, years: [2023, 2024] }]. `years` lists each year once.
-export function peerReviewJournals(peerReviews) {
-  const byJournal = new Map();
-  for (const { journal, year } of peerReviews.reviews ?? []) {
-    const row = byJournal.get(journal) ?? { journal, count: 0, years: [] };
-    row.count += 1;
-    if (!row.years.includes(year)) row.years.push(year);
-    byJournal.set(journal, row);
-  }
-  const rows = [...byJournal.values()];
-  for (const row of rows) row.years.sort((a, b) => a - b);
-  const latest = (row) => row.years[row.years.length - 1];
-  return rows.sort((a, b) => latest(b) - latest(a) || a.journal.localeCompare(b.journal));
-}
-
 export function derivedFacts(data) {
   const talks = talkCounts(data.talks);
   const total = fundingTotal(data.awards);

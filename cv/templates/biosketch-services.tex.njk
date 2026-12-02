@@ -1,11 +1,10 @@
 <# SOURCE — you own this file. Edit freely, by hand or by agent. #>
-<# Biosketch Academic Services, Conferences and Talks: the manuscript review count (counted from
-   data/peer-reviews.json, via metrics.tex) with the journals reviewed for, newest first; the NSF
-   proposal review count (data/service.json via metrics.tex); then data/talks.json, newest
-   event first. An invited event carries its role
-   as a prefix: "Invited talk:", "Invited panel:" or "Invited:" (attended, no talk). #>
+<# Biosketch Academic Services, Conferences and Talks: the review counts (manuscripts counted from
+   data/peer-reviews.json, NSF proposals from data/service.json, both via metrics.tex),
+   then data/talks.json, newest event first. An invited event carries its role as a prefix:
+   "Invited talk:", "Invited panel:" or "Invited:" (attended, no talk). #>
 \begin{itemize}
-    \item Manuscripts review: \peerreviews{} (<< reviewJournals >>)
+    \item Manuscripts review: \peerreviews
     \item NSF Proposal review: \nsfreviews
 <% for t in talks %>
     \item << t.prefix >><< t.name >><< t.placeText >> \hfill << t.years >>

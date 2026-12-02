@@ -17,7 +17,6 @@ import {
   validateEducation,
   validatePeerReviews,
   peerReviewCount,
-  peerReviewJournals,
   assertNoBareSpecials,
 } from '../scripts/lib/derive.js';
 
@@ -206,15 +205,6 @@ const reviews = (...rows) => ({ reviews: rows.map(([journal, year, status]) => (
 test('peer reviews: every report counts, an in-progress one too', () => {
   const r = reviews(['A', 2024], ['A', 2025], ['A', 2025], ['B', 2026, 'in progress']);
   assert.equal(peerReviewCount(r), 4);
-});
-
-test('peer reviews: one row per journal, most recent journal first, each year once', () => {
-  const r = reviews(['Old', 2022], ['Twice', 2023], ['Twice', 2025], ['Twice', 2025], ['Alpha', 2025]);
-  assert.deepEqual(peerReviewJournals(r), [
-    { journal: 'Alpha', count: 1, years: [2025] },
-    { journal: 'Twice', count: 3, years: [2023, 2025] },
-    { journal: 'Old', count: 1, years: [2022] },
-  ]);
 });
 
 test('peer reviews: a malformed entry names itself', () => {

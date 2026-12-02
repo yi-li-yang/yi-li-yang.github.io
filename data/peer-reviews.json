@@ -13,9 +13,10 @@
     "you accepted but have not submitted yet; it is counted, and it is never printed. Remove the",
     "field when you submit the report.",
     "",
-    "The count is derived from this list by scripts/lib/derive.js (peerReviewCount) and printed",
-    "by both CVs (\\peerreviews) and the site's Peer reviews card. The biosketch also lists the",
-    "journals. NSF proposal reviews are not manuscripts: they stay in data/service.json."
+    "This list is a private record: no output prints the journals; only the count is published.",
+    "The count is derived by scripts/lib/derive.js (peerReviewCount) and printed by both CVs",
+    "(\\peerreviews) and the site's Peer reviews card. NSF proposal reviews are not manuscripts:",
+    "they stay in data/service.json."
   ],
 
   "reviews": [
