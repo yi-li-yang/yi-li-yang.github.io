@@ -29,7 +29,10 @@ be large; it must show range and depth.
 
 ## What the research found
 
-- The library (2026-12-07): 161 owned, 105 played, 50 with at least 10 hours. By Steam's
+- The library, as the Web API gives it (2026-12-07): 116 games owned, 84 played, 47 with at
+  least 10 hours. The v0 drawings used this PC's local Steam files, which list more (105
+  played), because they also record games played through family sharing; the API lists only
+  the account's own games, which is what the section shows. By Steam's
   user tags the taste falls into seven kinds: Wuxia, cards and roguelikes, competitive,
   strategy and systems, action and Souls-likes, with friends, stories and open worlds.
 - The owned-games list needs a Web API key (`IPlayerService/GetOwnedGames`); the old keyless

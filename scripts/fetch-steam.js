@@ -224,8 +224,8 @@ async function getJson(url, label) {
 }
 
 // Free games count too: a free-to-play game once played (include_played_free_games), and a game
-// held on a free licence, such as a Friend's Pass or a free weekend kept (include_free_sub),
-// which Steam otherwise leaves out. Team Fortress 2 and Split Fiction are both of these.
+// held on a free licence, such as a Friend's Pass (include_free_sub), which Steam otherwise
+// leaves out. A game played through family sharing is not owned, and is not listed.
 async function ownedGames({ apiOrigin, key, steamId }) {
   const query = new URLSearchParams({
     key,
