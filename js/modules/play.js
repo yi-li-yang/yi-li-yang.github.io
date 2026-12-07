@@ -99,7 +99,8 @@ function fillTip(tip, game) {
   if (game.achievements) {
     tip.append(el('p', 'play-tip-label', 'Achievements'), achievementBar(game.achievements));
   }
-  if (game.rarest) {
+  // The rarest one unlocked, when it is rare at all: fewer than half of all players have it.
+  if (game.rarest && game.rarest.percent < 50) {
     const rare = el('p', 'play-tip-rare');
     rare.append(el('span', 'play-tip-rare-name', `“${game.rarest.name}”`), `, unlocked by ${game.rarest.percent}% of players`);
     tip.append(rare);

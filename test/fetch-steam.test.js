@@ -76,7 +76,7 @@ const ITEMS = [
 const ACHIEVEMENTS = {
   10: [
     { apiname: 'A', achieved: 1, name: 'First Steps' },
-    { apiname: 'B', achieved: 1, name: 'Rare One' },
+    { apiname: 'B', achieved: 1, name: 'Rare One ' },
     { apiname: 'C', achieved: 0, name: 'Never' },
   ],
   20: [

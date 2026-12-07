@@ -171,7 +171,7 @@ export function rarestOf(achievements, percents) {
     if (!a.achieved) continue;
     const percent = Number(percents.get(a.apiname));
     if (!Number.isFinite(percent)) continue;
-    if (!rarest || percent < rarest.percent) rarest = { name: a.name || a.apiname, percent };
+    if (!rarest || percent < rarest.percent) rarest = { name: (a.name || a.apiname).trim(), percent };
   }
   if (!rarest) return null;
   return { name: rarest.name, percent: Math.max(0.1, Math.round(rarest.percent * 10) / 10) };
