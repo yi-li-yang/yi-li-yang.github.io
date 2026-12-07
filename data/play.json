@@ -1,0 +1,38 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "What the website's Play section shows from the Steam library. scripts/fetch-steam.js reads",
+    "this file every day and writes data/steam.json (DERIVED) and assets/steam/.",
+    "steamId: the SteamID64 whose library is read. Its 'Game details' must stay public.",
+    "minHours: the playtime, in hours, a game needs to count and show on the wall. 2 is Steam's refund",
+    "window: a game played past it was kept, however long it was played after.",
+    "groups: tried in this order. A game joins the first group that names one of its topTags",
+    "most-voted Steam tags (tag names as the Steam store spells them). A group with its own",
+    "topTags looks only that far down, for broad tags such as Co-op that many games carry low",
+    "on their lists. Unclaimed games go to Other.",
+    "overrides: appid -> group name, for a game the tags place badly. hide: appids never shown.",
+    "No game's own hours are written out: playtime decides which games count and their order,",
+    "and the page shows one total for the whole library."
+  ],
+  "steamId": "76561198136434703",
+  "minHours": 2,
+  "topTags": 12,
+  "groups": [
+    { "name": "Wuxia", "tags": ["Wuxia", "Martial Arts", "Xianxia"] },
+    { "name": "Cards & roguelikes", "tags": ["Roguelike Deckbuilder", "Card Game", "Card Battler", "Deckbuilding", "Trading Card Game", "Roguelike", "Roguelite", "Action Roguelike"] },
+    { "name": "Competitive", "tags": ["MOBA", "eSports", "Battle Royale", "Fighting", "3D Fighter", "2D Fighter", "Hero Shooter", "PvP"] },
+    { "name": "Strategy & systems", "topTags": 6, "tags": ["Colony Sim", "City Builder", "Base Building", "4X", "Grand Strategy", "Turn-Based Strategy", "RTS", "Management", "Resource Management", "Tower Defense", "Idler", "Life Sim", "Strategy"] },
+    { "name": "Action & Souls-likes", "tags": ["Souls-like", "Hunting", "Action RPG", "Hack and Slash", "Spectacle fighter", "Looter Shooter", "Dungeon Crawler"] },
+    { "name": "With friends", "topTags": 5, "tags": ["Co-op", "Online Co-Op", "Local Co-Op", "Split Screen", "Co-op Campaign", "Open World Survival Craft", "Cozy"] },
+    { "name": "Stories & open worlds", "tags": ["Story Rich", "Open World", "Walking Simulator", "Cyberpunk", "Magic", "JRPG", "Choices Matter"] }
+  ],
+  "overrides": {
+    "1468810": "Wuxia",
+    "998940": "Stories & open worlds",
+    "346010": "Strategy & systems",
+    "1568590": "With friends",
+    "518790": "Stories & open worlds",
+    "240720": "Action & Souls-likes"
+  },
+  "hide": []
+}

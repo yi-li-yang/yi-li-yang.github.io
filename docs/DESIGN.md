@@ -126,3 +126,19 @@ Confirm these or add them to the system.
     is seeded with the name (`scripts/lib/contours.js`), so it never changes by itself.
     `npm run og-card` draws the card again; `test/og-card.test.js` fails when the job, the
     template or the drawing changed after the card was drawn.
+17. **Play** (the Steam section at the end of the page) is a player profile, chosen by Yili over
+    four other drawings (a shelf of spines, covers over a taste bar, a map of kinds, a ranked
+    board): it has to say that a lot has been played, seriously, across many kinds, in little
+    space, and every game shows its cover. The most played game stands large on the left with
+    no figure. The totals are the Metrics readouts (hours, games played of owned, achievements,
+    games over the threshold and their kinds). Every other game that counts is a cover on a
+    wall, most played first; hover or focus opens a floating card with the kind, the share of
+    achievements unlocked and the rarest one. The kinds are filter chips with no colour swatch,
+    since nothing on the wall is coloured by kind. Covers carry the colour; the frame stays in
+    stone, and the accent marks focus only. By Yili's choice the page shows no game's own
+    hours (Dota 2 alone has more than ten thousand, which flattens any scale), nothing about
+    what was played lately, and no Dota rank ("people don't know what it is"). On a phone the
+    main game sits beside its name and the wall scrolls sideways in three rows. The section is
+    folded by Yili's choice: only the heading "Off the clock: I play" shows, with the same
+    hairline + / – square as "How it was built", and the games load on the first opening. The
+    nav item and any link to #play open it. Without JavaScript it shows unfolded.

@@ -17,6 +17,7 @@ there is no TeX Live to install. See *Local commands* below.
 ```
 update-stats.js  ──→ data/stats.json                       (existing, monthly)
 fetch-previews.js : each repo's docs/preview.webp ──→ assets/previews/ + data/previews.json (daily)
+fetch-steam.js : the Steam library + data/play.json ──→ data/steam.json + assets/steam/ (daily, needs STEAM_API_KEY)
 capture-featured.js : the two live Featured apps ──→ assets/showcase/{rts-zoom,atlas-presets}/ + featured-record.json (by hand)
 render-og-card.js : data/* + site/og-card.njk ──→ assets/og-card.png, the share card (by hand, needs a browser)
 bib-to-json.js   : cv/publications.bib ──→ data/publications.json        (site)

@@ -25,6 +25,7 @@
     "ingest:skills": "node scripts/fetch-skills.js",
     "ingest:atlas": "node scripts/fetch-atlas.js",
     "ingest:previews": "node scripts/fetch-previews.js",
+    "ingest:steam": "node scripts/fetch-steam.js",
     "capture:featured": "node scripts/capture-featured.js",
     "featured:status": "node scripts/capture-featured.js --status",
     "og-card": "node scripts/render-og-card.js",
@@ -32,6 +33,7 @@
   },
   "dependencies": {
     "@retorquere/bibtex-parser": "^9.0.20",
-    "nunjucks": "^3.2.4"
+    "nunjucks": "^3.2.4",
+    "sharp": "^0.34.5"
   }
 }

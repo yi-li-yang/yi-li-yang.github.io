@@ -3,7 +3,8 @@ name: Update Previews
 on:
   schedule:
     - cron: '0 3 * * *'  # every day, 03:00 UTC (update-stats.yml runs at midnight on the 1st)
-  workflow_dispatch:      # run now, for example right after a repo's new preview or a new skill is merged
+  workflow_dispatch:      # run now, for example right after a repo's new preview or a new skill is merged,
+                          # or on a branch, to see what the ingests fetch without committing it
 
 permissions:
   contents: write
@@ -17,6 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      # sharp (the Steam covers) and nunjucks (index.html) come from package.json.
+      - run: npm ci
 
       # Copies each opted-in repo's docs/preview.webp (and docs/preview-anim.webp) into
       # assets/previews/ and writes data/previews.json. Fails safe on its own: a repo that fails
@@ -34,19 +38,48 @@ jobs:
         env:
           GH_USER_TOKEN: ${{ secrets.GH_PAT }}
 
+      # Reads the Steam library for the Play section: data/steam.json and the covers in
+      # assets/steam/. The key is the one secret it needs; the script never logs a request URL,
+      # since the key rides in its query string. Fails safe on its own: with no key or on an
+      # error it leaves the last good data, so it never fails the job.
+      - run: node scripts/fetch-steam.js
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+
+      # index.html carries a plain copy of the skills list and of the Play section, for crawlers
+      # that run no JavaScript. A push made with GITHUB_TOKEN starts no other workflow, so Build CV
+      # would never rebuild it; render it here. The render is deterministic: on a day with no new
+      # data it writes the same bytes, and nothing is committed.
+      - run: node scripts/render-site.js
+
+      # On a branch nothing is committed: keep what the run fetched for a few days, to look at.
+      - name: Keep the fetched Steam data (branch runs)
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: steam
+          path: |
+            data/steam.json
+            assets/steam/
+          retention-days: 3
+          if-no-files-found: ignore
+
       # Derived bytes are committed only on main (CLAUDE.md); a run on another branch only fetches.
-      # Unlike update-stats.yml, this starts no CV build: the CVs print no preview and no skill list.
+      # Unlike update-stats.yml, this starts no CV build: the CVs print no preview, skill list or
+      # game, and a daily PDF build would rebuild them for nothing.
       - name: Commit and push if changed
         if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/previews.json data/claude-skills.json
+          git add data/previews.json data/claude-skills.json index.html
           if [ -d assets/previews ]; then git add assets/previews; fi
+          if [ -f data/steam.json ]; then git add data/steam.json; fi
+          if [ -d assets/steam ]; then git add assets/steam; fi
           if git diff --cached --quiet; then
-            echo "previews and skills unchanged — nothing to commit"
+            echo "previews, skills and Steam unchanged — nothing to commit"
           else
-            git commit -m "chore: update previews and skills [automated]"
+            git commit -m "chore: update previews, skills and Steam [automated]"
             git pull --rebase
             git push
           fi

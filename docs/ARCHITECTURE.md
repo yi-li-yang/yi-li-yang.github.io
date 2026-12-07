@@ -33,6 +33,7 @@ Every fact has an owner (who may write it). Partition storage by owner:
 | You (the page layout) | hand | `site/index.njk` | you only |
 | Derived | pure render | `index.html`, `cv/**/generated/*`, `data/publications.json`, `data/site.json`, `assets/*.pdf` | scripts only |
 | Each project repo (its `docs/preview.webp`) | ingest | `assets/previews/*`, `data/previews.json` | `scripts/fetch-previews.js` only |
+| Steam (the library, achievements, store tags and covers), as `data/play.json` chooses | ingest | `data/steam.json`, `assets/steam/*` | `scripts/fetch-steam.js` only |
 | The two Featured apps, live (the Earth Engine map, the Livability Atlas) | capture, run by hand | `assets/showcase/rts-zoom/*`, `assets/showcase/atlas-presets/*`, `assets/showcase/featured-record.json` | `scripts/capture-featured.js` only |
 | Derived (needs a browser) | render, run by hand | `assets/og-card.png` (the share card) | `scripts/render-og-card.js` only |
 
@@ -50,7 +51,8 @@ optional ORCID diff *proposes* missing entries for you to accept. A pull never o
 
 - **Impure (ingest):** `scripts/update-stats.js`. Network, flaky, fail-safe. **Already built.**
   Runs in CI (`update-stats.yml`, monthly) or locally. Cannot run inside Overleaf (no network).
-  `scripts/fetch-previews.js` is the same kind of step for project images (`update-previews.yml`, daily).
+  `scripts/fetch-previews.js` is the same kind of step for project images, and `scripts/fetch-steam.js`
+  for the Play section (both in `update-previews.yml`, daily).
 - **Pure (render):** new `emit-metrics-tex.js`, `bib-to-json.js`, `render-cv.js`. Deterministic,
   offline, read the data layer, write generated artifacts. Run anywhere.
 
@@ -89,8 +91,8 @@ without collapsing the two templates, and it revives the old role-variants
 ## Single-writer rule (operational form of invariant 2)
 
 Generated paths have exactly one writer — the build (CI or local scripts):
-`data/stats.json`, `data/publications.json`, `data/site.json`, `data/previews.json`,
-`cv/**/generated/*`, `assets/*.pdf`, `assets/previews/*`. The frames of the Featured images'
+`data/stats.json`, `data/publications.json`, `data/site.json`, `data/previews.json`, `data/steam.json`,
+`cv/**/generated/*`, `assets/*.pdf`, `assets/previews/*`, `assets/steam/*`. The frames of the Featured images'
 motion have one writer too, `scripts/capture-featured.js`, which you run by hand:
 `assets/showcase/rts-zoom/*`, `assets/showcase/atlas-presets/*`, `assets/showcase/featured-record.json`.
 So does the share card, `assets/og-card.png`: `scripts/render-og-card.js` (`npm run og-card`) draws

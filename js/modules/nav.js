@@ -4,7 +4,8 @@
 // Scroll-spy: marks the nav link of the section currently in view with aria-current, which
 // css/base.css styles. A section counts as "in view" when it crosses a line ~40% down the
 // viewport, so exactly one section is active at a time. Sections with no nav link (the hero)
-// clear the mark. On phones the nav scrolls sideways, so the active link is kept visible.
+// clear the mark. At the end of the page the last section is marked, however short. On phones
+// the nav scrolls sideways, so the active link is kept visible.
 
 export function initNav() {
   const nav = document.getElementById('site-nav');
@@ -27,11 +28,19 @@ export function initNav() {
     }
   };
 
+  // A short last section (Play, while folded) never reaches the line, even with the page
+  // scrolled to its end. So at the end of the page, the last section is the one in view.
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const last = sections.at(-1);
+  const atEnd = () => last && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
   const observer = new IntersectionObserver(
     (entries) => {
+      if (atEnd()) return setActive(last.id);
       for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
     },
     { rootMargin: '-40% 0px -59% 0px' },
   );
-  for (const section of document.querySelectorAll('main > section[id]')) observer.observe(section);
+  for (const section of sections) observer.observe(section);
+  window.addEventListener('scroll', () => { if (atEnd()) setActive(last.id); }, { passive: true });
 }
