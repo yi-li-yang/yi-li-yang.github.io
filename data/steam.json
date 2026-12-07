@@ -1,0 +1,998 @@
+{
+  "_edit": "DERIVED — written by scripts/fetch-steam.js (npm run ingest:steam) from the Steam library and the choices in data/play.json. Never edit; the next run reverts you.",
+  "profile": {
+    "since": 2014,
+    "hours": 15399,
+    "gamesPlayed": 84,
+    "gamesOwned": 116,
+    "achievements": 1490,
+    "minHours": 2
+  },
+  "groups": [
+    {
+      "name": "Wuxia",
+      "games": [
+        {
+          "appid": 952860,
+          "name": "河洛群俠傳 (Ho Tu Lo Shu ： The Books of Dragon)",
+          "rank": 17,
+          "achievements": {
+            "earned": 7,
+            "total": 84
+          },
+          "rarest": {
+            "name": "勇往直前",
+            "percent": 22.7
+          },
+          "cover": "assets/steam/952860.webp"
+        },
+        {
+          "appid": 1876890,
+          "name": "Wandering Sword",
+          "rank": 18,
+          "achievements": {
+            "earned": 39,
+            "total": 110
+          },
+          "rarest": {
+            "name": "The First Lady Xuan",
+            "percent": 16.9
+          },
+          "cover": "assets/steam/1876890.webp"
+        },
+        {
+          "appid": 994280,
+          "name": "Gujian3(古剑奇谭三)",
+          "rank": 21,
+          "achievements": {
+            "earned": 33,
+            "total": 105
+          },
+          "rarest": {
+            "name": "借你一用",
+            "percent": 2
+          },
+          "cover": "assets/steam/994280.webp"
+        },
+        {
+          "appid": 1638220,
+          "name": "Xuan-Yuan Sword: The Scar of Sky",
+          "rank": 37,
+          "achievements": {
+            "earned": 28,
+            "total": 60
+          },
+          "rarest": {
+            "name": "The Fairy Couple",
+            "percent": 15.5
+          },
+          "cover": "assets/steam/1638220.webp"
+        },
+        {
+          "appid": 377530,
+          "name": "侠客风云传(Tale of Wuxia)",
+          "rank": 42,
+          "cover": "assets/steam/377530.webp"
+        },
+        {
+          "appid": 1468810,
+          "name": "鬼谷八荒 Tale of Immortal",
+          "rank": 44,
+          "achievements": {
+            "earned": 22,
+            "total": 169
+          },
+          "rarest": {
+            "name": "Sect Elder",
+            "percent": 66.1
+          },
+          "cover": "assets/steam/1468810.webp"
+        },
+        {
+          "appid": 4115450,
+          "name": "Phantom Blade Zero",
+          "rank": 52,
+          "achievements": {
+            "earned": 8,
+            "total": 66
+          },
+          "rarest": {
+            "name": "Blotting Out the Sky",
+            "percent": 81.1
+          },
+          "cover": "assets/steam/4115450.webp"
+        }
+      ]
+    },
+    {
+      "name": "Cards & roguelikes",
+      "games": [
+        {
+          "appid": 646570,
+          "name": "Slay the Spire",
+          "rank": 12,
+          "achievements": {
+            "earned": 23,
+            "total": 46
+          },
+          "rarest": {
+            "name": "My Lucky Day",
+            "percent": 23.9
+          },
+          "cover": "assets/steam/646570.webp"
+        },
+        {
+          "appid": 1284410,
+          "name": "GWENT: The Witcher Card Game",
+          "rank": 13,
+          "achievements": {
+            "earned": 36,
+            "total": 46
+          },
+          "rarest": {
+            "name": "Head Start",
+            "percent": 5.7
+          },
+          "cover": "assets/steam/1284410.webp"
+        },
+        {
+          "appid": 3117820,
+          "name": "Sultan's Game",
+          "rank": 25,
+          "achievements": {
+            "earned": 3,
+            "total": 15
+          },
+          "rarest": {
+            "name": "Freedom",
+            "percent": 19.1
+          },
+          "cover": "assets/steam/3117820.webp"
+        },
+        {
+          "appid": 1347970,
+          "name": "Patch Quest",
+          "rank": 36,
+          "achievements": {
+            "earned": 16,
+            "total": 27
+          },
+          "rarest": {
+            "name": "Home Continent",
+            "percent": 2.9
+          },
+          "cover": "assets/steam/1347970.webp"
+        },
+        {
+          "appid": 788100,
+          "name": "Neon Abyss",
+          "rank": 38,
+          "achievements": {
+            "earned": 16,
+            "total": 35
+          },
+          "rarest": {
+            "name": "Bug Squisher",
+            "percent": 19
+          },
+          "cover": "assets/steam/788100.webp"
+        },
+        {
+          "appid": 2071280,
+          "name": "Ravenswatch",
+          "rank": 57,
+          "achievements": {
+            "earned": 9,
+            "total": 48
+          },
+          "rarest": {
+            "name": "The Thirst for Knowledge",
+            "percent": 32.3
+          },
+          "cover": "assets/steam/2071280.webp"
+        },
+        {
+          "appid": 1054490,
+          "name": "Wingspan",
+          "rank": 62,
+          "achievements": {
+            "earned": 4,
+            "total": 64
+          },
+          "rarest": {
+            "name": "The Eagle Has Landed",
+            "percent": 39.1
+          },
+          "cover": "assets/steam/1054490.webp"
+        }
+      ]
+    },
+    {
+      "name": "Competitive",
+      "games": [
+        {
+          "appid": 570,
+          "name": "Dota 2",
+          "rank": 1,
+          "cover": "assets/steam/570.webp",
+          "coverLarge": "assets/steam/570-large.webp"
+        },
+        {
+          "appid": 578080,
+          "name": "PUBG: BATTLEGROUNDS",
+          "rank": 14,
+          "achievements": {
+            "earned": 6,
+            "total": 37
+          },
+          "rarest": {
+            "name": "You Complete Me",
+            "percent": 46.3
+          },
+          "cover": "assets/steam/578080.webp"
+        },
+        {
+          "appid": 389730,
+          "name": "TEKKEN 7",
+          "rank": 39,
+          "achievements": {
+            "earned": 15,
+            "total": 42
+          },
+          "rarest": {
+            "name": "I Demand To Know The Truth!",
+            "percent": 15.7
+          },
+          "cover": "assets/steam/389730.webp"
+        },
+        {
+          "appid": 1097150,
+          "name": "Fall Guys",
+          "rank": 49,
+          "achievements": {
+            "earned": 15,
+            "total": 34
+          },
+          "rarest": {
+            "name": "Head Turner",
+            "percent": 15.8
+          },
+          "cover": "assets/steam/1097150.webp"
+        },
+        {
+          "appid": 221100,
+          "name": "DayZ",
+          "rank": 63,
+          "achievements": {
+            "earned": 0,
+            "total": 13
+          },
+          "cover": "assets/steam/221100.webp"
+        }
+      ]
+    },
+    {
+      "name": "Strategy & systems",
+      "games": [
+        {
+          "appid": 457140,
+          "name": "Oxygen Not Included",
+          "rank": 3,
+          "achievements": {
+            "earned": 23,
+            "total": 51
+          },
+          "rarest": {
+            "name": "Get a Room",
+            "percent": 3.4
+          },
+          "cover": "assets/steam/457140.webp"
+        },
+        {
+          "appid": 289070,
+          "name": "Sid Meier’s Civilization® VI",
+          "rank": 5,
+          "achievements": {
+            "earned": 50,
+            "total": 320
+          },
+          "rarest": {
+            "name": "Padishah Efendim",
+            "percent": 2.2
+          },
+          "cover": "assets/steam/289070.webp"
+        },
+        {
+          "appid": 1097420,
+          "name": "No-brainer Heroes 挂机吧！勇者",
+          "rank": 7,
+          "achievements": {
+            "earned": 60,
+            "total": 92
+          },
+          "rarest": {
+            "name": "Kill the monster",
+            "percent": 29.3
+          },
+          "cover": "assets/steam/1097420.webp"
+        },
+        {
+          "appid": 1295660,
+          "name": "Sid Meier's Civilization VII",
+          "rank": 11,
+          "achievements": {
+            "earned": 19,
+            "total": 47
+          },
+          "rarest": {
+            "name": "On the Fritz.",
+            "percent": 4.2
+          },
+          "cover": "assets/steam/1295660.webp"
+        },
+        {
+          "appid": 703080,
+          "name": "Planet Zoo",
+          "rank": 23,
+          "achievements": {
+            "earned": 20,
+            "total": 38
+          },
+          "rarest": {
+            "name": "Rebuilding",
+            "percent": 7.8
+          },
+          "cover": "assets/steam/703080.webp"
+        },
+        {
+          "appid": 780310,
+          "name": "The Riftbreaker",
+          "rank": 29,
+          "achievements": {
+            "earned": 28,
+            "total": 54
+          },
+          "rarest": {
+            "name": "Not enough space",
+            "percent": 11.5
+          },
+          "cover": "assets/steam/780310.webp"
+        },
+        {
+          "appid": 8930,
+          "name": "Sid Meier's Civilization® V",
+          "rank": 33,
+          "achievements": {
+            "earned": 28,
+            "total": 286
+          },
+          "rarest": {
+            "name": "A Woman's Work",
+            "percent": 7.4
+          },
+          "cover": "assets/steam/8930.webp"
+        },
+        {
+          "appid": 323190,
+          "name": "Frostpunk",
+          "rank": 35,
+          "achievements": {
+            "earned": 27,
+            "total": 115
+          },
+          "rarest": {
+            "name": "Master Archivist",
+            "percent": 5.6
+          },
+          "cover": "assets/steam/323190.webp"
+        },
+        {
+          "appid": 644930,
+          "name": "They Are Billions",
+          "rank": 41,
+          "achievements": {
+            "earned": 4,
+            "total": 34
+          },
+          "rarest": {
+            "name": "Infected Killer Level 3",
+            "percent": 39.4
+          },
+          "cover": "assets/steam/644930.webp"
+        },
+        {
+          "appid": 493340,
+          "name": "Planet Coaster",
+          "rank": 45,
+          "achievements": {
+            "earned": 14,
+            "total": 32
+          },
+          "rarest": {
+            "name": "Marketing Mogul",
+            "percent": 12.8
+          },
+          "cover": "assets/steam/493340.webp"
+        },
+        {
+          "appid": 736190,
+          "name": "Chinese Parents",
+          "rank": 46,
+          "achievements": {
+            "earned": 8,
+            "total": 23
+          },
+          "rarest": {
+            "name": "Self-reliant",
+            "percent": 61.1
+          },
+          "cover": "assets/steam/736190.webp"
+        },
+        {
+          "appid": 535930,
+          "name": "Two Point Hospital",
+          "rank": 50,
+          "achievements": {
+            "earned": 5,
+            "total": 61
+          },
+          "rarest": {
+            "name": "Peer-Reviewed",
+            "percent": 14.4
+          },
+          "cover": "assets/steam/535930.webp"
+        },
+        {
+          "appid": 201790,
+          "name": "Orcs Must Die! 2",
+          "rank": 56,
+          "achievements": {
+            "earned": 6,
+            "total": 27
+          },
+          "rarest": {
+            "name": "Indecisive",
+            "percent": 42.6
+          },
+          "cover": "assets/steam/201790.webp"
+        },
+        {
+          "appid": 346010,
+          "name": "Besiege",
+          "rank": 58,
+          "achievements": {
+            "earned": 0,
+            "total": 54
+          },
+          "cover": "assets/steam/346010.webp"
+        },
+        {
+          "appid": 868360,
+          "name": "Project Hospital",
+          "rank": 59,
+          "achievements": {
+            "earned": 30,
+            "total": 61
+          },
+          "rarest": {
+            "name": "Gardener",
+            "percent": 4.7
+          },
+          "cover": "assets/steam/868360.webp"
+        },
+        {
+          "appid": 221380,
+          "name": "Age of Empires II (Retired)",
+          "rank": 60,
+          "achievements": {
+            "earned": 13,
+            "total": 294
+          },
+          "rarest": {
+            "name": "Hosted First Game",
+            "percent": 35.4
+          },
+          "cover": "assets/steam/221380.webp"
+        }
+      ]
+    },
+    {
+      "name": "Action & Souls-likes",
+      "games": [
+        {
+          "appid": 582010,
+          "name": "Monster Hunter: World",
+          "rank": 2,
+          "achievements": {
+            "earned": 69,
+            "total": 100
+          },
+          "rarest": {
+            "name": "Fledgling Observer",
+            "percent": 6.1
+          },
+          "cover": "assets/steam/582010.webp"
+        },
+        {
+          "appid": 2246340,
+          "name": "Monster Hunter Wilds",
+          "rank": 8,
+          "achievements": {
+            "earned": 33,
+            "total": 50
+          },
+          "rarest": {
+            "name": "Gossip Hunter",
+            "percent": 7.4
+          },
+          "cover": "assets/steam/2246340.webp"
+        },
+        {
+          "appid": 1245620,
+          "name": "ELDEN RING",
+          "rank": 10,
+          "achievements": {
+            "earned": 33,
+            "total": 42
+          },
+          "rarest": {
+            "name": "Elden Lord",
+            "percent": 23.9
+          },
+          "cover": "assets/steam/1245620.webp"
+        },
+        {
+          "appid": 2358720,
+          "name": "Black Myth: Wukong",
+          "rank": 19,
+          "achievements": {
+            "earned": 70,
+            "total": 81
+          },
+          "rarest": {
+            "name": "Portraits Perfected",
+            "percent": 25.3
+          },
+          "cover": "assets/steam/2358720.webp"
+        },
+        {
+          "appid": 814380,
+          "name": "Sekiro™: Shadows Die Twice - GOTY Edition",
+          "rank": 26,
+          "achievements": {
+            "earned": 15,
+            "total": 34
+          },
+          "rarest": {
+            "name": "All Prosthetic Tools",
+            "percent": 31.1
+          },
+          "cover": "assets/steam/814380.webp"
+        },
+        {
+          "appid": 200710,
+          "name": "Torchlight II",
+          "rank": 27,
+          "achievements": {
+            "earned": 79,
+            "total": 119
+          },
+          "rarest": {
+            "name": "Rock Crusher",
+            "percent": 3.3
+          },
+          "cover": "assets/steam/200710.webp"
+        },
+        {
+          "appid": 1285190,
+          "name": "Borderlands 4",
+          "rank": 28,
+          "achievements": {
+            "earned": 8,
+            "total": 63
+          },
+          "rarest": {
+            "name": "Arena Grande",
+            "percent": 22.3
+          },
+          "cover": "assets/steam/1285190.webp"
+        },
+        {
+          "appid": 524220,
+          "name": "NieR:Automata™",
+          "rank": 34,
+          "achievements": {
+            "earned": 20,
+            "total": 47
+          },
+          "rarest": {
+            "name": "Wait! Don't Kill Me!",
+            "percent": 21.9
+          },
+          "cover": "assets/steam/524220.webp"
+        },
+        {
+          "appid": 1254120,
+          "name": "Bless Unleashed",
+          "rank": 53,
+          "achievements": {
+            "earned": 4,
+            "total": 43
+          },
+          "rarest": {
+            "name": "Adventure is Everywhere",
+            "percent": 15.1
+          },
+          "cover": "assets/steam/1254120.webp"
+        },
+        {
+          "appid": 1283410,
+          "name": "Tails of Iron",
+          "rank": 65,
+          "achievements": {
+            "earned": 14,
+            "total": 36
+          },
+          "rarest": {
+            "name": "Fix the Travellers Wagon",
+            "percent": 45.8
+          },
+          "cover": "assets/steam/1283410.webp"
+        },
+        {
+          "appid": 240720,
+          "name": "Getting Over It with Bennett Foddy",
+          "rank": 66,
+          "achievements": {
+            "earned": 0,
+            "total": 3
+          },
+          "cover": "assets/steam/240720.webp"
+        },
+        {
+          "appid": 49520,
+          "name": "Borderlands 2",
+          "rank": 68,
+          "achievements": {
+            "earned": 2,
+            "total": 75
+          },
+          "rarest": {
+            "name": "Not Quite Dead",
+            "percent": 79.1
+          },
+          "cover": "assets/steam/49520.webp"
+        }
+      ]
+    },
+    {
+      "name": "With friends",
+      "games": [
+        {
+          "appid": 550,
+          "name": "Left 4 Dead 2",
+          "rank": 4,
+          "achievements": {
+            "earned": 32,
+            "total": 101
+          },
+          "rarest": {
+            "name": "STRENGTH IN NUMBERS",
+            "percent": 1.5
+          },
+          "cover": "assets/steam/550.webp"
+        },
+        {
+          "appid": 322330,
+          "name": "Don't Starve Together",
+          "rank": 16,
+          "cover": "assets/steam/322330.webp"
+        },
+        {
+          "appid": 2408820,
+          "name": "Luma Island",
+          "rank": 20,
+          "achievements": {
+            "earned": 38,
+            "total": 120
+          },
+          "rarest": {
+            "name": "A Hole New World",
+            "percent": 14.2
+          },
+          "cover": "assets/steam/2408820.webp"
+        },
+        {
+          "appid": 394510,
+          "name": "HELLDIVERS™ Dive Harder Edition",
+          "rank": 24,
+          "achievements": {
+            "earned": 25,
+            "total": 39
+          },
+          "rarest": {
+            "name": "The element of Supplies",
+            "percent": 6.1
+          },
+          "cover": "assets/steam/394510.webp"
+        },
+        {
+          "appid": 553850,
+          "name": "HELLDIVERS™ 2",
+          "rank": 30,
+          "achievements": {
+            "earned": 23,
+            "total": 38
+          },
+          "rarest": {
+            "name": "Let's call it a draw",
+            "percent": 25.5
+          },
+          "cover": "assets/steam/553850.webp"
+        },
+        {
+          "appid": 1623730,
+          "name": "Palworld",
+          "rank": 32,
+          "achievements": {
+            "earned": 27,
+            "total": 75
+          },
+          "rarest": {
+            "name": "Sphere Craftsman",
+            "percent": 14.3
+          },
+          "cover": "assets/steam/1623730.webp"
+        },
+        {
+          "appid": 1426210,
+          "name": "It Takes Two",
+          "rank": 47,
+          "achievements": {
+            "earned": 6,
+            "total": 20
+          },
+          "rarest": {
+            "name": "Force Triangulated",
+            "percent": 7.9
+          },
+          "cover": "assets/steam/1426210.webp"
+        },
+        {
+          "appid": 448510,
+          "name": "Overcooked",
+          "rank": 48,
+          "achievements": {
+            "earned": 5,
+            "total": 12
+          },
+          "rarest": {
+            "name": "Closest Friends",
+            "percent": 15.5
+          },
+          "cover": "assets/steam/448510.webp"
+        },
+        {
+          "appid": 2567870,
+          "name": "Chained Together",
+          "rank": 54,
+          "achievements": {
+            "earned": 13,
+            "total": 16
+          },
+          "rarest": {
+            "name": "The Garden",
+            "percent": 28.3
+          },
+          "cover": "assets/steam/2567870.webp"
+        },
+        {
+          "appid": 105600,
+          "name": "Terraria",
+          "rank": 61,
+          "achievements": {
+            "earned": 17,
+            "total": 137
+          },
+          "rarest": {
+            "name": "Where's My Honey?",
+            "percent": 41.4
+          },
+          "cover": "assets/steam/105600.webp"
+        },
+        {
+          "appid": 1568590,
+          "name": "Goose Goose Duck",
+          "rank": 64,
+          "achievements": {
+            "earned": 6,
+            "total": 38
+          },
+          "rarest": {
+            "name": "The Winner's Circle",
+            "percent": 40.9
+          },
+          "cover": "assets/steam/1568590.webp"
+        }
+      ]
+    },
+    {
+      "name": "Stories & open worlds",
+      "games": [
+        {
+          "appid": 1091500,
+          "name": "Cyberpunk 2077",
+          "rank": 6,
+          "achievements": {
+            "earned": 23,
+            "total": 57
+          },
+          "rarest": {
+            "name": "Must Be Rats",
+            "percent": 11.7
+          },
+          "cover": "assets/steam/1091500.webp"
+        },
+        {
+          "appid": 292030,
+          "name": "The Witcher 3: Wild Hunt — Remastered",
+          "rank": 9,
+          "achievements": {
+            "earned": 44,
+            "total": 78
+          },
+          "rarest": {
+            "name": "Let the Good Times Roll!",
+            "percent": 8.7
+          },
+          "cover": "assets/steam/292030.webp"
+        },
+        {
+          "appid": 1903340,
+          "name": "Clair Obscur: Expedition 33",
+          "rank": 15,
+          "achievements": {
+            "earned": 44,
+            "total": 55
+          },
+          "rarest": {
+            "name": "Aiding the Enemy",
+            "percent": 13.5
+          },
+          "cover": "assets/steam/1903340.webp"
+        },
+        {
+          "appid": 990080,
+          "name": "Hogwarts Legacy",
+          "rank": 22,
+          "achievements": {
+            "earned": 20,
+            "total": 45
+          },
+          "rarest": {
+            "name": "The Gryffindor in the Graveyard",
+            "percent": 19.5
+          },
+          "cover": "assets/steam/990080.webp"
+        },
+        {
+          "appid": 1190460,
+          "name": "DEATH STRANDING",
+          "rank": 31,
+          "achievements": {
+            "earned": 32,
+            "total": 63
+          },
+          "rarest": {
+            "name": "Deliveries Done",
+            "percent": 25.2
+          },
+          "cover": "assets/steam/1190460.webp"
+        },
+        {
+          "appid": 998940,
+          "name": "隐形守护者 The Invisible Guardian",
+          "rank": 40,
+          "achievements": {
+            "earned": 13,
+            "total": 15
+          },
+          "rarest": {
+            "name": "丧钟为谁而鸣",
+            "percent": 44.3
+          },
+          "cover": "assets/steam/998940.webp"
+        },
+        {
+          "appid": 1850570,
+          "name": "DEATH STRANDING DIRECTOR'S CUT",
+          "rank": 43,
+          "achievements": {
+            "earned": 46,
+            "total": 63
+          },
+          "rarest": {
+            "name": "The Post Guides the Present",
+            "percent": 18
+          },
+          "cover": "assets/steam/1850570.webp"
+        },
+        {
+          "appid": 72850,
+          "name": "The Elder Scrolls V: Skyrim",
+          "rank": 51,
+          "achievements": {
+            "earned": 2,
+            "total": 75
+          },
+          "rarest": {
+            "name": "Bleak Falls Barrow",
+            "percent": 74.8
+          },
+          "cover": "assets/steam/72850.webp"
+        },
+        {
+          "appid": 518790,
+          "name": "theHunter: Call of the Wild™",
+          "rank": 55,
+          "achievements": {
+            "earned": 6,
+            "total": 160
+          },
+          "rarest": {
+            "name": "Stay On Target",
+            "percent": 48.9
+          },
+          "cover": "assets/steam/518790.webp"
+        },
+        {
+          "appid": 203160,
+          "name": "Tomb Raider Game of the Year",
+          "rank": 69,
+          "achievements": {
+            "earned": 1,
+            "total": 50
+          },
+          "rarest": {
+            "name": "One Smart Cookie",
+            "percent": 56.6
+          },
+          "cover": "assets/steam/203160.webp"
+        },
+        {
+          "appid": 365450,
+          "name": "Hacknet",
+          "rank": 70,
+          "achievements": {
+            "earned": 1,
+            "total": 11
+          },
+          "rarest": {
+            "name": "Entropy",
+            "percent": 31.8
+          },
+          "cover": "assets/steam/365450.webp"
+        }
+      ]
+    },
+    {
+      "name": "Other",
+      "games": [
+        {
+          "appid": 495890,
+          "name": "Montaro",
+          "rank": 67,
+          "achievements": {
+            "earned": 14,
+            "total": 15
+          },
+          "rarest": {
+            "name": "Doge rains from above",
+            "percent": 24.1
+          },
+          "cover": "assets/steam/495890.webp"
+        }
+      ]
+    }
+  ]
+}
