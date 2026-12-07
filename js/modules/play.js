@@ -13,6 +13,10 @@
 //
 // No game shows its own hours, and the page shows nothing about when a game was played: only
 // the total hours. data/steam.json holds no more than that.
+//
+// The section is folded: only its heading, "Off the clock: I play", shows until the reader opens
+// it with the button the heading holds. The games are fetched and drawn on the first opening, so
+// a reader who never opens it loads nothing. A link to #play (the nav item, a shared URL) opens it.
 
 import { dropFallback, showFallback } from './fallback.js';
 import { flipIn } from './flip.js';
@@ -176,7 +180,7 @@ function kindChips(groups, wall) {
   return chips;
 }
 
-export async function initPlay() {
+async function drawPlay() {
   const container = document.getElementById('play-shelf');
   if (!container) return;
   try {
@@ -200,4 +204,27 @@ export async function initPlay() {
     console.error('Failed to load the Play section:', err);
     showFallback('play-shelf');
   }
+}
+
+export function initPlay() {
+  const toggle = document.querySelector('.play-toggle');
+  const body = document.getElementById('play-body');
+  if (!toggle || !body) return;
+  let drawn = false;
+  const setOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    body.classList.toggle('is-open', open);
+    if (open && !drawn) {
+      drawn = true;
+      drawPlay();
+    }
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (e) => {
+    if (e.target.closest?.('a[href="#play"]')) setOpen(true);
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#play') setOpen(true);
+  });
+  if (location.hash === '#play') setOpen(true);
 }

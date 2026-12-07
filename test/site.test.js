@@ -150,8 +150,11 @@ const STEAM = {
 
 test('the Play section and its nav item appear with Steam data, with a plain copy of every game', () => {
   const withPlay = renderSite({ ...data, steam: STEAM });
-  assert.match(withPlay, /<section class="section" id="play">/);
+  assert.match(withPlay, /<section class="section play-section" id="play">/);
   assert.ok(withPlay.includes('<a href="#play">Play</a>'));
+  // Folded: the heading is a closed button that controls the rest of the section.
+  assert.match(withPlay, /<h2[^>]*><button class="play-toggle" type="button" aria-expanded="false" aria-controls="play-body">Off the clock: I play<\/button><\/h2>/);
+  assert.match(withPlay, /id="play-body"[\s\S]*id="play-shelf"/, 'the games sit inside the folded body');
   assert.match(withPlay, /id="play-shelf"[^>]*><\/div>/, '#play-shelf stays empty, so its load placeholder holds');
   const copy = withPlay.match(/data-fallback-for="play-shelf">([\s\S]*?)<\/section>/)[1];
   for (const group of STEAM.groups) {

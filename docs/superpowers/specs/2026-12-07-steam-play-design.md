@@ -79,6 +79,9 @@ the Dota rank, or any game's hours. e needed per-game hours to read as a board.
   and a nav item only when `data/steam.json` exists, with a plain copy (kinds and game names,
   nothing that changes daily) for crawlers. The workflow re-renders `index.html`, because a
   push made with GITHUB_TOKEN starts no Build CV run.
+- Folded by default (the owner's call after the first real data): only the heading "Off the
+  clock: I play" and a + / – button show; the games are fetched on the first opening. The nav
+  item and a link to `#play` open it.
 - The look is judgement 17 in `docs/DESIGN.md`.
 
 ## Left to the builder (calls made)

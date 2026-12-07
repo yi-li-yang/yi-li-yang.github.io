@@ -138,4 +138,7 @@ Confirm these or add them to the system.
     stone, and the accent marks focus only. By Yili's choice the page shows no game's own
     hours (Dota 2 alone has more than ten thousand, which flattens any scale), nothing about
     what was played lately, and no Dota rank ("people don't know what it is"). On a phone the
-    main game sits beside its name and the wall scrolls sideways in three rows.
+    main game sits beside its name and the wall scrolls sideways in three rows. The section is
+    folded by Yili's choice: only the heading "Off the clock: I play" shows, with the same
+    hairline + / – square as "How it was built", and the games load on the first opening. The
+    nav item and any link to #play open it. Without JavaScript it shows unfolded.

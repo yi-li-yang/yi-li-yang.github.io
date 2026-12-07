@@ -2107,6 +2107,60 @@
    the right. Covers carry the colour; the frame stays in the stone neutrals, and the accent
    marks focus only. No game shows its own hours. */
 
+/* The fold. Only the heading shows until its button opens the rest. The button is marked like
+   Featured's "How it was built": a hairline square holding + or –. Under .js the body stays
+   hidden until opened; without JavaScript it always shows, since nothing could open it, and the
+   square is left out. */
+.play-heading {
+  margin-bottom: 0;
+}
+
+.play-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.js .play-toggle::after {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--edge);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--muted);
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.js .play-toggle[aria-expanded="true"]::after {
+  content: "\2013";
+}
+
+.js .play-toggle:hover::after,
+.js .play-toggle[aria-expanded="true"]::after {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.play-body {
+  padding-top: var(--space-8);
+}
+
+.js .play-body:not(.is-open) {
+  display: none;
+}
+
 .play {
   position: relative;
 }
