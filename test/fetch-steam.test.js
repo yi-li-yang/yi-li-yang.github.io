@@ -10,7 +10,7 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { buildPlay, profileOf, rarestOf, run, OTHER } from '../scripts/fetch-steam.js';
+import { buildPlay, isAdult, profileOf, rarestOf, run, OTHER } from '../scripts/fetch-steam.js';
 
 const KEY = 'test-key-never-logged-0123456789';
 const quiet = () => {};
@@ -180,6 +180,15 @@ test('a delisted game keeps the classic cover address; a listed one uses its own
   const games = buildPlay({ owned: OWNED, items: ITEMS, tagNames, config: CONFIG }).flatMap((g) => g.games);
   assert.equal(games.find((g) => g.appid === 90).coverUrl, 'steam/apps/90/library_600x900.jpg');
   assert.equal(games.find((g) => g.appid === 10).coverUrl, 'steam/apps/10/h4sh/library_600x900_2x.jpg');
+});
+
+test('isAdult: an adult tag in the top three, or Hentai or NSFW anywhere in the top twelve', () => {
+  const pet = ['Free to Play', 'Cute', 'Anime', 'Sexual Content', 'Casual', 'Relaxing', 'Hentai'];
+  assert.equal(isAdult({}, pet), true);
+  const rpg = ['RPG', 'Open World', 'Story Rich', 'Fantasy', 'Mature', 'Choices Matter', 'Atmospheric', 'Nudity',
+    'Great Soundtrack', 'Singleplayer', 'Action', 'Third Person', 'Sexual Content', 'Hentai'];
+  assert.equal(isAdult({ content_descriptorids: [1, 5] }, rpg), false, 'lower down, the tags say nothing');
+  assert.equal(isAdult({ content_descriptorids: [3] }, ['Puzzle']), true);
 });
 
 test('rarestOf picks the unlocked achievement the fewest players have, to a tenth of a percent, never 0', () => {

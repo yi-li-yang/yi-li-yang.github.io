@@ -62,6 +62,11 @@ const GAME = 0;
 const ADULT_DESCRIPTORS = new Set([3, 4]);
 const ADULT_TAGS = new Set(['Sexual Content', 'Hentai', 'NSFW']);
 const ADULT_TAG_RANK = 3;
+// "Hentai" and "NSFW" are not voted onto a mainstream game at all, so anywhere in the top 12
+// they mark one: VPet-Simulator (7th) and Muse Dash (11th), whose "Sexual Content" sits 4th and
+// 5th. None of the shown games with "Sexual Content" or "Nudity" lower down carries either.
+const EXPLICIT_TAGS = new Set(['Hentai', 'NSFW']);
+const EXPLICIT_TAG_RANK = 12;
 
 export const OTHER = 'Other';
 
@@ -81,7 +86,8 @@ function tagsOf(item, tagNames) {
 
 export function isAdult(item, tags) {
   return (item?.content_descriptorids ?? []).some((id) => ADULT_DESCRIPTORS.has(id))
-    || tags.slice(0, ADULT_TAG_RANK).some((tag) => ADULT_TAGS.has(tag));
+    || tags.slice(0, ADULT_TAG_RANK).some((tag) => ADULT_TAGS.has(tag))
+    || tags.slice(0, EXPLICIT_TAG_RANK).some((tag) => EXPLICIT_TAGS.has(tag));
 }
 
 // A store item that says it is something other than a game: software, a tool, a video. A game
