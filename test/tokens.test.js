@@ -48,10 +48,11 @@ test('an unknown id in a new scheme does not resolve', () => {
 });
 
 test('service keys that became derived no longer resolve', () => {
-  for (const k of ['menteesSupervised', 'invitedTalks', 'fundingAwarded', 'proposalFunders']) {
+  for (const k of ['menteesSupervised', 'invitedTalks', 'fundingAwarded', 'proposalFunders', 'peerReviews']) {
     assert.equal(cite(`service.${k}`), null, k);
   }
-  assert.match(cite('service.peerReviews').text, /= 8$/);
+  assert.match(cite('derived.peerReviewCount').text, /= 9$/);
+  assert.match(cite('service.nsfProposalReviews').text, /= 1$/);
 });
 
 test('the cover-letter sender comes from the profile', () => {

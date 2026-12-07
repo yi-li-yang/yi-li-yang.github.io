@@ -2,7 +2,7 @@
   "_edit": "DERIVED — written by scripts/build-site-json.js. Never edit; run `npm run build`. Edit data/*.json instead.",
   "role": "AI Scientist – Geospatial & Remote Sensing",
   "service": {
-    "peerReviews": 8,
+    "peerReviews": 9,
     "nsfProposalReviews": 1,
     "mentees": 8,
     "invitedTalksPanels": 5,

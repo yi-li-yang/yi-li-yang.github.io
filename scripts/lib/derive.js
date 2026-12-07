@@ -2,7 +2,8 @@
 //
 // scripts/lib/derive.js
 //
-// PURE, OFFLINE. Every count that summarises a list lives here, once. The CV macros
+// PURE, OFFLINE. Every count that summarises a list lives here, once (mentees, talks, funding,
+// manuscript peer reviews). The CV macros
 // (emit-metrics-tex.js), the citation resolver (lib/tokens.js) and the site's derived file
 // (build-site-json.js) all read derivedFacts(), so the PDFs, the site and the applications
 // cannot disagree about a number.
@@ -155,10 +156,41 @@ export function compactAmount(value) {
   return exact ? text : `~${text}`;
 }
 
+// Manuscript peer reviews: one entry per review report, journal and year only (the list is
+// public, and peer review is confidential). `status: "in progress"` marks an accepted review
+// that is not yet submitted; it is counted and never printed.
+const REVIEW_STATUSES = new Set(['in progress']);
+
+export function validatePeerReviews(peerReviews) {
+  const reviews = peerReviews.reviews;
+  if (!Array.isArray(reviews)) throw new Error('data/peer-reviews.json: "reviews" must be a list.');
+  reviews.forEach((r, i) => {
+    const where = `data/peer-reviews.json reviews[${i}]`;
+    if (typeof r.journal !== 'string' || !r.journal.trim()) {
+      throw new Error(`${where}: journal must be non-empty text.`);
+    }
+    if (!Number.isInteger(r.year)) throw new Error(`${where} (${r.journal}): year must be an integer.`);
+    if (r.status !== undefined && !REVIEW_STATUSES.has(r.status)) {
+      throw new Error(`${where} (${r.journal}): unknown status "${r.status}". Use "in progress" or leave it out.`);
+    }
+    for (const key of Object.keys(r)) {
+      if (!['journal', 'year', 'status'].includes(key)) {
+        throw new Error(
+          `${where} (${r.journal}): unknown field "${key}". Record the journal and the year only; ` +
+            'a title, manuscript ID or author name must not be published.',
+        );
+      }
+    }
+  });
+}
+
+export const peerReviewCount = (peerReviews) => (peerReviews.reviews ?? []).length;
+
 export function derivedFacts(data) {
   const talks = talkCounts(data.talks);
   const total = fundingTotal(data.awards);
   return {
+    peerReviewCount: peerReviewCount(data.peerReviews),
     menteeCount: menteeCount(data.mentorship),
     invitedTalksPanels: talks.invitedTalksPanels,
     conferenceEvents: talks.conferenceEvents,

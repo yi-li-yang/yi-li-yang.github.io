@@ -29,7 +29,7 @@ Every fact has an owner (who may write it). Partition storage by owner:
 | ORCID / GitHub / Scholar | API + scrape | `data/stats.json` | `scripts/update-stats.js` only |
 | You (web cards) | hand | `data/pill-tags.json`, `data/show_repo.json` | you only |
 | You (publications) | curated; APIs *propose* | `cv/publications.bib` | you only |
-| You (CV facts) | hand | `data/experience.json`, `education.json`, `mentorship.json`, `talks.json`, `initiatives.json`, `profile.json`, `awards.json`, `service.json`, … (the `.tex` shells hold layout only) | you only |
+| You (CV facts) | hand | `data/experience.json`, `education.json`, `mentorship.json`, `talks.json`, `initiatives.json`, `profile.json`, `awards.json`, `peer-reviews.json`, `service.json`, … (the `.tex` shells hold layout only) | you only |
 | You (the page layout) | hand | `site/index.njk` | you only |
 | Derived | pure render | `index.html`, `cv/**/generated/*`, `data/publications.json`, `data/site.json`, `assets/*.pdf` | scripts only |
 | Each project repo (its `docs/preview.webp`) | ingest | `assets/previews/*`, `data/previews.json` | `scripts/fetch-previews.js` only |
@@ -101,12 +101,14 @@ You author the rest of `data/*.json`, `cv/publications.bib`, the `.tex` shells (
 the `.njk` templates, and the site source. **Never hand-edit a generated file** — the
 next build silently reverts it.
 
-A count is never typed next to its list. Mentees, talks and the funding total are counted
-from `data/mentorship.json`, `data/talks.json` and `data/awards.json` by
-`scripts/lib/derive.js`; `data/service.json` keeps only numbers no list stands behind. The
+A count is never typed next to its list. Mentees, talks, the funding total and manuscript peer
+reviews are counted from `data/mentorship.json`, `data/talks.json`, `data/awards.json` and
+`data/peer-reviews.json` by `scripts/lib/derive.js`; `data/service.json` keeps only numbers no list stands behind. The
 funding total counts every award, in-kind ones (cloud credits) included; an award's
 `amount.inKind` and `role` say what it is and what part you played, and `fundingCash` and
 `fundingInKind` split the total, so the website card can say "incl. $70K GCP credits".
+`data/peer-reviews.json` holds one entry per review report with the journal and the year only,
+because the repo is public and peer review is confidential; the validator refuses any other field.
 
 ---
 

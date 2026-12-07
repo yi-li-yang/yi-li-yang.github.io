@@ -25,7 +25,7 @@ test('site.json service counts match the CV', () => {
   assert.deepEqual(
     { peer: s.peerReviews, nsf: s.nsfProposalReviews, mentees: s.mentees, invited: s.invitedTalksPanels,
       conferences: s.conferenceEvents, anyInvited: s.invited, funding: s.funding },
-    { peer: 8, nsf: 1, mentees: 8, invited: 5, conferences: 15, anyInvited: 7,
+    { peer: 9, nsf: 1, mentees: 8, invited: 5, conferences: 15, anyInvited: 7,
       funding: { value: 169749, display: '~$170K', inKind: { value: 70000, display: '$70K', label: 'GCP credits' } } },
   );
 });

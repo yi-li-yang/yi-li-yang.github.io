@@ -110,7 +110,7 @@ from data, not a literal).
   Never type a `\nocite` into `BIOSKETCH.tex`; `test/shells.test.js` fails if one appears.
 - **Every other CV fact is one edit too.** Education, mentorship, talks, initiatives, the research
   scope and contact details live in `data/*.json`; both `.tex` shells hold layout and `\input`s
-  only. A count is never typed beside its list: mentees, talks and funding are counted by
+  only. A count is never typed beside its list: mentees, talks, funding and manuscript peer reviews are counted by
   `scripts/lib/derive.js`, and `data/service.json` keeps only numbers no list stands behind.
 
 ---
@@ -124,10 +124,10 @@ yi-li-yang.github.io/                 CURRENT (keep)
 ├── robots.txt                        keeps crawlers off applications/, docs/, cv/, … (never data/ js/ css/ assets/)
 ├── data/ stats.json claude-skills.json livability-atlas.json previews.json steam.json  (script-written)
 │         pill-tags.json show_repo.json flagships.json play.json  (hand-written)
-│         education.json mentorship.json talks.json initiatives.json profile.json
+│         education.json mentorship.json talks.json peer-reviews.json initiatives.json profile.json
 │         experience.json awards.json service.json skills.json …  (hand-written CV facts)
 │         publications.json site.json                            (script-written by `npm run build`)
-├── scripts/lib/derive.js             every count that summarises a list (mentees, talks, funding)
+├── scripts/lib/derive.js             every count that summarises a list (mentees, talks, funding, peer reviews)
 ├── assets/previews/                  (script-written) each opted-in repo's own preview image
 ├── assets/steam/                     (script-written) a small cover for each game the Play section shows
 ├── scripts/update-stats.js           working ingest (ORCID/GitHub/Scholar, fail-safe)

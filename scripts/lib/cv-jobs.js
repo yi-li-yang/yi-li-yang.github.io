@@ -167,6 +167,8 @@ export function canonicalJobs(data) {
         mentees: p.mentees.map((m, i) => ({ ...m, end: i < p.mentees.length - 1 ? '\\\\' : '' })),
       })),
     }),
-    bio('services', 'data/talks.json + data/service.json', { talks: talksView(data.talks) }),
+    bio('services', 'data/talks.json + data/service.json + data/peer-reviews.json', {
+      talks: talksView(data.talks),
+    }),
   ];
 }

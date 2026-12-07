@@ -1,7 +1,7 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-01T14:04:36.120Z",
+  "generatedAt": "2026-12-02T11:30:03.751Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 18,
