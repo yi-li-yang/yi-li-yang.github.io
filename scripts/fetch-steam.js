@@ -349,6 +349,9 @@ export async function run({
   // Achievements for every played game: the total needs them all, the shown games their own.
   const games = libraryGames(owned, items);
   const played = games.filter((g) => g.playtime_forever > 0).map((g) => g.appid);
+  // Counts only, never names: the log of a public repository's workflow is public.
+  log(`Library from Steam: ${owned.length} titles, ${games.length} of them games `
+    + `(${owned.length - games.length} software, demos or tools left out), ${played.length} games played.`);
   const lists = await pool(played, (appid) => playerAchievements({ apiOrigin, key, steamId, appid, log }));
   const listByApp = new Map(played.map((appid, i) => [appid, lists[i]]));
   const achievementsByApp = new Map(played.map((appid, i) => {
