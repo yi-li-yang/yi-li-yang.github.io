@@ -79,6 +79,11 @@ the Dota rank, or any game's hours. e needed per-game hours to read as a board.
   and a nav item only when `data/steam.json` exists, with a plain copy (kinds and game names,
   nothing that changes daily) for crawlers. The workflow re-renders `index.html`, because a
   push made with GITHUB_TOKEN starts no Build CV run.
+- The threshold is 2 hours, Steam's refund window (the owner's call after the first real data,
+  replacing 10 hours): a game played past it was kept, however long it was played after. With
+  it the wall holds 70 games. Getting Over It, Besiege, Goose Goose Duck and theHunter are
+  placed by hand, since their tags put them in the wrong kind. A game with "Hentai" or "NSFW"
+  in its top 12 tags is treated as adult too (VPet-Simulator, Muse Dash).
 - Folded by default (the owner's call after the first real data): only the heading "Off the
   clock: I play" and a + / – button show; the games are fetched on the first opening. The nav
   item and a link to `#play` open it.

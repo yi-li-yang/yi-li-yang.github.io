@@ -2202,7 +2202,7 @@
 
 .player-wall {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
   gap: var(--space-1);
   margin: var(--space-6) 0 var(--space-4);
   padding: 0;
@@ -2251,7 +2251,7 @@
 }
 
 .play-kinds .filter-chip {
-  gap: var(--space-2);
+  gap: var(--space-1);
   padding: 0 var(--space-2);
 }
 
@@ -2358,7 +2358,7 @@
 .js #thoughts-grid:empty       { min-height: 650px; }
 .js #publications-grid:empty   { min-height: 640px; }
 .js #stats:empty               { min-height: 240px; }
-.js #play-shelf:empty          { min-height: 410px; }
+.js #play-shelf:empty          { min-height: 470px; }
 
 @media (max-width: 1200px) {
   .js #flagships:empty           { min-height: 730px; }
@@ -2371,7 +2371,7 @@
   .js #lang-chart-skills:empty   { min-height: 320px; }
   .js #publications-grid:empty   { min-height: 700px; }
   .js #stats:empty               { min-height: 280px; }
-  .js #play-shelf:empty          { min-height: 720px; }
+  .js #play-shelf:empty          { min-height: 880px; }
   .js .pill-cluster:empty        { min-height: 25px; }
 }
 
