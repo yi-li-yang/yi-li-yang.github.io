@@ -57,6 +57,7 @@
           <a href="#thoughts">Projects</a>
           <a href="#publications">Publications</a>
           <a href="#stats-panel">Metrics</a>
+          <% if play %><a href="#play">Play</a><% endif %>
         </nav>
         <a class="btn btn-secondary header-cta" href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
       </div>
@@ -268,6 +269,29 @@
           <div id="stats"></div>
         </div>
       </section>
+
+      <!-- ── Play ───────────────────────────────── -->
+      <!-- Rendered by js/modules/play.js from data/steam.json, which scripts/fetch-steam.js
+           writes daily from the Steam library and data/play.json. No steam.json, no section. -->
+      <% if play %>
+      <section class="section" id="play">
+        <div class="container">
+          <h2 class="section-heading">Play</h2>
+          <p class="section-lede">Off the clock: the games I have spent real time in, grouped by their Steam tags. Updated daily from Steam.</p>
+          <div class="play" id="play-shelf"></div>
+          <div class="fallback" data-fallback-for="play-shelf">
+            <% for group in play %>
+            <h3><< group.name >></h3>
+            <ul>
+              <% for name in group.games %>
+              <li><< name >></li>
+              <% endfor %>
+            </ul>
+            <% endfor %>
+          </div>
+        </div>
+      </section>
+      <% endif %>
 
     </main>
 

@@ -33,7 +33,7 @@ The real, implemented site is **vanilla**:
   template, run `npm run build` (or `npm run site`) before you preview,
 - `css/visual-preference/{fonts,tokens}.css` (Yili's visual system, copied
   at a stated version — never edit) + `css/variables.css` + `base.css` + `components.css`,
-- ES modules: `js/main.js` → `js/modules/{nav,links,contact,stats,flagships,thoughts,skills,tools,publications}.js`,
+- ES modules: `js/main.js` → `js/modules/{nav,links,contact,stats,flagships,thoughts,skills,tools,publications,play}.js`,
   plus `card-row.js`, the sideways card row that `flagships`, `thoughts` and `publications` share,
   `flip.js`, which flips every number in the first time it scrolls into view,
   and `motion.js` with `motion-timeline.js`, which move each Featured image through a stack of
@@ -122,24 +122,28 @@ yi-li-yang.github.io/                 CURRENT (keep)
 ├── site/index.njk                    the page template (SOURCE) -> index.html (DERIVED, `npm run build`)
 ├── index.html  css/  js/modules/     vanilla site
 ├── robots.txt                        keeps crawlers off applications/, docs/, cv/, … (never data/ js/ css/ assets/)
-├── data/ stats.json claude-skills.json livability-atlas.json previews.json  (script-written)
-│         pill-tags.json show_repo.json flagships.json          (hand-written)
+├── data/ stats.json claude-skills.json livability-atlas.json previews.json steam.json  (script-written)
+│         pill-tags.json show_repo.json flagships.json play.json  (hand-written)
 │         education.json mentorship.json talks.json initiatives.json profile.json
 │         experience.json awards.json service.json skills.json …  (hand-written CV facts)
 │         publications.json site.json                            (script-written by `npm run build`)
 ├── scripts/lib/derive.js             every count that summarises a list (mentees, talks, funding)
 ├── assets/previews/                  (script-written) each opted-in repo's own preview image
+├── assets/steam/                     (script-written) a small cover for each game the Play section shows
 ├── scripts/update-stats.js           working ingest (ORCID/GitHub/Scholar, fail-safe)
 ├── scripts/fetch-skills.js           ingest: skills in yi-li-yang/skills -> data/claude-skills.json (fail-safe)
 ├── scripts/fetch-atlas.js            ingest: the Livability Atlas's live data bundle -> data/livability-atlas.json (fail-safe)
 ├── scripts/fetch-previews.js         ingest: each `preview: true` repo's docs/preview.webp -> assets/previews/ + data/previews.json (fail-safe)
+├── scripts/fetch-steam.js            ingest: the Steam library, as data/play.json chooses -> data/steam.json + assets/steam/ (fail-safe;
+│                                     no game's own hours are written, only the library total)
 ├── scripts/capture-featured.js       by hand (`npm run capture:featured`): the frames of the Featured images' motion, from the two live apps
 │                                     -> assets/showcase/{rts-zoom,atlas-presets}/ + assets/showcase/featured-record.json (script-written)
 ├── scripts/render-og-card.js         by hand (`npm run og-card`): the share card, site/og-card.njk + data/ -> assets/og-card.png
 │                                     (script-written; test/og-card.test.js fails when it is older than its inputs)
 ├── test/                             `npm test` (node --test)
 ├── .github/workflows/update-stats.yml monthly cron
-├── .github/workflows/update-previews.yml daily cron: previews + the skills list; commits on main only, starts no CV build
+├── .github/workflows/update-previews.yml daily cron: previews, the skills list and Steam, then re-renders index.html;
+│                                     commits on main only, starts no CV build
 ├── docs/  CLAUDE.md  README.md
 │
 │                                     TARGET ADDITIONS
@@ -164,7 +168,8 @@ yi-li-yang.github.io/                 CURRENT (keep)
 ## Identifiers (already in `data/stats.json.profiles`)
 
 ORCID `0000-0002-1791-3899` · GitHub `yi-li-yang` · Scholar `8I00DowAAAAJ` · LinkedIn `yiliyang`.
-CI secrets already in use: `GH_PAT` (as `GH_USER_TOKEN`), `SERPAPI_KEY`.
+CI secrets already in use: `GH_PAT` (as `GH_USER_TOKEN`), `SERPAPI_KEY`, `STEAM_API_KEY`.
+Steam account (in `data/play.json`): SteamID64 `76561198136434703`.
 
 ---
 

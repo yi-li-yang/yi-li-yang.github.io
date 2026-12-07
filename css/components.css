@@ -2101,7 +2101,186 @@
   display: block;
 }
 
+/* ── Play ────────────────────────────────────── */
+/* js/modules/play.js: the player profile. The most played game stands on the left; the totals
+   (the same readouts as Academic metrics, .stat-card), the wall of covers and the kinds share
+   the right. Covers carry the colour; the frame stays in the stone neutrals, and the accent
+   marks focus only. No game shows its own hours. */
+
+.play {
+  position: relative;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.player-main {
+  margin: 0;
+}
+
+.player-main-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.player-main figcaption {
+  margin-top: var(--space-3);
+}
+
+.player-main-name {
+  margin-top: var(--space-1);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.play-readouts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.player-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: var(--space-1);
+  margin: var(--space-6) 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.player-wall li {
+  transition: opacity var(--transition);
+}
+
+.player-wall li.is-dim {
+  opacity: 0.18;
+}
+
+.player-wall-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.player-wall-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.player-wall-item:focus-visible {
+  outline: var(--focus-width) solid var(--lichen);
+  outline-offset: var(--focus-offset);
+}
+
+/* A cover that failed to download keeps its place as an empty frame. */
+.is-blank {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.play-kinds {
+  gap: var(--space-1);
+  margin-bottom: 0;
+}
+
+.play-kinds .filter-chip {
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+}
+
+/* The card a cover opens on hover or focus: a floating panel, so it takes the one shadow. */
+.play-tip {
+  position: absolute;
+  z-index: 5;
+  width: 232px;
+  padding: var(--space-3);
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  box-shadow: var(--float);
+  pointer-events: none;
+}
+
+.play-tip[hidden] { display: none; }
+
+.play-tip-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.play-tip-kind,
+.play-tip-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.play-tip-label {
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+/* "35 / 50" beside a thin bar: the share of a game's achievements unlocked. */
+.play-ach {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.play-ach-bar {
+  flex: 1 1 auto;
+  min-width: var(--space-12);
+  height: 2px;
+  background: var(--rule);
+}
+
+.play-ach-fill {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.play-tip-rare {
+  margin-top: var(--space-2);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.play-tip-rare-name {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .play-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .player { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .player-main { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-4); align-items: end; }
+  .player-main figcaption { margin-top: 0; }
+  .player-wall { grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-template-columns: none; grid-auto-columns: 52px; overflow-x: auto; }
+  .play-kinds { flex-wrap: nowrap; overflow-x: auto; }
+  .play-kinds .filter-chip { flex: none; }
+}
+
 /* ── Load placeholders ───────────────────────── */
+
 /* Sections filled by JS hold roughly their finished height while their data loads, so the
    page doesn't jump as each one arrives, and a deep link (#publications, #projects/…) lands
    where it was aimed. :empty stops matching the moment a module appends anything, so the placeholder needs no
@@ -2113,7 +2292,8 @@
 .js #lang-chart-skills:empty,
 .js #thoughts-grid:empty,
 .js #publications-grid:empty,
-.js #stats:empty {
+.js #stats:empty,
+.js #play-shelf:empty {
   border-radius: 0;
   background: transparent;
 }
@@ -2124,6 +2304,7 @@
 .js #thoughts-grid:empty       { min-height: 650px; }
 .js #publications-grid:empty   { min-height: 640px; }
 .js #stats:empty               { min-height: 240px; }
+.js #play-shelf:empty          { min-height: 410px; }
 
 @media (max-width: 1200px) {
   .js #flagships:empty           { min-height: 730px; }
@@ -2136,6 +2317,7 @@
   .js #lang-chart-skills:empty   { min-height: 320px; }
   .js #publications-grid:empty   { min-height: 700px; }
   .js #stats:empty               { min-height: 280px; }
+  .js #play-shelf:empty          { min-height: 720px; }
   .js .pill-cluster:empty        { min-height: 25px; }
 }
 
@@ -2146,6 +2328,7 @@
   .js #publications-grid:empty   { min-height: 870px; }
   .js #stats:empty               { min-height: 515px; }
   .js #stats-updated:empty       { min-height: 3em; }
+  .js #play-shelf:empty          { min-height: 700px; }
 }
 
 @media (max-width: 480px) {

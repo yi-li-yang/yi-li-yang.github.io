@@ -138,6 +138,35 @@ test('the page holds a plain copy of each JS-drawn section, beside an empty cont
   }
 });
 
+// data/steam.json is written by the daily ingest and is absent until its first run, so the Play
+// section is checked with a stand-in, whatever the working copy holds.
+const STEAM = {
+  profile: { since: 2014, hours: 15000, gamesPlayed: 100, gamesOwned: 150, achievements: 800, minHours: 10 },
+  groups: [
+    { name: 'Wuxia', games: [{ appid: 2, name: 'Sword & Story', rank: 2, cover: 'assets/steam/2.webp' }] },
+    { name: 'Competitive', games: [{ appid: 1, name: 'Big Game', rank: 1, cover: 'assets/steam/1.webp' }] },
+  ],
+};
+
+test('the Play section and its nav item appear with Steam data, with a plain copy of every game', () => {
+  const withPlay = renderSite({ ...data, steam: STEAM });
+  assert.match(withPlay, /<section class="section" id="play">/);
+  assert.ok(withPlay.includes('<a href="#play">Play</a>'));
+  assert.match(withPlay, /id="play-shelf"[^>]*><\/div>/, '#play-shelf stays empty, so its load placeholder holds');
+  const copy = withPlay.match(/data-fallback-for="play-shelf">([\s\S]*?)<\/section>/)[1];
+  for (const group of STEAM.groups) {
+    assert.ok(copy.includes(escaped(group.name)), group.name);
+    for (const game of group.games) assert.ok(copy.includes(escaped(game.name)), game.name);
+  }
+  assert.doesNotMatch(copy, /15000|15,000/, 'the copy carries no figure that changes every day');
+});
+
+test('without Steam data there is no Play section and no nav item', () => {
+  const without = renderSite({ ...data, steam: null });
+  assert.doesNotMatch(without, /id="play"/);
+  assert.ok(!without.includes('href="#play"'));
+});
+
 test('the page is marked DERIVED, fully rendered, and the same on every build', () => {
   assert.equal(page.split('\n')[1], DERIVED_MARKER);
   assert.doesNotMatch(page, /<<|>>|<%|%>|<#|#>/);

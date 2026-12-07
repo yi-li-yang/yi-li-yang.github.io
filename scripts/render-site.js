@@ -10,7 +10,7 @@
 //   - structured data: a schema.org ProfilePage whose subject is a Person (job, employer,
 //     education, topics, and the ORCID / Scholar / GitHub / LinkedIn profiles);
 //   - the job title, the logo walls and the contact links, in their final form;
-//   - a plain copy of each JS-drawn section (Featured, Skills, Projects, Publications), which
+//   - a plain copy of each JS-drawn section (Featured, Skills, Projects, Publications, Play), which
 //     js/modules/fallback.js removes once the section renders, or shows if it cannot.
 //
 // index.html is DERIVED: never edit it. Edit site/index.njk or data/. CI regenerates and
@@ -155,6 +155,14 @@ export function siteContext(data) {
     })),
     projects: projectTracks(data.showRepo),
     publications,
+    // The Play section's plain copy: each kind and its games, by name only, in name order. No
+    // figure and no rank, so index.html changes only when a game joins or leaves the wall.
+    play: data.steam?.groups?.length
+      ? data.steam.groups.map((group) => ({
+        name: group.name,
+        games: group.games.map((g) => g.name).sort((x, y) => x.localeCompare(y, 'en')),
+      }))
+      : null,
     logoWalls: site.logoWalls,
   };
 }
