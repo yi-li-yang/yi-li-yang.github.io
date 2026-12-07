@@ -223,12 +223,17 @@ async function getJson(url, label) {
   return res.json();
 }
 
+// Free games count too: a free-to-play game once played (include_played_free_games), and a game
+// held on a free licence, such as a Friend's Pass or a free weekend kept (include_free_sub),
+// which Steam otherwise leaves out. Team Fortress 2 and Split Fiction are both of these.
 async function ownedGames({ apiOrigin, key, steamId }) {
   const query = new URLSearchParams({
     key,
     steamid: steamId,
     include_appinfo: '1',
     include_played_free_games: '1',
+    include_free_sub: '1',
+    skip_unvetted_apps: '0',
     format: 'json',
   });
   const json = await getJson(`${apiOrigin}/IPlayerService/GetOwnedGames/v1/?${query}`, 'GetOwnedGames');
