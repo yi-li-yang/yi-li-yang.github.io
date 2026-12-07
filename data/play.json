@@ -4,7 +4,8 @@
     "What the website's Play section shows from the Steam library. scripts/fetch-steam.js reads",
     "this file every day and writes data/steam.json (DERIVED) and assets/steam/.",
     "steamId: the SteamID64 whose library is read. Its 'Game details' must stay public.",
-    "minHours: the playtime, in hours, a game needs to count and show on the wall.",
+    "minHours: the playtime, in hours, a game needs to count and show on the wall. 2 is Steam's refund",
+    "window: a game played past it was kept, however long it was played after.",
     "groups: tried in this order. A game joins the first group that names one of its topTags",
     "most-voted Steam tags (tag names as the Steam store spells them). A group with its own",
     "topTags looks only that far down, for broad tags such as Co-op that many games carry low",
@@ -14,7 +15,7 @@
     "and the page shows one total for the whole library."
   ],
   "steamId": "76561198136434703",
-  "minHours": 10,
+  "minHours": 2,
   "topTags": 12,
   "groups": [
     { "name": "Wuxia", "tags": ["Wuxia", "Martial Arts", "Xianxia"] },
