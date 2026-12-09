@@ -2,7 +2,7 @@
   "_edit": "DERIVED — written by scripts/fetch-steam.js (npm run ingest:steam) from the Steam library and the choices in data/play.json. Never edit; the next run reverts you.",
   "profile": {
     "since": 2014,
-    "hours": 15399,
+    "hours": 15400,
     "gamesPlayed": 84,
     "gamesOwned": 116,
     "achievements": 1490,
@@ -565,7 +565,7 @@
           },
           "rarest": {
             "name": "All Prosthetic Tools",
-            "percent": 31.1
+            "percent": 31.2
           },
           "cover": "assets/steam/814380.webp"
         },
@@ -871,7 +871,7 @@
           },
           "rarest": {
             "name": "The Gryffindor in the Graveyard",
-            "percent": 19.5
+            "percent": 19.4
           },
           "cover": "assets/steam/990080.webp"
         },
@@ -941,7 +941,7 @@
           },
           "rarest": {
             "name": "Stay On Target",
-            "percent": 48.9
+            "percent": 48.8
           },
           "cover": "assets/steam/518790.webp"
         },
@@ -969,7 +969,7 @@
           },
           "rarest": {
             "name": "Entropy",
-            "percent": 31.7
+            "percent": 31.8
           },
           "cover": "assets/steam/365450.webp"
         }
