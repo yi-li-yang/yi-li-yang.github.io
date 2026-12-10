@@ -2,7 +2,7 @@
   "_edit": "DERIVED — written by scripts/fetch-steam.js (npm run ingest:steam) from the Steam library and the choices in data/play.json. Never edit; the next run reverts you.",
   "profile": {
     "since": 2014,
-    "hours": 15400,
+    "hours": 15403,
     "gamesPlayed": 84,
     "gamesOwned": 116,
     "achievements": 1490,
@@ -565,7 +565,7 @@
           },
           "rarest": {
             "name": "All Prosthetic Tools",
-            "percent": 31.2
+            "percent": 31.1
           },
           "cover": "assets/steam/814380.webp"
         },
@@ -635,7 +635,7 @@
           },
           "rarest": {
             "name": "Fix the Travellers Wagon",
-            "percent": 45.8
+            "percent": 45.9
           },
           "cover": "assets/steam/1283410.webp"
         },
@@ -941,7 +941,7 @@
           },
           "rarest": {
             "name": "Stay On Target",
-            "percent": 48.8
+            "percent": 48.9
           },
           "cover": "assets/steam/518790.webp"
         },
