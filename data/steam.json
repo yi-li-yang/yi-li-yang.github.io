@@ -2,7 +2,7 @@
   "_edit": "DERIVED — written by scripts/fetch-steam.js (npm run ingest:steam) from the Steam library and the choices in data/play.json. Never edit; the next run reverts you.",
   "profile": {
     "since": 2014,
-    "hours": 15403,
+    "hours": 15405,
     "gamesPlayed": 84,
     "gamesOwned": 116,
     "achievements": 1490,
@@ -36,7 +36,7 @@
           },
           "rarest": {
             "name": "The First Lady Xuan",
-            "percent": 16.9
+            "percent": 17
           },
           "cover": "assets/steam/1876890.webp"
         },
@@ -64,7 +64,7 @@
           },
           "rarest": {
             "name": "The Fairy Couple",
-            "percent": 15.5
+            "percent": 15.6
           },
           "cover": "assets/steam/1638220.webp"
         },
@@ -91,14 +91,14 @@
         {
           "appid": 4115450,
           "name": "Phantom Blade Zero",
-          "rank": 52,
+          "rank": 50,
           "achievements": {
             "earned": 8,
             "total": 66
           },
           "rarest": {
             "name": "Blotting Out the Sky",
-            "percent": 81.1
+            "percent": 81.2
           },
           "cover": "assets/steam/4115450.webp"
         }
@@ -312,7 +312,7 @@
           },
           "rarest": {
             "name": "Kill the monster",
-            "percent": 29.3
+            "percent": 29.4
           },
           "cover": "assets/steam/1097420.webp"
         },
@@ -431,7 +431,7 @@
         {
           "appid": 535930,
           "name": "Two Point Hospital",
-          "rank": 50,
+          "rank": 51,
           "achievements": {
             "earned": 5,
             "total": 61
@@ -920,7 +920,7 @@
         {
           "appid": 72850,
           "name": "The Elder Scrolls V: Skyrim",
-          "rank": 51,
+          "rank": 52,
           "achievements": {
             "earned": 2,
             "total": 75
@@ -941,7 +941,7 @@
           },
           "rarest": {
             "name": "Stay On Target",
-            "percent": 48.9
+            "percent": 48.8
           },
           "cover": "assets/steam/518790.webp"
         },
