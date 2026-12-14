@@ -2,7 +2,7 @@
   "_edit": "DERIVED — written by scripts/fetch-steam.js (npm run ingest:steam) from the Steam library and the choices in data/play.json. Never edit; the next run reverts you.",
   "profile": {
     "since": 2014,
-    "hours": 15408,
+    "hours": 15409,
     "gamesPlayed": 84,
     "gamesOwned": 116,
     "achievements": 1490,
@@ -91,7 +91,7 @@
         {
           "appid": 4115450,
           "name": "Phantom Blade Zero",
-          "rank": 49,
+          "rank": 48,
           "achievements": {
             "earned": 8,
             "total": 66
@@ -312,7 +312,7 @@
           },
           "rarest": {
             "name": "Kill the monster",
-            "percent": 29.3
+            "percent": 29.4
           },
           "cover": "assets/steam/1097420.webp"
         },
@@ -565,7 +565,7 @@
           },
           "rarest": {
             "name": "All Prosthetic Tools",
-            "percent": 31.1
+            "percent": 31.2
           },
           "cover": "assets/steam/814380.webp"
         },
@@ -761,14 +761,14 @@
         {
           "appid": 448510,
           "name": "Overcooked",
-          "rank": 48,
+          "rank": 49,
           "achievements": {
             "earned": 5,
             "total": 12
           },
           "rarest": {
             "name": "Closest Friends",
-            "percent": 15.5
+            "percent": 15.4
           },
           "cover": "assets/steam/448510.webp"
         },
@@ -810,7 +810,7 @@
           },
           "rarest": {
             "name": "The Winner's Circle",
-            "percent": 40.9
+            "percent": 40.8
           },
           "cover": "assets/steam/1568590.webp"
         }
