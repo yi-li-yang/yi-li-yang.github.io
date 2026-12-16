@@ -13,6 +13,10 @@ name: Tailor CV
 
 on:
   push:
+    # A push filter that names tags but no branches runs only for tags, so branches are named
+    # too. The paths filter applies to branch pushes; GitHub does not apply it to tag pushes.
+    branches:
+      - '**'
     paths:
       - 'applications/**'
       - 'data/**'
