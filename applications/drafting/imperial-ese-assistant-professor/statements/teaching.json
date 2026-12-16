@@ -18,7 +18,7 @@
     {
       "paragraphs": [
         {
-          "text": "Sandeep Poudel, a PhD candidate, spent six months with me as an intern building one forecasting model for river discharge, wildfires and carbon fluxes across several ecosystems. The problem had no set answer, so I did not hand them one. We met once or twice a week. Sandeep Poudel showed me where the work stood, I asked questions for them to answer, and I offered my own ideas as options they were free to improve or turn down. They took many, turned down some, and their final choices were excellent. The work is now a preprint with Sandeep Poudel as first author.",
+          "text": "Sandeep Poudel, a PhD candidate, spent six months with me as an intern building one forecasting model for river discharge, wildfires and carbon fluxes across several ecosystems. The problem had no set answer, so I did not hand them one. We met once or twice a week. Sandeep showed me where the work stood, I asked questions for them to answer, and I offered my own ideas as options they were free to improve or turn down. They took many, turned down some, and their final choices were excellent. The work is now a preprint with Sandeep as first author.",
           "src": [
             "mentor:multi-domain-ts",
             "pub:poudel2026unified"
@@ -32,7 +32,7 @@
           ]
         },
         {
-          "text": "How much I guide depends on the task. When Marly Bartkus, an assistant labelling satellite images, made a few mistakes and apologised, I said that everyone makes mistakes, me included, and showed the right way, because labelling has a clear answer and nothing is gained by making someone search for it. I have mentored 8 interns and assistants on six projects, from high-school students to PhD candidates. Ridhima Singh presented their vision transformer work as first author at the American Geophysical Union annual meeting while still at high school, and is now an undergraduate at the Massachusetts Institute of Technology. Marly Bartkus co-authored two of our papers; I wrote their recommendation letter, and they are now a graduate student at the University of Alberta.",
+          "text": "How much I guide depends on the task. When Marly Bartkus, an assistant labelling satellite images, made a few mistakes and apologised, I said that everyone makes mistakes, me included, and showed the right way, because labelling has a clear answer and nothing is gained by making someone search for it. I have mentored 8 interns and assistants on six projects, from high-school students to PhD candidates. Ridhima Singh presented their vision transformer work as first author at the American Geophysical Union annual meeting while still at high school, and is now an undergraduate at the Massachusetts Institute of Technology. Marly co-authored two of our papers; I wrote their recommendation letter, and they are now a graduate student at the University of Alberta.",
           "src": [
             "mentor:labelling-workflow",
             "derived.menteeCount",
