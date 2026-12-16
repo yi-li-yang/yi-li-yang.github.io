@@ -3,11 +3,10 @@
   "_comment": [
     "Faculty application. Imperial asks for a FULL CV, so the CV of record is the canonical",
     "biosketch, rendered from the data on this commit (\"cv\" lists it first, so it",
-    "builds as cv.pdf). The one-pager is built beside it as cv-onepage.pdf: a one-page academic",
-    "summary for a panel member skimming the pack, or for an extra upload where the form allows",
-    "one. It selects the AI-for-science research line, the four key papers, the two grants and",
-    "the teaching and mentoring record; it drops the full publication list, the funding detail,",
-    "the service record and the collaborations (no room on one page), which the full CV holds.",
+    "builds as cv.pdf). The one-pager is no longer built for this application: the advert",
+    "does not ask for one, a blind review read it as an industry résumé, and Yili agreed on",
+    "16 Dec 2026 to send the full CV only. Its overrides below are kept, unused, in case a",
+    "later application wants them.",
     "",
     "cvExtras adds to this CV only (not the website CV) each mentee's role and where they went",
     "next, such as a high-school intern now at MIT: Yili's rule of 16 Dec 2026 is that the",
@@ -28,8 +27,7 @@
     "note": "Closes 4 Jan 2027; interviews 5-23 Apr 2027. Grade applied for: Assistant Professor."
   },
   "cv": [
-    "biosketch",
-    "onepage"
+    "biosketch"
   ],
   "cvExtras": ["mentee-details"],
   "tagline": "ai-for-science",
@@ -85,9 +83,9 @@
   ],
   "publications": [
     "yang2026circumpolarrts",
+    "yang2023mappingb",
     "yang2025collaborative",
-    "yang2026keeping",
-    "poudel2026unified"
+    "yang2026keeping"
   ],
   "awards": [
     "fcs-2025",
@@ -120,7 +118,7 @@
               "exp:woodwell.o10"
             ],
             "label": "Open Science",
-            "text": "First circumpolar thaw slump map from a 41.5M-tile inference sweep, released at the Arctic Data Center"
+            "text": "First circumpolar thaw slump map from a 41.6M-tile inference sweep, released at the Arctic Data Center"
           },
           {
             "src": [

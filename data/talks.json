@@ -77,7 +77,7 @@
     {
       "id": "egu",
       "name": "European Geosciences Union General Assembly",
-      "place": "EU",
+      "place": "Europe",
       "kind": "conference",
       "occurrences": [
         { "year": 2022, "role": "participant", "invited": false },
@@ -109,7 +109,7 @@
     {
       "id": "rtsintrain",
       "name": "RTSInTrain Workshop",
-      "place": "EU",
+      "place": "Europe",
       "kind": "workshop",
       "occurrences": [
         { "year": 2023, "role": "participant", "invited": false }
@@ -117,7 +117,7 @@
     },
     {
       "id": "above-stm8",
-      "name": "NASA Arctic-Boreal Vulnerability Experiment workshop",
+      "name": "National Aeronautics and Space Administration (NASA) Arctic-Boreal Vulnerability Experiment workshop",
       "place": "US",
       "kind": "workshop",
       "occurrences": [

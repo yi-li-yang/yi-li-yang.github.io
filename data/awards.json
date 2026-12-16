@@ -33,7 +33,7 @@
       "amount": { "value": 99749, "currency": "USD" },
       "period": "2025-2026",
       "project": "A Generic Climate AI Framework for Multi-domain Time Series Prediction",
-      "objectives": "This project will attempt to develop a generic climate AI framework that will unify and accelerate time-series inferences across Woodwell Climate Research Center's diverse research domains, from Arctic carbon fluxes to tropical forest dynamics."
+      "objectives": "One AI model for time-series prediction that can be shared across the Center's research areas, from Arctic carbon fluxes to tropical forest dynamics."
     },
     {
       "id": "gcp-rts-2026",

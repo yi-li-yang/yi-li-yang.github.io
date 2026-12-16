@@ -6,23 +6,23 @@
 
 Yili Yang, PhD
 
-For me, equality, diversity and inclusion are part of doing science well. The people in a project decide which questions it asks and who can use what it produces. Earth science and artificial intelligence (AI) both still underrepresent many groups, and most of what changes that happens in ordinary decisions about teaching, hiring, data and credit.
+Earth science and artificial intelligence (AI) both still underrepresent many groups. Most of what changes that happens in ordinary decisions: how a class is taught, how a post is advertised, who can get the data and who is named on the paper. Those are the decisions I have made so far, and the ones I will make at Imperial.
 
 ## What I have done
 
-Teaching for everyone in the room. When I designed the machine learning workshop series at the Woodwell Climate Research Center, the researchers who came had very different backgrounds. I built the curriculum in steps and adapted my teaching methods to the people in each group.
+Teaching. When I designed the machine learning workshop series at the Woodwell Climate Research Center, the researchers who came had very different backgrounds, so each session built step by step on the one before.
 
 Mentoring. I have mentored 8 interns and research assistants. I created training materials so that each of them started with the same basics. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.
 
 Fair credit. At the Woodwell Climate Research Center I served for a year on the Diversity, Equity, Inclusion and Justice (DEIJ) Committee and helped draft the Center's authorship guideline, which sets out how to share credit fairly when publishing. In my own group, everyone who contributes to a paper is an author, and a student who leads the work is first author: Sandeep Poudel, a PhD candidate intern, is first author of our climate forecasting preprint, and Ridhima Singh was first author of a conference abstract while still at high school.
 
-Open data and tools. I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute; the circumpolar thaw slump map is free at the US National Science Foundation (NSF) Arctic Data Center; and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, which opened the permafrost thaw problem to participants outside our project.
+Open data and tools. I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute; the circumpolar thaw slump map is free at the US National Science Foundation (NSF) Arctic Data Center; and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, part of an NSF-funded training project on AI in Arctic science, which opened the permafrost thaw problem to participants outside our project.
 
-Science that serves affected communities. My mapping contributes to Permafrost Pathways, a project of the Woodwell Climate Research Center, the Arctic Initiative at Harvard Kennedy School and the Alaska Institute for Justice, which brings climate science together with policy and environmental justice for people facing permafrost thaw.
+Permafrost Pathways. My thaw slump maps contribute to Permafrost Pathways, a project of the Woodwell Climate Research Center, the Arctic Initiative at Harvard Kennedy School and the Alaska Institute for Justice that links climate science with policy and environmental justice for people facing permafrost thaw.
 
 ## What I will do at Imperial
 
-I will support the Ada Lovelace Academy's goal of gender parity in the computational master's programmes: by teaching with open, browser-based notebooks that need no prior setup, by giving worked examples drawn from many regions and communities, and by offering master's research projects through routes that reach students who might not apply on their own. When I recruit PhD candidates and postdoctoral researchers, I will advertise widely, use written criteria agreed before shortlisting, and support the department's aim of gender-balanced shortlists. In my group I will set clear expectations in writing, agree authorship at the start of each project, following the same rules, and make flexible working normal. I will also take part in outreach that shows school students what Earth science and AI can do together.
+I will support the Ada Lovelace Academy's goal of gender parity in the computational master's programmes. I will teach with browser-based notebooks that need no setup, so that students without their own computing experience start at the same point, and use worked examples from many regions, not only the Arctic. When I recruit PhD candidates and postdoctoral researchers, I will advertise widely, agree written criteria before shortlisting and support the department's aim of gender-balanced shortlists. In my group I will set expectations in writing and agree authorship at the start of each project, under the rules above. Each year I will look at who applies for and who completes my projects, and change how I advertise if a group is missing.
 
 ---
 

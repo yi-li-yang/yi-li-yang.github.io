@@ -3,7 +3,7 @@
    `m.role` and `m.next` are set only when an application's manifest.cvExtras asks for
    "mentee-details" (scripts/lib/cv-jobs.js); the website CV has neither. `m.end` is the line break between people (empty after the last). #>
 <% for p in projects %>
-<< p.title >>
+\textbf{<< p.title >>}
 \begin{indentpar}{0.5cm}
 <% for m in p.mentees %>
 << m.name >><% if m.role %>, << m.role >><% endif %><% if m.next %>; later << m.next >><% endif %> \hfill<< m.year >><< m.end >>

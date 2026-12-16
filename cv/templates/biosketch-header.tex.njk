@@ -1,5 +1,7 @@
 <# SOURCE — you own this file. Edit freely, by hand or by agent. #>
-<# Biosketch preamble: \name and two \address lines from data/profile.json. \input before \begin{document}. #>
+<# Biosketch preamble: \name and two \address lines from data/profile.json. \input before \begin{document}.
+   The website and GitHub links print as words, not URLs: to a reader who doesn't know GitHub,
+   two github addresses look like the same site (Yili, 16 Dec 2026). #>
 \name{<< profile.name >>}
 \address{<< profile.phone >>\vpsep{}<< profile.workEmail >>\vpsep{}ORCID << profile.profiles.orcid >>}
-\address{\href{<< profile.website >>}{<< profile.website | replace("https://", "") | replace("/", "") >>}\vpsep{}\href{https://github.com/<< profile.profiles.github >>}{github.com/<< profile.profiles.github >>}}
+\address{\href{<< profile.website >>}{Personal website}\vpsep{}\href{https://github.com/<< profile.profiles.github >>}{GitHub (code)}}

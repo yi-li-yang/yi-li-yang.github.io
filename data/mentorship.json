@@ -19,7 +19,7 @@
   "projects": [
     {
       "id": "multi-domain-ts",
-      "title": "Multi-domain Timeseries Forecasting",
+      "title": "Multi-domain time-series forecasting",
       "mentees": [
         { "name": "Sandeep Poudel", "year": 2026, "role": "PhD candidate intern from Cornell University" },
         { "name": "Dogukan Teber", "year": 2025 }
@@ -27,22 +27,22 @@
     },
     {
       "id": "labelling-workflow",
-      "title": "Satellite Image Labelling Workflow and Training Image Generation",
+      "title": "Satellite image labelling workflow and training image generation",
       "mentees": [
         { "name": "Robb Young", "year": 2025 },
-        { "name": "Marly Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta", "letter": true }
+        { "name": "Marlena (Marly) Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta", "letter": true }
       ]
     },
     {
       "id": "esri-label-curation",
-      "title": "Deep Learning label data curation for Esri-Woodwell Collaboration",
+      "title": "Training data curation for deep learning in the Esri–Woodwell collaboration",
       "mentees": [
-        { "name": "Marly Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta", "letter": true }
+        { "name": "Marlena (Marly) Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta", "letter": true }
       ]
     },
     {
       "id": "sam-digitisation",
-      "title": "Automatic Improvement of Geospatial Digitisation using Segment Anything Model",
+      "title": "Improving geospatial digitisation automatically with the Segment Anything Model",
       "mentees": [
         { "name": "Arav Agarwal", "year": 2025 },
         { "name": "Milagros Becerra", "year": 2025 }
@@ -50,14 +50,14 @@
     },
     {
       "id": "rts-volume-dem",
-      "title": "Estimation of the Volumetric Loss of Retrogressive Thaw Slumps using Digital Elevation Models (DEMs)",
+      "title": "Estimating the volume lost by retrogressive thaw slumps from digital elevation models (DEMs)",
       "mentees": [
         { "name": "Margo Moceyunas", "year": 2024 }
       ]
     },
     {
       "id": "vit-rts",
-      "title": "Using Vision-Transformer to segment Retrogressive Thaw Slumps on Remote Sensing Imagery",
+      "title": "Segmenting retrogressive thaw slumps in remote sensing imagery with vision transformers",
       "mentees": [
         { "name": "Ridhima Singh", "year": 2023, "role": "high-school intern", "next": "undergraduate, Massachusetts Institute of Technology" }
       ]
