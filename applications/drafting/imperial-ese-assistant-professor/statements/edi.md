@@ -12,7 +12,7 @@ I see equality, diversity and inclusion as part of doing good science. Who takes
 
 Teaching for everyone in the room. When I designed the machine learning workshop series at the Woodwell Climate Research Center, the researchers who came had very different backgrounds. I built the curriculum step by step and adapted how I taught to the learners in front of me, rather than to one assumed level.
 
-Mentoring. I have mentored 8 interns and research assistants. I created training materials so that each of them could start from the same footing. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.
+Mentoring. I have mentored 8 interns and research assistants. I created training materials so that each of them started with the same basics. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.
 
 Fair credit. At the Woodwell Climate Research Center I served for a year on the Diversity, Equity, Inclusion and Justice (DEIJ) Committee and helped draft the Center's authorship guideline, which sets out how to share credit fairly when publishing. In my own group, everyone who contributes to a paper is an author, and a student who leads the work is first author: Sandeep Poudel, a PhD candidate intern, is first author of our climate forecasting preprint, and Ridhima Singh was first author of a conference abstract while still at high school.
 

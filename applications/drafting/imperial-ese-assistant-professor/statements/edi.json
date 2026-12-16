@@ -7,7 +7,8 @@
     "concrete plans tied to what job.md names: the Ada Lovelace Academy and the department's",
     "gender equality action plan. Nothing here states the candidate's own identity or",
     "background; that is theirs to add if they choose.",
-    "16 Dec 2026, Yili's words: helped draft Woodwell's authorship guideline on fairness in publishing; one-year member of Woodwell's DEIJ committee; in their own group everyone who contributes is an author and students get first authorship (exp:woodwell.b14; first-author students shown by pub:poudel2026unified and pub:singh2022mapping)."
+    "16 Dec 2026, Yili's words: helped draft Woodwell's authorship guideline on fairness in publishing; one-year member of Woodwell's DEIJ committee; in their own group everyone who contributes is an author and students get first authorship (exp:woodwell.b14; first-author students shown by pub:poudel2026unified and pub:singh2022mapping).",
+    "Writing pass 16 Dec 2026 (write-like-myself, talk-standard-tech-eng): one idiom replaced with plain words."
   ],
   "title": "Statement on equality, diversity and inclusion",
   "pageLimit": 1,
@@ -33,7 +34,7 @@
           ]
         },
         {
-          "text": "\\textbf{Mentoring.} I have mentored 8 interns and research assistants. I created training materials so that each of them could start from the same footing. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.",
+          "text": "\\textbf{Mentoring.} I have mentored 8 interns and research assistants. I created training materials so that each of them started with the same basics. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.",
           "src": [
             "derived.menteeCount",
             "exp:woodwell.b12",

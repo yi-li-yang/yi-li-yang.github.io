@@ -174,6 +174,10 @@ for (const asset of ['deedy-resume-openfont.cls', 'fonts']) {
     console.log(`copied ${asset} into ${outDir}/`);
   }
 }
+// The statements use Yili's visual system (cv/visual-preference/visual-preference.sty, copied
+// verbatim from the visual-preference skill). Copied every run, so a new version of the style
+// reaches an existing build directory.
+cpSync(join(ROOT, 'cv/visual-preference/visual-preference.sty'), join(abs, 'visual-preference.sty'));
 
 // ── The shell (one-pager) ────────────────────────────────────────────────────────────────
 // A copy of ONE-PAGE.tex whose \input paths point at this application's partials, which now
