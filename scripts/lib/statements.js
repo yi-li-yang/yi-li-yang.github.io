@@ -55,12 +55,26 @@ export function wordCount(text) {
 // "Y. Yang, B. M. Rogers, …" is not how the .bib spells names, and initials would need a
 // second spelling of every author. So the reference uses the names as the .bib has them and
 // marks the owner, which is what a panel looks for.
+//
+// Statements have page limits, so a long list is cut to the first three authors and "et al.";
+// the owner is always kept, after an ellipsis when they come later in the list, because the
+// panel reads the reference to see where the candidate stands.
+export function shortAuthors(authors) {
+  const real = authors.filter((a) => !a.etAl);
+  if (real.length <= 4 && real.length === authors.length) return authors;
+  const head = real.slice(0, 3);
+  const owner = real.find((a) => a.isOwner);
+  if (!owner || head.includes(owner)) return [...head, { name: 'et al.', etAl: true }];
+  const tail = real.at(-1) === owner && authors.at(-1) === owner;
+  return [...head, { name: '\u2026', etAl: true }, owner, ...(tail ? [] : [{ name: 'et al.', etAl: true }])];
+}
+
 function authorList(authors) {
-  return authors.map((a) => (a.isOwner ? `\\textbf{${a.name}}` : a.name)).join(', ');
+  return shortAuthors(authors).map((a) => (a.isOwner ? `\\textbf{${a.name}}` : a.name)).join(', ');
 }
 
 /**
- * The full reference of one publication, as LaTeX. `texesc` is the template filter for text
+ * The reference of one publication (authors shortened by shortAuthors), as LaTeX. `texesc` is the template filter for text
  * that arrives from the .bib; it is passed in so this module needs no Nunjucks.
  */
 export function referenceOf(pub, texesc) {
@@ -76,7 +90,7 @@ export function referenceOf(pub, texesc) {
 
 /** The same reference as plain text, for the markdown twin. */
 export function referenceText(pub) {
-  const names = pub.authors.map((a) => (a.isOwner ? `**${a.name}**` : a.name)).join(', ');
+  const names = shortAuthors(pub.authors).map((a) => (a.isOwner ? `**${a.name}**` : a.name)).join(', ');
   return `${names} (${pub.year}). ${pub.title}. *${pub.venue}*.${pub.doi ? ` doi:${pub.doi}` : ''}`;
 }
 

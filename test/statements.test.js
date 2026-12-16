@@ -76,3 +76,13 @@ test('an application sends the one-pager unless it asks for the full CV', () => 
   assert.deepEqual(cvKinds({ cv: ['biosketch', 'onepage'] }), ['biosketch', 'onepage']);
   assert.equal(cvKind({ cv: ['biosketch', 'onepage'] }), 'biosketch');
 });
+
+test('a long author list is cut to three authors and keeps the owner', async () => {
+  const { shortAuthors } = await import('../scripts/lib/statements.js');
+  const a = (name, isOwner = false) => ({ name, isOwner });
+  const names = (list) => shortAuthors(list).map((x) => x.name).join(', ');
+  assert.equal(names([a('Y', true), a('B'), a('C'), a('D'), a('E')]), 'Y, B, C, et al.');
+  assert.equal(names([a('P'), a('Q'), a('R'), a('S'), a('Y', true)]), 'P, Q, R, …, Y');
+  assert.equal(names([a('P'), a('Q'), a('R'), a('Y', true), a('Z')]), 'P, Q, R, …, Y, et al.');
+  assert.equal(names([a('P'), a('Y', true)]), 'P, Y');
+});

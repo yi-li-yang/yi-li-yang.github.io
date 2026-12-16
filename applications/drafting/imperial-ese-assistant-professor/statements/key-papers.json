@@ -8,48 +8,50 @@
     "Figures in each summary were read from that paper's published abstract. The contribution",
     "sentence says only what authorship and data/experience.json support; add detail by hand.",
     "",
-    "Papers 1 and 4 are preprints, chosen by Yili on 16 Dec 2026 over Yang et al. 2023 (RSE) and Potter et al. 2026 (IJRS); their figures were read from the arXiv and ESS Open Archive abstracts."
+    "Papers 1 and 4 are preprints, chosen by Yili on 16 Dec 2026 over Yang et al. 2023 (RSE) and Potter et al. 2026 (IJRS); their figures were read from the arXiv and ESS Open Archive abstracts.",
+    "16 Dec 2026, rewritten on Yili's ask: plain words for a non-specialist, each a short story (problem, what we did, why it matters), with Yili's contribution and why it supports this post. References are shortened (first three authors, then et al., with Yili kept) to save space."
   ],
   "title": "Four key papers from the last five years",
   "pageLimit": 2,
   "sections": [
     {
-      "heading": "1. Wall-to-wall thaw slump detection across circumpolar permafrost",
+      "heading": "1. Finding every thaw slump across the Arctic",
       "pub": "yang2026circumpolarrts",
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Retrogressive thaw slumps fill only 0.1--0.5\\% of image tiles and labels are costly, so detecting them is a rare-target problem. This paper mapped 20.68 million square kilometres of circumpolar permafrost from 41.6 million PlanetScope tiles. Across 172 controlled experiments, a convolutional network matched multimodal fusion and foundation-model encoders at far less compute, and labelled data moved performance most. On held-out ecoregions at real-world prevalence, the model reached an object precision of 0.854, and the wall-to-wall run produced 19,068 high-confidence detections, released as an open map. I led this work as first author, with mentees as co-authors.",
+          "text": "When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon locked in frozen ground. No one knew where they all were, because they are small and rare: under half a percent of satellite image tiles contain one. I led this study as first author. In 172 experiments, a simple, low-cost artificial intelligence (AI) model matched far larger ones, and more labelled examples helped most. We then scanned 41.6 million tiles across circumpolar permafrost and released the first open map. It shows how I turn AI into Earth science results at continental scale.",
           "src": [
             "pub:yang2026circumpolarrts",
             "exp:woodwell.o10",
             "exp:woodwell.b13",
-            "mentor:labelling-workflow"
+            "exp:woodwell.b1"
           ]
         }
       ]
     },
     {
-      "heading": "2. ARTS: a shared, standardised dataset for Arctic thaw slumps",
+      "heading": "2. One shared dataset for thaw slump research",
       "pub": "yang2025collaborative",
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Deep learning for thaw slumps was held back by small training sets kept by separate groups in incompatible formats. This paper introduced ARTS, a pan-Arctic dataset that brings together 23,529 slump delineations and 20,434 negative samples from 20 datasets, with a data curation framework and standards that let new groups add their own data. It gives the community one benchmark for training and testing models. I designed the dataset and led the paper as first author.",
+          "text": "Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset and led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without one, and its data standards let any group add more. It gives the field a common benchmark, the kind of shared, open resource I would build with the department's data science and remote sensing groups.",
           "src": [
             "pub:yang2025collaborative",
-            "exp:woodwell.b2"
+            "exp:woodwell.b2",
+            "job:research-groups"
           ]
         }
       ]
     },
     {
-      "heading": "3. Keeping maps of dynamic Earth features up to date",
+      "heading": "3. Keeping maps of a changing planet up to date",
       "pub": "yang2026keeping",
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Maps of changing features go out of date as soon as they are made. This paper uses existing delineations as prompts for the Segment Anything Model (SAM) on new imagery, through an automated pipeline and an interactive tool for experts. For thaw slumps, routine updates reached an intersection over union of 0.80, with quality comparable to manual digitisation at about twice the speed. The framework works with any promptable segmentation model. I led this work as first author, with mentees as co-authors.",
+          "text": "Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature becomes a hint for a general-purpose AI image model, the Segment Anything Model, which redraws it on new satellite images; experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method works with any similar model, and it is the kind of practical AI tool I would teach.",
           "src": [
             "pub:yang2026keeping",
             "exp:woodwell.b4",
@@ -59,17 +61,18 @@
       ]
     },
     {
-      "heading": "4. One model for river discharge, wildfire and carbon fluxes",
+      "heading": "4. One AI model for rivers, wildfire and carbon",
       "pub": "poudel2026unified",
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Land-surface models are usually built one domain at a time and do poorly where observations are sparse. This paper pretrained one shared transformer encoder across Arctic carbon fluxes, North American rangelands, and river discharge and fire in Amazon basins, then fine-tuned it for each. At held-out sites it beat domain-specific baselines for most targets, most of all in the data-scarce Amazon, where median Kling--Gupta efficiency for discharge rose from 0.32 to 0.69. I led the project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author; I am last author.",
+          "text": "Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author, Sandeep Poudel, a PhD candidate intern; I am last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It beat single-problem models for most targets, especially in the data-poor Amazon, where a standard river-flow score rose from 0.32 to 0.69. This is the AI-for-science direction I would build at Imperial.",
           "src": [
             "pub:poudel2026unified",
             "exp:woodwell.o2",
             "award:fcs-2025",
-            "mentor:multi-domain-ts"
+            "mentor:multi-domain-ts",
+            "tagline:ai-for-science"
           ]
         }
       ]

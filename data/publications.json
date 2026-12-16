@@ -1,7 +1,7 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-16T14:23:37.987Z",
+  "generatedAt": "2026-12-16T16:54:11.335Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 18,
@@ -617,7 +617,7 @@
           "isOwner": true
         }
       ],
-      "venue": "Preprint, ESS Open Archive",
+      "venue": "Preprint, Earth and Space Science Open Archive",
       "year": 2026,
       "doi": "10.22541/essoar.15012181/v1",
       "url": "https://doi.org/10.22541/essoar.15012181/v1",
@@ -1828,7 +1828,7 @@
           "isOwner": false
         }
       ],
-      "venue": "Preprint, ESS Open Archive",
+      "venue": "Preprint, Earth and Space Science Open Archive",
       "year": 2022,
       "doi": "10.1002/essoar.10507074.1",
       "url": "https://doi.org/10.1002/essoar.10507074.1",
