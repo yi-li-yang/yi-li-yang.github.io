@@ -32,8 +32,7 @@
 
 % Yili's visual system: colours and type roles from visual-preference.sty, and the brand fonts
 % from the repo (vp-brand-fonts.sty, which finds ../onepage/fonts/ or ../fonts/). XeLaTeX.
-\usepackage{visual-preference}
-\usepackage{vp-brand-fonts}
+\usepackage{vp-brand-fonts} % loads visual-preference.sty, then the brand fonts
 \usepackage{ragged2e}
 \AtBeginDocument{\RaggedRight} % text is left-aligned in the visual system
 \newcommand{\vpsep}{\enspace{\color{vprule}|}\enspace} % separator in the header lines

@@ -23,8 +23,7 @@
 % beside this class (vp-brand-fonts.sty). The colour names below are the ones the generated
 % partials and older templates already use, now mapped onto the system's tokens.
 \usepackage[usenames,dvipsnames]{xcolor}
-\usepackage{visual-preference}
-\usepackage{vp-brand-fonts}
+\usepackage{vp-brand-fonts} % loads visual-preference.sty, then the brand fonts
 \colorlet{date}{vpmuted}
 \colorlet{primary}{vpink}
 \colorlet{headings}{vpink}
