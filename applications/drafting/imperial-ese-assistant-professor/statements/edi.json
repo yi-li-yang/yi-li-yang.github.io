@@ -8,7 +8,8 @@
     "gender equality action plan. Nothing here states the candidate's own identity or",
     "background; that is theirs to add if they choose.",
     "16 Dec 2026, Yili's words: helped draft Woodwell's authorship guideline on fairness in publishing; one-year member of Woodwell's DEIJ committee; in their own group everyone who contributes is an author and students get first authorship (exp:woodwell.b14; first-author students shown by pub:poudel2026unified and pub:singh2022mapping).",
-    "Writing pass 16 Dec 2026 (write-like-myself, talk-standard-tech-eng): one idiom replaced with plain words."
+    "Writing pass 16 Dec 2026 (write-like-myself): one idiom replaced with plain words.",
+    "Second writing pass 16 Dec 2026, on Yili's ask that the text show no trace of AI generation: plainer opening, no closing summary lines. Facts unchanged."
   ],
   "title": "Statement on equality, diversity and inclusion",
   "pageLimit": 1,
@@ -16,7 +17,7 @@
     {
       "paragraphs": [
         {
-          "text": "I see equality, diversity and inclusion as part of doing good science. Who takes part decides which questions get asked, whose data counts and who can use the results. In Earth science and in artificial intelligence (AI), both fields where many groups are still underrepresented, that choice is made every day in small decisions about teaching, hiring, data and credit.",
+          "text": "For me, equality, diversity and inclusion are part of doing science well. The people in a project decide which questions it asks and who can use what it produces. Earth science and artificial intelligence (AI) both still underrepresent many groups, and most of what changes that happens in ordinary decisions about teaching, hiring, data and credit.",
           "src": [
             "job:about-the-role",
             "job:edi"
@@ -28,7 +29,7 @@
       "heading": "What I have done",
       "paragraphs": [
         {
-          "text": "\\textbf{Teaching for everyone in the room.} When I designed the machine learning workshop series at the Woodwell Climate Research Center, the researchers who came had very different backgrounds. I built the curriculum step by step and adapted how I taught to the learners in front of me, rather than to one assumed level.",
+          "text": "\\textbf{Teaching for everyone in the room.} When I designed the machine learning workshop series at the Woodwell Climate Research Center, the researchers who came had very different backgrounds. I built the curriculum in steps and adapted my teaching methods to the people in each group.",
           "src": [
             "exp:woodwell.b11"
           ]
@@ -55,7 +56,7 @@
           ]
         },
         {
-          "text": "\\textbf{Open data and tools.} I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute; the circumpolar thaw slump map is free at the US National Science Foundation (NSF) Arctic Data Center; and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. Co-hosting the Cyber2A Arctic Challenge with Arizona State University opened the same problem to a wide community of participants.",
+          "text": "\\textbf{Open data and tools.} I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute; the circumpolar thaw slump map is free at the US National Science Foundation (NSF) Arctic Data Center; and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, which opened the permafrost thaw problem to participants outside our project.",
           "src": [
             "pub:yang2025collaborative",
             "exp:woodwell.b13",

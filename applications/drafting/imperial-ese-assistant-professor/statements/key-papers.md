@@ -10,25 +10,25 @@ Yili Yang, PhD
 
 **Yili Yang**, Heidi Rodenhizer, Robb Young, et al. (2026). Circumpolar wall-to-wall detection of retrogressive thaw slumps with scarce labels and extreme class imbalance. *Preprint, arXiv*. doi:10.48550/arXiv.2611.00046
 
-When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon locked in frozen ground. No one knew where they all were, because they are small and rare: under half a percent of satellite image tiles contain one. I led this study as first author. In 172 experiments, a simple, low-cost artificial intelligence (AI) model matched far larger ones, and more labelled examples helped most. We then scanned 41.6 million tiles across circumpolar permafrost and released the first open map. It shows how I turn AI into Earth science results at continental scale.
+When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon locked in frozen ground. No one knew where they all were, because they are small and rare: under half a percent of satellite image tiles contain one. I led this study as first author. In 172 experiments, a simple, low-cost artificial intelligence (AI) model matched far larger ones, and more labelled examples helped most. We then scanned 41.6 million tiles across circumpolar permafrost and released the first open map. This pipeline would be the starting point for my group's first projects at Imperial.
 
 ## 2. One shared dataset for thaw slump research
 
 **Yili Yang**, Heidi Rodenhizer, Brendan M Rogers, et al. (2025). A collaborative and scalable geospatial data set for Arctic retrogressive thaw slumps with data standards. *Scientific Data*. doi:10.1038/s41597-025-04372-7
 
-Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset and led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without one, and its data standards let any group add more. It gives the field a common benchmark, the kind of shared, open resource I would build with the department's data science and remote sensing groups.
+Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset and led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without one, and its data standards let any group add more. It gives thaw slump research a common benchmark; I would build similar open resources with the department's data science and remote sensing groups.
 
 ## 3. Keeping maps of a changing planet up to date
 
 **Yili Yang**, Arav Agarwal, Marlena Bartkus, et al. (2026). Keeping pace with a changing planet: An interactive segmentation framework for refining delineations of dynamic Earth features with the Segment Anything Model. *International Journal of Applied Earth Observation and Geoinformation*.
 
-Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature becomes a hint for a general-purpose AI image model, the Segment Anything Model, which redraws it on new satellite images; experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method works with any similar model, and it is the kind of practical AI tool I would teach.
+Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature becomes a hint for a general-purpose AI image model, the Segment Anything Model, which redraws it on new satellite images; experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method works with any similar model, and I would teach it as an example of AI that saves experts time.
 
 ## 4. One AI model for rivers, wildfire and carbon
 
 Sandeep Poudel, Elchin E. Jafarov, Jose L. Safanelli, …, **Yili Yang** (2026). Unified climate AI framework for time series prediction of river discharge, wildfires, and carbon fluxes across multiple ecosystems. *Preprint, Earth and Space Science Open Archive*. doi:10.22541/essoar.15012181/v1
 
-Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author, Sandeep Poudel, a PhD candidate intern; I am last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It beat single-problem models for most targets, especially in the data-poor Amazon, where a standard river-flow score rose from 0.32 to 0.69. This is the AI-for-science direction I would build at Imperial.
+Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author, Sandeep Poudel, a PhD candidate intern; I am last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It beat single-problem models for most targets, especially in the data-poor Amazon, where a standard river-flow score rose from 0.32 to 0.69. Models that learn across domains are the centre of my research plan.
 
 ---
 
@@ -38,10 +38,10 @@ Page limit: 2 (CI checks the PDF).
 
 | Section | ¶ | Addresses | Built from |
 |---|---|---|---|
-| 1. Finding every thaw slump across the Arctic (94/100 words) | 1 | — | `pub:yang2026circumpolarrts`, `exp:woodwell.o10`, `exp:woodwell.b13`, `exp:woodwell.b1` |
-| 2. One shared dataset for thaw slump research (96/100 words) | 1 | — | `pub:yang2025collaborative`, `exp:woodwell.b2`, `job:research-groups` |
-| 3. Keeping maps of a changing planet up to date (96/100 words) | 1 | — | `pub:yang2026keeping`, `exp:woodwell.b4`, `mentor:sam-digitisation` |
-| 4. One AI model for rivers, wildfire and carbon (97/100 words) | 1 | — | `pub:poudel2026unified`, `exp:woodwell.o2`, `award:fcs-2025`, `mentor:multi-domain-ts`, `tagline:ai-for-science` |
+| 1. Finding every thaw slump across the Arctic (95/100 words) | 1 | — | `pub:yang2026circumpolarrts`, `exp:woodwell.o10`, `exp:woodwell.b13`, `exp:woodwell.b1` |
+| 2. One shared dataset for thaw slump research (94/100 words) | 1 | — | `pub:yang2025collaborative`, `exp:woodwell.b2`, `job:research-groups` |
+| 3. Keeping maps of a changing planet up to date (98/100 words) | 1 | — | `pub:yang2026keeping`, `exp:woodwell.b4`, `mentor:sam-digitisation` |
+| 4. One AI model for rivers, wildfire and carbon (99/100 words) | 1 | — | `pub:poudel2026unified`, `exp:woodwell.o2`, `award:fcs-2025`, `mentor:multi-domain-ts`, `tagline:ai-for-science` |
 
 `none` marks connective prose that asserts no fact about the applicant; `job:` marks a
 statement about the post or the department, taken from `job.md`.

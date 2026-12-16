@@ -9,7 +9,8 @@
     "sentence says only what authorship and data/experience.json support; add detail by hand.",
     "",
     "Papers 1 and 4 are preprints, chosen by Yili on 16 Dec 2026 over Yang et al. 2023 (RSE) and Potter et al. 2026 (IJRS); their figures were read from the arXiv and ESS Open Archive abstracts.",
-    "16 Dec 2026, rewritten on Yili's ask: plain words for a non-specialist, each a short story (problem, what we did, why it matters), with Yili's contribution and why it supports this post. References are shortened (first three authors, then et al., with Yili kept) to save space."
+    "16 Dec 2026, rewritten on Yili's ask: plain words for a non-specialist, each a short story (problem, what we did, why it matters), with Yili's contribution and why it supports this post. References are shortened (first three authors, then et al., with Yili kept) to save space.",
+    "Second writing pass 16 Dec 2026, on Yili's ask that the text show no trace of AI generation: the four closing lines no longer share one pattern. Facts unchanged."
   ],
   "title": "Four key papers from the last five years",
   "pageLimit": 2,
@@ -20,7 +21,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon locked in frozen ground. No one knew where they all were, because they are small and rare: under half a percent of satellite image tiles contain one. I led this study as first author. In 172 experiments, a simple, low-cost artificial intelligence (AI) model matched far larger ones, and more labelled examples helped most. We then scanned 41.6 million tiles across circumpolar permafrost and released the first open map. It shows how I turn AI into Earth science results at continental scale.",
+          "text": "When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon locked in frozen ground. No one knew where they all were, because they are small and rare: under half a percent of satellite image tiles contain one. I led this study as first author. In 172 experiments, a simple, low-cost artificial intelligence (AI) model matched far larger ones, and more labelled examples helped most. We then scanned 41.6 million tiles across circumpolar permafrost and released the first open map. This pipeline would be the starting point for my group's first projects at Imperial.",
           "src": [
             "pub:yang2026circumpolarrts",
             "exp:woodwell.o10",
@@ -36,7 +37,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset and led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without one, and its data standards let any group add more. It gives the field a common benchmark, the kind of shared, open resource I would build with the department's data science and remote sensing groups.",
+          "text": "Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset and led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without one, and its data standards let any group add more. It gives thaw slump research a common benchmark; I would build similar open resources with the department's data science and remote sensing groups.",
           "src": [
             "pub:yang2025collaborative",
             "exp:woodwell.b2",
@@ -51,7 +52,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature becomes a hint for a general-purpose AI image model, the Segment Anything Model, which redraws it on new satellite images; experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method works with any similar model, and it is the kind of practical AI tool I would teach.",
+          "text": "Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature becomes a hint for a general-purpose AI image model, the Segment Anything Model, which redraws it on new satellite images; experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method works with any similar model, and I would teach it as an example of AI that saves experts time.",
           "src": [
             "pub:yang2026keeping",
             "exp:woodwell.b4",
@@ -66,7 +67,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author, Sandeep Poudel, a PhD candidate intern; I am last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It beat single-problem models for most targets, especially in the data-poor Amazon, where a standard river-flow score rose from 0.32 to 0.69. This is the AI-for-science direction I would build at Imperial.",
+          "text": "Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author, Sandeep Poudel, a PhD candidate intern; I am last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It beat single-problem models for most targets, especially in the data-poor Amazon, where a standard river-flow score rose from 0.32 to 0.69. Models that learn across domains are the centre of my research plan.",
           "src": [
             "pub:poudel2026unified",
             "exp:woodwell.o2",

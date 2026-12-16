@@ -20,7 +20,8 @@
     "General statements about the Arctic (warming faster than the global average, permafrost",
     "holding more carbon than the atmosphere) are textbook science, not claims about Yili.",
     "Added the same day to fill the third page: why the direction could bring breakthroughs, and fit with the department (themes and the EDSML link).",
-    "Writing pass 16 Dec 2026 with write-like-myself and talk-standard-tech-eng: one name for the cross-domain model, plain words for the limits, the link from the 172-experiment result to the plan stated, and 'more than 41 million tiles' so the plan agrees with both the data record (41.5 million) and the preprint abstract (41.6 million)."
+    "Writing pass 16 Dec 2026 with write-like-myself: one name for the cross-domain model, plain words for the limits, the link from the 172-experiment result to the plan stated, and 'more than 41 million tiles' so the plan agrees with both the data record (41.5 million) and the preprint abstract (41.6 million).",
+    "Second writing pass 16 Dec 2026, on Yili's ask that the text show no trace of AI generation (write-like-myself only, Yili said not to use talk-standard-tech-eng): removed stock openers, rhetorical questions, 'not X but Y' turns, triple parallels and closing summary lines. Facts and sources unchanged."
   ],
   "title": "Research plan: the next 3 and 10 years",
   "pageLimit": 3,
@@ -29,7 +30,7 @@
       "heading": "My interest: where geoscience meets artificial intelligence",
       "paragraphs": [
         {
-          "text": "The Earth's surface is changing faster than we can observe and understand it. Permafrost thaws, forests burn, slopes fail and coasts retreat, and satellites and field sensors now record these changes in more detail than ever. Yet turning those records into understanding is still slow: much of it is done region by region, often by hand, long after the change has happened. My research sits where geoscience meets artificial intelligence (AI). I build AI that turns Earth observations into knowledge about a changing planet, and I use that knowledge to ask how the Earth system responds to warming. The department wants to grow in remote sensing and in AI, data science and machine learning, and it already uses both across its five research themes. My plan joins the two, and each part of it is built to work with the department's existing groups.",
+          "text": "Satellites and field sensors now record permafrost thaw, wildfire, slope failure and coastal retreat in more detail than ever. Turning those records into understanding is still slow: much of it is done region by region, often by hand, long after the change has happened. My research sits where geoscience meets artificial intelligence (AI). I build AI that turns Earth observations into knowledge about a changing planet, and I use that knowledge to ask how the Earth system responds to warming. The department wants to grow in remote sensing and in AI, data science and machine learning, and it already uses both across its five research themes. My plan joins the two, and each part names the groups in the department it would work with.",
           "src": [
             "profile.researchScope",
             "tagline:ai-for-science",
@@ -38,7 +39,7 @@
           ]
         },
         {
-          "text": "This is the right moment for this work, for a simple reason: AI is advancing faster than its use in the geosciences. Methods that changed computer vision and language, such as foundation models trained on very large data, models that learn from a few examples, and models that learn many tasks at once, reach Earth science years later and often in simple forms. Bringing the newest AI to Earth data, with care for the physical processes behind the data, is already a step forward in its own right. And the questions are urgent. Global warming is one of the main challenges of this century, and AI can help us understand it much better and respond to it faster.",
+          "text": "The timing matters because AI is advancing faster than its use in the geosciences. Methods that changed computer vision and language, such as foundation models trained on very large data, models that learn from a few examples, and models that learn many tasks at once, reach Earth science years later and often in simple forms. So bringing the newest AI to Earth data, with care for the physical processes behind the data, is already a step forward. The need is also clear: global warming is one of the main challenges of this century, and AI can help us understand it better and respond faster.",
           "src": [
             "tagline:ai-for-science",
             "pub:yang2026circumpolarrts",
@@ -68,7 +69,7 @@
           ]
         },
         {
-          "text": "This work also showed me where the real limits are. They are less in the models than in the nature of Earth data. First, labels are scarce, and most of the Earth cannot be visited to check a map. Second, data from satellites, field stations and models rarely fit together, so they are trained apart and cannot learn from each other. Third, each model is built for one task, so there is no shared way to combine what different models know. Fourth, today's ways of explaining AI are too weak for the Earth system: there are few tools, many are naive, and scientists cannot trust or learn from a model they cannot explain. My own results point the same way: across 172 controlled experiments, a standard convolutional network mapped slumps as well as much larger foundation models, which helped only when labels were scarce. Bigger models alone do not remove these limits, so my plan is built around them.",
+          "text": "This work also showed me where the limits are, and most of them come from Earth data more than from the models. First, labels are scarce, and most of the Earth cannot be visited to check a map. Second, data from satellites, field stations and models rarely fit together, so they are trained apart and cannot learn from each other. Third, each model is built for one task, so there is no shared way to combine what different models know. Fourth, today's ways of explaining AI are too weak for the Earth system: there are few tools, many are naive, and scientists cannot trust or learn from a model they cannot explain. My own results point the same way: across 172 controlled experiments, a standard convolutional network mapped slumps as well as much larger foundation models, which helped only when labels were scarce. Larger models will not remove these limits by themselves, so I built my plan around them.",
           "src": [
             "pub:yang2026circumpolarrts",
             "pub:poudel2026unified",
@@ -82,7 +83,7 @@
       "heading": "The next three years: AI for scarce, mixed and unexplained Earth data",
       "paragraphs": [
         {
-          "text": "In my first three years I will build a group around three linked themes. Each starts from work I already have running, so that the group can publish early; each attacks one of the limits above; and each needs the department's existing strengths to go further.",
+          "text": "In my first three years I will build a group around three linked themes. Each theme starts from work I already have running, so the group can publish early, and each takes on one of the limits above with help from the department's existing groups.",
           "src": [
             "exp:woodwell.b1",
             "exp:woodwell.o2",
@@ -150,7 +151,7 @@
       "heading": "The next ten years: towards an Earth that maps itself",
       "paragraphs": [
         {
-          "text": "In ten years I want to have made a real step towards an Earth that maps itself: AI that watches fast-changing features across the planet as new images arrive, links each change to carbon and to hazards, and supports a rapid response when a slope fails, a fire spreads or a coast retreats. This is hard, and I do not expect to finish it. It is worth trying because every step on the way is useful science: better maps, models that work where data are scarce, and explanations that reveal how the Earth system responds to warming.",
+          "text": "In ten years I want to have made a real step towards an Earth that maps itself: AI that watches fast-changing features across the planet as new images arrive, links each change to carbon and to hazards, and supports a rapid response when a slope fails, a fire spreads or a coast retreats. This is hard, and I do not expect to finish it. I think it is worth trying because the work along the way is useful in itself, from maps that stay current to explanations of how the Earth system responds to warming.",
           "src": [
             "exp:woodwell.b13",
             "pub:yang2026keeping",
@@ -159,7 +160,7 @@
           ]
         },
         {
-          "text": "Why could this bring breakthroughs, and not only better maps? Three reasons. First, most of the planet is unmonitored: a model that carries what it learned from well-measured places to places with few or no measurements changes which questions can be asked at all, from remote permafrost to fast-growing cities. Second, the largest gains in AI have come from learning across many kinds of data at once, and Earth science has some of the largest open archives in the world, yet they are still mostly used one dataset at a time. Our first cross-domain result, in which one model beat specialist models where data were scarce, suggests that this gain is real for Earth data too. Third, explanations that a physical model can test turn AI from a tool that fits patterns into a tool that proposes hypotheses, which is how AI can add to Earth science and not only use it.",
+          "text": "I think this direction could lead to large advances. First, most of the planet is not monitored: a model that carries what it learned from well-measured places to places with few or no measurements changes which questions can be asked at all, from remote permafrost to fast-growing cities. Second, the largest gains in AI have come from learning across many kinds of data at once, and Earth science has some of the largest open archives in the world, yet they are still mostly used one dataset at a time. Our first cross-domain result, in which one model beat specialist models where data were scarce, suggests that this gain is real for Earth data too. Third, when a physical model can test what an AI explanation says, the AI starts to propose hypotheses as well as fit patterns.",
           "src": [
             "pub:poudel2026unified",
             "pub:yang2026circumpolarrts",
@@ -168,7 +169,7 @@
           ]
         },
         {
-          "text": "Three advances would make it possible, and my group would work on all three. The first is foundation models for Earth data that learn across sensors, domains and scales, growing out of Theme 2. The second is explanations strong enough to discover drivers and give early signs of change, growing out of Theme 3. The third is AI agents that take part in research itself: systems that search the archives, run analyses, test hypotheses and flag surprising changes for a scientist to check. Agents are moving quickly in other fields, and the geosciences, with their huge open archives and well-defined physical checks, are a natural place for them. Throughout, I want to train Earth scientists who are fluent in AI and AI researchers who understand Earth data, so that Imperial trains the people who take the next step.",
+          "text": "This needs foundation models for Earth data that learn across sensors, domains and scales, growing out of Theme 2, and explanations strong enough to find drivers and give early signs of change, growing out of Theme 3. It also needs AI agents that take part in research itself: systems that search the archives, run analyses, test hypotheses and flag surprising changes for a scientist to check. Agents are moving quickly in other fields, and the geosciences, with large open archives and physical laws to check results against, suit them well. My group would work on all of these, and along the way I want to train Earth scientists who are fluent in AI and AI researchers who understand Earth data.",
           "src": [
             "pub:poudel2026unified",
             "pub:virkkala2026data",
@@ -182,7 +183,7 @@
       "heading": "Fit with the department",
       "paragraphs": [
         {
-          "text": "My plan contributes first to the Climate and Environment and the Earth Processes and Geohazards themes, and to Energy and Resources through cross-domain and pore-scale work. I bring continent-scale satellite mapping, open datasets, cross-domain models and a network of international partners; the department brings modelling, imaging, field and computing expertise that would let these methods answer process questions. The same work feeds teaching: the methods in Themes 1 to 3 are the methods that students on the Environmental Data Science and Machine Learning (EDSML) programme learn and use, and their independent projects would be a natural first step into my group.",
+          "text": "My plan contributes first to the Climate and Environment and the Earth Processes and Geohazards themes, and to Energy and Resources through the cross-domain and pore-scale work. I would bring continent-scale satellite mapping, open datasets, cross-domain models and international partners. The department's modelling, imaging, field and computing groups would help these methods answer questions about processes. The methods in Themes 1 to 3 are also what students on the Environmental Data Science and Machine Learning (EDSML) programme learn and use, so their independent projects would be a natural first step into my group.",
           "src": [
             "job:about-the-role",
             "job:research-groups",

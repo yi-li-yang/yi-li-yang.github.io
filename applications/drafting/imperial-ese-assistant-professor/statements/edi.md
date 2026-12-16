@@ -6,17 +6,17 @@
 
 Yili Yang, PhD
 
-I see equality, diversity and inclusion as part of doing good science. Who takes part decides which questions get asked, whose data counts and who can use the results. In Earth science and in artificial intelligence (AI), both fields where many groups are still underrepresented, that choice is made every day in small decisions about teaching, hiring, data and credit.
+For me, equality, diversity and inclusion are part of doing science well. The people in a project decide which questions it asks and who can use what it produces. Earth science and artificial intelligence (AI) both still underrepresent many groups, and most of what changes that happens in ordinary decisions about teaching, hiring, data and credit.
 
 ## What I have done
 
-Teaching for everyone in the room. When I designed the machine learning workshop series at the Woodwell Climate Research Center, the researchers who came had very different backgrounds. I built the curriculum step by step and adapted how I taught to the learners in front of me, rather than to one assumed level.
+Teaching for everyone in the room. When I designed the machine learning workshop series at the Woodwell Climate Research Center, the researchers who came had very different backgrounds. I built the curriculum in steps and adapted my teaching methods to the people in each group.
 
 Mentoring. I have mentored 8 interns and research assistants. I created training materials so that each of them started with the same basics. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.
 
 Fair credit. At the Woodwell Climate Research Center I served for a year on the Diversity, Equity, Inclusion and Justice (DEIJ) Committee and helped draft the Center's authorship guideline, which sets out how to share credit fairly when publishing. In my own group, everyone who contributes to a paper is an author, and a student who leads the work is first author: Sandeep Poudel, a PhD candidate intern, is first author of our climate forecasting preprint, and Ridhima Singh was first author of a conference abstract while still at high school.
 
-Open data and tools. I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute; the circumpolar thaw slump map is free at the US National Science Foundation (NSF) Arctic Data Center; and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. Co-hosting the Cyber2A Arctic Challenge with Arizona State University opened the same problem to a wide community of participants.
+Open data and tools. I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute; the circumpolar thaw slump map is free at the US National Science Foundation (NSF) Arctic Data Center; and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, which opened the permafrost thaw problem to participants outside our project.
 
 Science that serves affected communities. My mapping contributes to Permafrost Pathways, a project of the Woodwell Climate Research Center, the Arctic Initiative at Harvard Kennedy School and the Alaska Institute for Justice, which brings climate science together with policy and environmental justice for people facing permafrost thaw.
 
