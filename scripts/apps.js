@@ -40,7 +40,7 @@ for (const status of STATUSES) {
 
   console.log(`  ${LABEL[status].trim()}  (${group.length})`);
   for (const a of group) {
-    // `pdf` means CI has compiled and committed the documents into the application folder;
+    // `pdf` means there is a local build of the documents in build/<slug>/;
     // its absence means this is still only a manifest.
     console.log(
       `    ${pad(trunc(a.meta.company, w.company), w.company)}  ` +
@@ -55,6 +55,6 @@ for (const status of STATUSES) {
 
 const counts = STATUSES.map((s) => `${apps.filter((a) => a.status === s).length} ${s}`).join(' · ');
 const built = apps.filter((a) => a.hasPdf).length;
-console.log(`  ${apps.length} total — ${counts} · ${built} with committed documents`);
-console.log(`  build one:  npm run tailor -- <slug>   (then push; CI commits the PDFs back)`);
+console.log(`  ${apps.length} total — ${counts} · ${built} built locally`);
+console.log(`  build one:  npm run tailor -- <slug>   (then push; CI builds the PDFs as an artifact)`);
 console.log(`  move one:   npm run app:status -- <slug> <${STATUSES.join('|')}>\n`);

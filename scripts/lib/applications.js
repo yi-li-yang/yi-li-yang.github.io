@@ -5,13 +5,20 @@
 // An application's STATUS is its directory: applications/{drafting,submitted,closed}/<slug>/.
 // The directory tree is the record — there is no index file to drift out of sync with it.
 //
+// The applications live in a separate PRIVATE repository (yi-li-yang/job-applications), not
+// here: this repository is public, and a job application is not. That repository checks this
+// one out beside its own files and sets APPLICATIONS_DIR to its applications/ folder, so every
+// command here reads the facts from this repository and the applications from that one. With
+// no APPLICATIONS_DIR set, this repository's own applications/ folder is used; it is
+// gitignored, so nothing written there can be committed to the public repository.
+//
 // That layout has exactly one hazard: an application's path changes when its status does. If
 // commands took paths, every status change would break muscle memory and half the docs. So no
 // command ever takes a status — they take a slug, and this module finds it. Promoting an
 // application from drafting to submitted changes nothing about how you build it.
 
 import { readdirSync, existsSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { ROOT } from './data.js';
 
 export const STATUSES = ['drafting', 'submitted', 'closed'];
@@ -21,7 +28,8 @@ export const STATUSES = ['drafting', 'submitted', 'closed'];
 //
 // CI is stricter still — it rebuilds only `drafting`, because a submitted application's PDFs
 // are the record of what was actually sent and must stop moving. See .github/workflows/
-// tailor-cv.yml. Local and CI scope differ on purpose; this constant is the local one.
+// build.yml in the job-applications repository. Local and CI scope differ on purpose; this
+// constant is the local one.
 export const BUILDABLE = ['drafting', 'submitted'];
 
 // Which CV an application sends, named by manifest.cv:
@@ -32,7 +40,15 @@ export const BUILDABLE = ['drafting', 'submitted'];
 export const CV_KINDS = ['onepage', 'biosketch'];
 export const cvKind = (manifest) => manifest.cv ?? 'onepage';
 
-const APPS = join(ROOT, 'applications');
+export const APPS = process.env.APPLICATIONS_DIR
+  ? resolve(process.env.APPLICATIONS_DIR)
+  : join(ROOT, 'applications');
+
+// Where an application lives, relative to ROOT and with forward slashes, because callers build
+// output paths from it (`${app.rel}/letter.md`) and pass them to writers that join them to ROOT.
+// When APPLICATIONS_DIR is outside ROOT this starts with `../`, which those joins handle.
+export const appRel = (status, slug) =>
+  relative(ROOT, join(APPS, status, slug)).split(sep).join('/');
 
 const slugsIn = (status) => {
   const dir = join(APPS, status);
@@ -62,8 +78,8 @@ export function findApplication(slug) {
   if (!hits.length) return null;
 
   const status = hits[0];
-  const rel = `applications/${status}/${slug}`;
-  return { slug, status, rel, dir: join(ROOT, rel) };
+  const rel = appRel(status, slug);
+  return { slug, status, rel, dir: join(APPS, status, slug) };
 }
 
 /** Every application, newest-status-first, with its manifest.meta for display. */
@@ -71,10 +87,11 @@ export function listApplications() {
   const out = [];
   for (const status of STATUSES) {
     for (const slug of slugsIn(status).sort()) {
-      const rel = `applications/${status}/${slug}`;
+      const rel = appRel(status, slug);
+      const dir = join(APPS, status, slug);
       let meta = {};
       try {
-        meta = JSON.parse(readFileSync(join(ROOT, rel, 'manifest.json'), 'utf8')).meta ?? {};
+        meta = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')).meta ?? {};
       } catch {
         // A manifest that won't parse is still an application worth listing — `npm run apps`
         // should show it as broken rather than pretend it isn't there.
@@ -84,13 +101,13 @@ export function listApplications() {
         slug,
         status,
         rel,
-        dir: join(ROOT, rel),
+        dir,
         meta,
-        hasLetter: existsSync(join(ROOT, rel, 'letter.json')),
-        // CI compiles these and commits them back here, so their presence answers "has this
-        // actually been built, or is it still just a manifest?" — the question you have when
-        // you are about to send something.
-        hasPdf: existsSync(join(ROOT, rel, 'cv.pdf')),
+        hasLetter: existsSync(join(dir, 'letter.json')),
+        // PDFs are no longer committed anywhere: CI builds them, and a submitted version is
+        // kept as a release of the job-applications repository. So this answers "is there a
+        // local build to look at?", from build/<slug>/.
+        hasPdf: existsSync(join(ROOT, 'build', slug, 'documents.json')),
       });
     }
   }

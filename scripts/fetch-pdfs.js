@@ -3,8 +3,8 @@
 // scripts/fetch-pdfs.js
 //
 // Waits for the CI run that a push triggered, then brings its committed PDFs down to the
-// working copy. CI compiles the documents and commits them back (see .github/workflows/
-// tailor-cv.yml), which means the files exist on the remote minutes after a push but not in
+// working copy. CI compiles the site's two CVs and commits them to assets/ (see .github/
+// workflows/build-cv.yml), which means the files exist on the remote minutes after a push but not in
 // the local folder until someone remembers to pull. This closes that gap.
 //
 // IMPURE (network + git), like scripts/update-stats.js — and like it, it fails safe: it only
@@ -36,7 +36,7 @@ const POLL_S = 15;
 // offer it; the available fields are fixed and workflowName is the closest stable handle.)
 // "Update Stats" is excluded on purpose: it writes data/stats.json on a monthly cron, not in
 // response to your push.
-const WATCHED = ['Tailor CV', 'Build CV'];
+const WATCHED = ['Build CV'];
 const FIELDS = 'databaseId,workflowName,status,conclusion,headSha';
 
 const watched = (json) => {
@@ -189,9 +189,9 @@ if (dirty) {
 
 const incoming = git('diff', '--name-only', local, remote)
   .split('\n')
-  .filter((f) => /\.(pdf|txt)$/.test(f) && f.startsWith('applications/'));
+  .filter((f) => /\.pdf$/.test(f) && f.startsWith('assets/'));
 
 git('merge', '--ff-only', `origin/${branch}`);
 say(`[pdfs] fast-forwarded ${branch} to ${remote.slice(0, 7)}`);
 for (const f of incoming) say(`[pdfs]   ${f}`);
-if (!incoming.length) say('[pdfs]   (no application documents in the update)');
+if (!incoming.length) say('[pdfs]   (no PDFs in the update)');

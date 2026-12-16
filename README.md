@@ -16,7 +16,7 @@ it was read from the data layer, not retyped into a `.tex` file.
 ```text
 ① WEBSITE          site/ → index.html  css/  js/  assets/   served from the repo root
 ② CV GENERATOR     cv/  ← templates, .tex shells, fonts   two PDFs from the same facts
-③ TAILORED CVs     applications/  → build/               one per job, cited and checked
+③ TAILORED CVs     (private repo) → build/               one per job, cited and checked
 
    data/  is shared: ① fetches it over HTTP, ② and ③ read it from disk
 ```
@@ -95,18 +95,18 @@ build and the document an employer actually received must never be confusable. T
 optional; skip it and let CI do the compiling.
 
 `build-cv.yml` compiles the two canonical PDFs and commits them to `assets/`.
-`tailor-cv.yml` compiles one tailored CV and cover letter per application, asserts the one-pager
-is still exactly one page (the Deedy template overflows silently), and **commits the documents
-back into the application's own folder**:
+Job applications live in a separate **private** repository, which checks this one out and points
+`APPLICATIONS_DIR` at its own `applications/` folder (see `docs/APPLICATIONS.md`). Its CI compiles
+one tailored CV, cover letter and statement set per application and asserts page limits; no PDF
+is committed, and a submitted version is kept as a release. An application folder there looks like:
 
 ```text
 applications/drafting/<slug>/
-  job.md  manifest.json  letter.json    ← yours
-  cv.pdf  letter.pdf  letter.txt        ← CI writes these
+  job.md  manifest.json  letter.json  statements/*.json    ← yours
 ```
 
-So the workflow is: `npm run tailor -- <slug>` → review → commit → push → `git pull`, and the PDF
-is sitting next to the posting it was written for. One folder holds the whole record of one job.
+So the workflow is: `npm run tailor -- <slug>` → review → commit → push → download the PDFs from
+the run, and tag the submission so its PDFs are kept as a release.
 
 ---
 

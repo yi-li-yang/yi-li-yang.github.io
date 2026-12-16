@@ -52,14 +52,13 @@ jobs:
           fi
 
       # A push made with GITHUB_TOKEN never triggers another workflow, so the commit above
-      # does not start Build CV or Tailor CV the way a human push to data/ would, and the PDFs
-      # keep printing last month's citation, repo and commit counts. workflow_dispatch is the
-      # one event GITHUB_TOKEN may fire. Tailor CV with no slug rebuilds every drafting
-      # application; submitted/ stays frozen.
+      # does not start Build CV the way a human push to data/ would, and the PDFs keep
+      # printing last month's citation, repo and commit counts. workflow_dispatch is the one
+      # event GITHUB_TOKEN may fire. Job applications build in the private job-applications
+      # repository, which reads this repository's main branch when it runs.
       - name: Rebuild the CVs from the new stats
         if: steps.commit.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh workflow run build-cv.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
-          gh workflow run tailor-cv.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"

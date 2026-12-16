@@ -6,10 +6,10 @@
 // look at the layout without a push-and-wait cycle. Roughly one second once Tectonic has
 // cached its package bundle.
 //
-// It writes ONLY into build/<slug>/, which is gitignored. It deliberately does NOT put a PDF
-// next to the manifest, because CI writes those and invariant 2 says no byte has two authors:
-// a locally-built cv.pdf sitting in applications/ would be indistinguishable from the one an
-// employer actually received, and the two would silently disagree about the date stamp.
+// It writes ONLY into build/<slug>/, which is gitignored. It never puts a PDF next to the
+// manifest: the document of record is the PDF that the job-applications repository's CI
+// attaches to a release when an application is submitted, and a local build beside the
+// manifest could be confused with it.
 //
 // So: this is a preview. CI remains the only thing that produces a document of record.
 
@@ -43,7 +43,7 @@ try {
 } catch {
   console.error('tectonic not found on PATH.');
   console.error('  Get the single binary from https://github.com/tectonic-typesetting/tectonic/releases');
-  console.error('  (CI installs the same version — see TECTONIC_VERSION in tailor-cv.yml.)');
+  console.error('  (CI installs the same version — see TECTONIC_VERSION in the job-applications build.yml.)');
   process.exit(1);
 }
 

@@ -86,7 +86,7 @@ from data, not a literal).
   not part of the pipeline.
 - **Two LaTeX engines, and they are not interchangeable.** CI compiles the *canonical* PDFs with
   `latexmk` in a TeX Live container (`build-cv.yml` — XeLaTeX for the one-pager, pdfLaTeX + bibtex
-  for the biosketch) and the *tailored* PDFs with **Tectonic** (`tailor-cv.yml`). Locally, Tectonic
+  for the biosketch) and the *tailored* PDFs with **Tectonic** (`build.yml` in the private job-applications repo). Locally, Tectonic
   is the only engine: `npm run pdf -- <slug>` (`scripts/preview-pdf.js`). Two consequences worth
   remembering. First, a dev machine will not have `latexmk` or `pdflatex` — probe for `tectonic`
   before concluding there is no toolchain. Second, Tectonic is XeTeX-based, so compiling the
@@ -152,15 +152,16 @@ yi-li-yang.github.io/                 CURRENT (keep)
 │   ├── onepage/  ONE-PAGE.tex  deedy-resume-openfont.cls  fonts/  generated/
 │   ├── biosketch/ BIOSKETCH.tex  resume.cls  generated/
 │   └── publications.bib              SSOT for publications
-├── applications/                     ③ TAILORED — status IS the directory
-│   └── {drafting,submitted,closed}/<slug>/  job.md manifest.json letter.json
+├── (applications/)                   ③ TAILORED — NOT here: private repo yi-li-yang/job-applications,
+│                                     found through $APPLICATIONS_DIR; gitignored in this public repo
+│   └── {drafting,submitted,closed}/<slug>/  job.md manifest.json letter.json statements/
 ├── build/<slug>/                     tailored compile context. gitignored, self-contained
-│                                     (CI commits the resulting PDFs back into applications/)
+│                                     (PDFs: run artifacts there; submitted ones as releases)
 ├── scripts/
 │   ├── lib/  data.js  render.js  applications.js
 │   ├── update-stats.js  bib-to-json.js  emit-metrics-tex.js  render-cv.js
 │   └── tailor.js  verify-application.js  apps.js  app-status.js  fetch-pdfs.js
-└── .github/workflows/  build-cv.yml  tailor-cv.yml  update-stats.yml  update-previews.yml
+└── .github/workflows/  build-cv.yml  update-stats.yml  update-previews.yml
 ```
 
 ---
@@ -197,7 +198,8 @@ The ingest arm ("fetch metrics") is **already done** — do not rebuild it.
   also prints a provenance report (each generated sentence beside its source), a smell test for
   unsourced numbers/proper nouns, and a **gap report** naming requirements the data cannot
   support. Front door: `/apply`. Commands: `npm run verify:app -- <slug>`, `npm run tailor --
-  <slug>`. CI: `.github/workflows/tailor-cv.yml` (matrix, `--strict` gate, one-page assertion).
+  <slug>`. Applications moved to the private repo yi-li-yang/job-applications on 16 Dec 2026; its
+  `build.yml` runs the `--strict` gate, compiles, and checks page limits. No PDF is committed.
   Reference: **`docs/APPLICATIONS.md`**.
 
 **Ownership is declared in each file's first line, not in a list here.** Every file opens with

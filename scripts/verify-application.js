@@ -41,7 +41,7 @@ const args = process.argv.slice(2);
 const strict = args.includes('--strict');
 const slug = args.find((a) => !a.startsWith('-'));
 if (!slug) {
-  console.error('usage: npm run verify:app -- <slug> [--strict]   (a directory under applications/)');
+  console.error('usage: npm run verify:app -- <slug> [--strict]   (a directory under $APPLICATIONS_DIR)');
   process.exit(2);
 }
 

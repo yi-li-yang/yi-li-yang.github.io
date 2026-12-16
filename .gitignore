@@ -136,9 +136,13 @@ dist
 .pnp.*
 
 # DERIVED. All job-tailored output — one self-contained compile context per application,
-# rebuilt on demand (`npm run tailor -- <slug>`) and compiled by CI. Never committed: the
-# manifest + letter.json under applications/ are the source of truth, not the PDF.
+# rebuilt on demand (`npm run tailor -- <slug>`) and compiled by CI. Never committed.
 build/
+
+# Job applications live in the private yi-li-yang/job-applications repository, which reads
+# the facts from this one through APPLICATIONS_DIR. This repository is public, so an
+# applications/ folder here is ignored and can never be committed by mistake.
+applications/
 
 # Claude Code local settings (permission allowlists) stay local, but the /apply skill is part
 # of the workflow and must travel with the repo.
@@ -162,6 +166,5 @@ cv/biosketch/BIOSKETCH.pdf
 *.synctex.gz
 *.xdv
 
-# Compiled application documents are COMMITTED beside their application
-# (applications/<status>/<slug>/cv.pdf, letter.pdf, letter.txt) — CI writes them.
-# The build directory that produces them is not.
+# Compiled application documents are never committed. The job-applications repository's CI
+# builds them, and attaches a submitted version's PDFs to a release.

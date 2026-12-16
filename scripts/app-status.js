@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './lib/data.js';
-import { findApplication, STATUSES } from './lib/applications.js';
+import { findApplication, STATUSES, APPS, appRel } from './lib/applications.js';
 
 const [slug, status] = process.argv.slice(2);
 
@@ -41,8 +41,9 @@ if (app.status === status) {
   process.exit(0);
 }
 
-const dest = `applications/${status}/${slug}`;
-if (existsSync(join(ROOT, dest))) {
+const dest = appRel(status, slug);
+const destAbs = join(APPS, status, slug);
+if (existsSync(destAbs)) {
   console.error(`${dest} already exists. Resolve that before moving.`);
   process.exit(1);
 }
@@ -50,8 +51,10 @@ if (existsSync(join(ROOT, dest))) {
 // `git mv` will not create intermediate directories, and a status folder legitimately may not
 // exist yet (nothing has been closed before, say). Create it first rather than failing at the
 // user for a directory this script knows the name of.
-mkdirSync(join(ROOT, 'applications', status), { recursive: true });
-execFileSync('git', ['mv', app.rel, dest], { cwd: ROOT, stdio: 'inherit' });
+// git runs in the applications' own repository, which is not this one when APPLICATIONS_DIR
+// points at the job-applications checkout.
+mkdirSync(join(APPS, status), { recursive: true });
+execFileSync('git', ['mv', app.dir, destAbs], { cwd: APPS, stdio: 'inherit' });
 
 console.log(`${slug}:  ${app.status} → ${status}`);
 console.log(`  ${app.rel}\n  ${dest}`);
