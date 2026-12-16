@@ -116,7 +116,7 @@ export function makeResolver(data, { jobText = null } = {}) {
         const p = projectById.get(arg);
         if (!p) return null;
         const people = p.mentees
-          .map((m) => `${m.name}${m.role ? ` (${m.role})` : ''} ${m.year}${m.next ? `, later ${m.next}` : ''}`)
+          .map((m) => `${m.name}${m.role ? ` (${m.role})` : ''} ${m.year}${m.next ? `, later ${m.next}` : ''}${m.letter ? ' (recommendation letter by Yili)' : ''}`)
           .join('; ');
         return { text: `${p.title}: ${people}`, kind: 'mentorship' };
       }

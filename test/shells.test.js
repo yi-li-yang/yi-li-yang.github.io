@@ -195,7 +195,7 @@ test('biosketch mentorship names each person under each project', () => {
         'Dogukan Teber \\hfill2025\n\\end{indentpar}',
     ),
   );
-  assert.ok(tex.includes('Ridhima Singh, high-school intern; later Massachusetts Institute of Technology \\hfill2023'));
+  assert.ok(tex.includes('Ridhima Singh, high-school intern; later undergraduate, Massachusetts Institute of Technology \\hfill2023'));
   assert.equal((tex.match(/Marly Bartkus/g) ?? []).length, 2);
   assert.equal(new Set([...tex.matchAll(/^(.+?) \\hfill\d{4}/gm)].map((m) => m[1])).size, 8);
 });
