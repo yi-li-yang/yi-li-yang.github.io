@@ -8,7 +8,8 @@
     "Teaching facts cite data/teaching.json by `teach:`; class sizes there are the",
     "candidate's own estimates.",
     "",
-    "The teaching philosophy (first two paragraphs) is Yili's own, given on 16 Dec 2026: embrace AI as a lever, teach the way they learn, learning how to learn over drills, personalised teaching and alternative assessment; no micromanagement, end goal with the process owned by the student, hints but the breakthrough is theirs, and sparking interest."
+    "The teaching philosophy (first two paragraphs) is Yili's own, given on 16 Dec 2026: embrace AI as a lever, teach the way they learn, learning how to learn over drills, personalised teaching and alternative assessment; no micromanagement, end goal with the process owned by the student, hints but the breakthrough is theirs, and sparking interest.",
+    "The mentoring examples (Marly Bartkus, Sandeep Poudel, Ridhima Singh) are Yili's own account of 16 Dec 2026; roles and destinations are in data/mentorship.json."
   ],
   "title": "Statement of teaching interests",
   "pageLimit": 1,
@@ -30,17 +31,27 @@
           ]
         },
         {
-          "text": "My teaching started in geology. As a PhD student I was a teaching assistant many times, including on the University of Edinburgh's two-week undergraduate field course in Cyprus for about 20 students, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro. At the Woodwell Climate Research Center I designed and led a machine learning workshop series for 15 to 20 researchers in 2022 and 2023, building up from image processing to time-series forecasting for learners with very different backgrounds. I have mentored 8 interns and research assistants on six projects in the same way: I give each a clear end goal, let them run the process, and step in when they ask. Their work was presented at the American Geophysical Union annual meeting, and with Arizona State University I co-hosted the NSF-funded Cyber2A Arctic Challenge on detecting permafrost thaw with AI.",
+          "text": "My teaching started in geology. As a PhD student I was a teaching assistant many times, including on the University of Edinburgh's two-week undergraduate field course in Cyprus for about 20 students, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro. At the Woodwell Climate Research Center I designed and led a machine learning workshop series for 15 to 20 researchers in 2022 and 2023, building up from image processing to time-series forecasting for learners with very different backgrounds, and with Arizona State University I co-hosted the NSF-funded Cyber2A Arctic Challenge on detecting permafrost thaw with AI.",
           "src": [
             "teach:edinburgh-cyprus-2019",
             "teach:iccr-microct-2017",
             "teach:woodwell-ml-workshops",
             "exp:woodwell.b11",
-            "derived.menteeCount",
-            "mentor:vit-rts",
-            "mentor:multi-domain-ts",
-            "exp:woodwell.b12",
             "init:geoai-challenge"
+          ]
+        },
+        {
+          "text": "I have mentored 8 interns and assistants on six projects, from a high-school student to a PhD student, and I match my guidance to the task. When Marly Bartkus, an assistant labelling satellite images, made a few mistakes and apologised, I said that everyone makes mistakes, me included, and showed the right way, because labelling has a clear answer. Sandeep Poudel, a PhD student intern, built one forecasting model for several ecosystems, a problem with no set answer. In meetings once or twice a week I asked questions, left them to find the answers, and offered my ideas as options to reject or improve. They took many, turned down some, and made excellent final choices; the work is now a preprint with Sandeep Poudel as first author. Ridhima Singh presented their work as first author at the American Geophysical Union annual meeting while at high school, and later went to the Massachusetts Institute of Technology. Marly Bartkus co-authored two of our papers and is now a graduate student at the University of Alberta.",
+          "src": [
+            "derived.menteeCount",
+            "mentor:labelling-workflow",
+            "mentor:multi-domain-ts",
+            "pub:poudel2026unified",
+            "mentor:vit-rts",
+            "pub:singh2022mapping",
+            "pub:yang2026keeping",
+            "pub:yang2026circumpolar",
+            "exp:woodwell.b12"
           ]
         }
       ]
@@ -67,7 +78,7 @@
           ]
         },
         {
-          "text": "\\textbf{A new module: GeoAI for a changing planet.} Students would take one problem from start to finish: build a labelled dataset, choose and train a model with AI tools as their assistants, validate it honestly across regions, estimate its uncertainty and release an open map product. The cases would come from my research, such as thaw slumps and burn scars. Assessment would be the released project with an individual oral defence, which gives every student a piece of work they can show.",
+          "text": "\\textbf{A new module: GeoAI for a changing planet.} Students would take one problem from start to finish: build a labelled dataset, choose and train a model with AI tools as their assistants, validate it honestly across regions, estimate its uncertainty and release an open map product. The cases would come from my research, such as thaw slumps and burn scars. Assessment would be the released project with an individual oral defence.",
           "src": [
             "pub:yang2025collaborative",
             "pub:yang2023mappingb",

@@ -115,7 +115,9 @@ export function makeResolver(data, { jobText = null } = {}) {
       case 'mentor': {
         const p = projectById.get(arg);
         if (!p) return null;
-        const people = p.mentees.map((m) => `${m.name} ${m.year}`).join(', ');
+        const people = p.mentees
+          .map((m) => `${m.name}${m.role ? ` (${m.role})` : ''} ${m.year}${m.next ? `, later ${m.next}` : ''}`)
+          .join('; ');
         return { text: `${p.title}: ${people}`, kind: 'mentorship' };
       }
       case 'init': {

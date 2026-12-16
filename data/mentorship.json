@@ -4,14 +4,21 @@
     "Mentorship projects and the people mentored on each. The Mentees count on both CVs and",
     "the site is the number of DISTINCT people here, so one person on two projects counts once.",
     "Spell each person the same way every time: the build fails if one name appears with",
-    "different case or spacing. Ids are cited from an application as `mentor:<project id>`."
+    "different case or spacing. Ids are cited from an application as `mentor:<project id>`.",
+    "",
+    "Optional per person: `role` (what they were while mentored) and `next` (where they went",
+    "afterwards). Both print in the biosketch Mentorship table and are part of what a",
+    "`mentor:` citation proves. Roles, levels and destinations of Sandeep Poudel, Marly",
+    "Bartkus and Ridhima Singh are Yili's own words of 16 Dec 2026; each stayed about six",
+    "months. Marly Bartkus publishes as Marlena Bartkus. Sandeep Poudel was already a Cornell",
+    "PhD student, so Cornell is where they came from, not where they went."
   ],
   "projects": [
     {
       "id": "multi-domain-ts",
       "title": "Multi-domain Timeseries Forecasting",
       "mentees": [
-        { "name": "Sandeep Poudel", "year": 2026 },
+        { "name": "Sandeep Poudel", "year": 2026, "role": "PhD student intern from Cornell University" },
         { "name": "Dogukan Teber", "year": 2025 }
       ]
     },
@@ -20,14 +27,14 @@
       "title": "Satellite Image Labelling Workflow and Training Image Generation",
       "mentees": [
         { "name": "Robb Young", "year": 2025 },
-        { "name": "Marly Bartkus", "year": 2025 }
+        { "name": "Marly Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta" }
       ]
     },
     {
       "id": "esri-label-curation",
       "title": "Deep Learning label data curation for ESRI-Woodwell Collaboration",
       "mentees": [
-        { "name": "Marly Bartkus", "year": 2025 }
+        { "name": "Marly Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta" }
       ]
     },
     {
@@ -49,7 +56,7 @@
       "id": "vit-rts",
       "title": "Using Vision-Transformer to segment Retrogressive Thaw Slumps on Remote Sensing Imagery",
       "mentees": [
-        { "name": "Ridhima Singh", "year": 2023 }
+        { "name": "Ridhima Singh", "year": 2023, "role": "high-school intern", "next": "Massachusetts Institute of Technology" }
       ]
     }
   ]
