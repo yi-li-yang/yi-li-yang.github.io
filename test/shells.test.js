@@ -224,5 +224,5 @@ test("an application's cvExtras adds mentee roles and destinations to its full C
       'Ridhima Singh, high-school intern; later undergraduate, Massachusetts Institute of Technology \\hfill2023',
     ),
   );
-  assert.ok(tex.includes('Sandeep Poudel, PhD student intern from Cornell University \\hfill2026'));
+  assert.ok(tex.includes('Sandeep Poudel, PhD candidate intern from Cornell University \\hfill2026'));
 });

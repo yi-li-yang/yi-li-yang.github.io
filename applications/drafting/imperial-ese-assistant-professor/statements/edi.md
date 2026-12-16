@@ -20,7 +20,7 @@ Science that serves affected communities. My mapping contributes to Permafrost P
 
 ## What I will do at Imperial
 
-I will support the Ada Lovelace Academy's goal of gender parity in the computational master's programmes: by teaching with open, browser-based notebooks that need no prior setup, by giving worked examples drawn from many regions and communities, and by offering master's research projects through routes that reach students who might not apply on their own. When I recruit PhD students and postdoctoral researchers, I will advertise widely, use written criteria agreed before shortlisting, and support the department's aim of gender-balanced shortlists. In my group I will set clear expectations in writing, share credit through authorship guidelines agreed at the start of each project, and make flexible working normal. I will also take part in outreach that shows school students what Earth science and AI can do together.
+I will support the Ada Lovelace Academy's goal of gender parity in the computational master's programmes: by teaching with open, browser-based notebooks that need no prior setup, by giving worked examples drawn from many regions and communities, and by offering master's research projects through routes that reach students who might not apply on their own. When I recruit PhD candidates and postdoctoral researchers, I will advertise widely, use written criteria agreed before shortlisting, and support the department's aim of gender-balanced shortlists. In my group I will set clear expectations in writing, share credit through authorship guidelines agreed at the start of each project, and make flexible working normal. I will also take part in outreach that shows school students what Earth science and AI can do together.
 
 ---
 

@@ -8,8 +8,9 @@
     "Teaching facts cite data/teaching.json by `teach:`; class sizes there are the",
     "candidate's own estimates.",
     "",
-    "The teaching philosophy (first two paragraphs) is Yili's own, given on 16 Dec 2026: embrace AI as a lever, teach the way they learn, learning how to learn over drills, personalised teaching and alternative assessment; no micromanagement, end goal with the process owned by the student, hints but the breakthrough is theirs, and sparking interest.",
-    "The mentoring examples (Marly Bartkus, Sandeep Poudel, Ridhima Singh) are Yili's own account of 16 Dec 2026; roles and destinations are in data/mentorship.json."
+    "Rewritten 16 Dec 2026 on Yili's feedback: open on one concrete example (Sandeep Poudel), widen to how Yili sees learning and teaching, give the other teaching evidence, then say how Yili would run a class at Imperial, with AI as one part of that, not the frame.",
+    "The teaching philosophy is Yili's own, given on 16 Dec 2026: teach the way they learn, problem decomposition and first principles, learning how to learn over drills, no micromanagement, an end goal with the process owned by the student, hints but the breakthrough is theirs, sparking interest, personalised teaching, alternative assessment and AI as a lever.",
+    "The mentoring examples (Sandeep Poudel, Marly Bartkus, Ridhima Singh) are Yili's own account of 16 Dec 2026; roles and destinations are in data/mentorship.json."
   ],
   "title": "Statement of teaching interests",
   "pageLimit": 1,
@@ -17,21 +18,32 @@
     {
       "paragraphs": [
         {
-          "text": "AI is now one of the strongest levers an Earth scientist has, and I want my students to use it to the full rather than avoid what it changes. So I teach the way I learn. We start from a real problem, break it into parts, reason from first principles about what each part needs, and build a working solution. Above all I want students to learn how to learn: how to ask a good question, how to find the way of learning that suits them, and how to judge when an answer, their own or a model's, can be trusted. That matters far more than working through exercises or remembering facts.",
+          "text": "Sandeep Poudel, a PhD candidate, spent six months with me as an intern building one forecasting model for river discharge, wildfires and carbon fluxes across several ecosystems. The problem had no set answer, so I did not hand them one. We met once or twice a week. Sandeep Poudel showed me where the work stood, I asked questions for them to answer, and I offered my own ideas as options they were free to improve or turn down. They took many, turned down some, and their final choices were excellent. The work is now a preprint with Sandeep Poudel as first author.",
           "src": [
-            "exp:woodwell.b11",
-            "tagline:ai-for-science"
+            "mentor:multi-domain-ts",
+            "pub:poudel2026unified"
           ]
         },
         {
-          "text": "This changes how I run a class. Each session starts from why a problem is useful and interesting, because students who enjoy a problem do the rest of the work themselves. I set clear learning outcomes, then let each student reach them through a problem they own, often on a real dataset close to their interests, instead of identical drills; class time goes to their questions, not to reading slides. I do not micromanage. When a student is stuck I give a hint or a new angle, but the step that solves it must be theirs. Students use AI tools openly and show how they used them. Assessment rests on project work with a short oral defence or a log of the decisions they made, so that I assess their reasoning and judgement, which no tool can supply for them. Personal routes also make a class more inclusive, because every student starts from what they already know.",
+          "text": "That project is how I think people learn, because it is how I learn. Understanding comes from taking a real problem apart, reasoning from first principles about what each part needs, and building something that works. Repeating exercises or remembering facts matters far less than learning how to learn: how to ask a good question, find the route that suits you, and judge when an answer can be trusted. So I give a clear end goal and let the student own the route. I help when asked, and when someone is stuck I give a hint or a new angle, but the step that solves it should be theirs. I also start from why a problem is useful and fun, because a student who cares about the answer does most of the work.",
           "src": [
             "exp:woodwell.b11",
             "exp:woodwell.b12"
           ]
         },
         {
-          "text": "My teaching started in geology. As a PhD student I was a teaching assistant many times, including on the University of Edinburgh's two-week undergraduate field course in Cyprus for about 20 students, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro. At the Woodwell Climate Research Center I designed and led a machine learning workshop series for 15 to 20 researchers in 2022 and 2023, for learners from very different backgrounds, and with Arizona State University I co-hosted the NSF-funded Cyber2A Arctic Challenge on detecting permafrost thaw with AI.",
+          "text": "How much I guide depends on the task. When Marly Bartkus, an assistant labelling satellite images, made a few mistakes and apologised, I said that everyone makes mistakes, me included, and showed the right way, because labelling has a clear answer and nothing is gained by making someone search for it. I have mentored 8 interns and assistants on six projects, from high-school students to PhD candidates. Ridhima Singh presented their vision transformer work as first author at the American Geophysical Union annual meeting while still at high school, and is now an undergraduate at the Massachusetts Institute of Technology. Marly Bartkus co-authored two of our papers; I wrote their recommendation letter, and they are now a graduate student at the University of Alberta.",
+          "src": [
+            "mentor:labelling-workflow",
+            "derived.menteeCount",
+            "mentor:vit-rts",
+            "pub:singh2022mapping",
+            "pub:yang2026keeping",
+            "pub:yang2026circumpolar"
+          ]
+        },
+        {
+          "text": "I have also taught groups. As a PhD candidate I was a teaching assistant many times, including on the University of Edinburgh's undergraduate field course in Cyprus for about 20 students, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro. At the Woodwell Climate Research Center I designed and led a machine learning workshop series for 15 to 20 researchers from very different backgrounds in 2022 and 2023, and with Arizona State University I co-hosted the Cyber2A Arctic Challenge on detecting permafrost thaw with artificial intelligence (AI), funded by the US National Science Foundation.",
           "src": [
             "teach:edinburgh-cyprus-2019",
             "teach:iccr-microct-2017",
@@ -41,17 +53,11 @@
           ]
         },
         {
-          "text": "I have mentored 8 interns and assistants on six projects, from a high-school student to a PhD student, and I match my guidance to the task. When Marly Bartkus, an assistant labelling satellite images, made a few mistakes and apologised, I said that everyone makes mistakes, me included, and showed the right way, because labelling has a clear answer. Sandeep Poudel, a PhD student intern, built one forecasting model for several ecosystems, a problem with no set answer. In meetings once or twice a week I asked questions, left them to find the answers, and offered my ideas as options to reject or improve. They took many, turned down some, and made excellent final choices; the work is now a preprint with Sandeep Poudel as first author. Ridhima Singh presented their work as first author at the American Geophysical Union annual meeting while at high school, and is now an undergraduate at the Massachusetts Institute of Technology. Marly Bartkus co-authored two of our papers; I wrote their recommendation letter, and they are now a graduate student at the University of Alberta.",
+          "text": "My classes at Imperial would work the same way. Each session would start from a problem and why it matters. Students would reach clear learning outcomes through projects they own, often on a real dataset close to their interests, and class time would go to their questions rather than slides. AI is now one of the strongest tools an Earth scientist has, so students would use it openly and show how they used it. Assessment would rest on project work with a short oral defence or a log of the decisions they made, which tests the reasoning and judgement no tool can supply.",
           "src": [
-            "derived.menteeCount",
-            "mentor:labelling-workflow",
-            "mentor:multi-domain-ts",
-            "pub:poudel2026unified",
-            "mentor:vit-rts",
-            "pub:singh2022mapping",
-            "pub:yang2026keeping",
-            "pub:yang2026circumpolar",
-            "exp:woodwell.b12"
+            "exp:woodwell.b11",
+            "exp:woodwell.b12",
+            "tagline:ai-for-science"
           ]
         }
       ]
@@ -78,7 +84,7 @@
           ]
         },
         {
-          "text": "\\textbf{A new module: GeoAI for a changing planet.} Students would take one problem from start to finish: build a labelled dataset, choose and train a model with AI tools as their assistants, validate it honestly across regions, estimate its uncertainty and release an open map product. The cases would come from my research, such as thaw slumps and burn scars. Assessment would be the released project with an individual oral defence.",
+          "text": "\\textbf{A new module: GeoAI for a changing planet.} Students would take one problem from start to finish: build a labelled dataset, train a model with AI tools as assistants, validate it across regions, estimate its uncertainty and release an open map, on cases from my research such as thaw slumps and burn scars.",
           "src": [
             "pub:yang2025collaborative",
             "pub:yang2023mappingb",

@@ -133,7 +133,7 @@
           ]
         },
         {
-          "text": "\\textbf{Group and funding.} By year three I aim to lead three to four PhD students and one or two postdoctoral researchers. I will apply to NERC and to the Engineering and Physical Sciences Research Council (EPSRC), to the UK Research and Innovation (UKRI) Future Leaders Fellowships, to European Space Agency (ESA) Earth observation calls, and to industry partners in Earth observation, building on the 8 proposals I have already led. I will continue my close collaboration with the Woodwell Climate Research Center and my other partners in the United States, through the Permafrost Discovery Gateway and NSF-funded projects, which keeps a route to United States funding through joint proposals. I will widen these links to UK and European groups and stay active in large international programmes such as Permafrost Pathways. I will also supervise master's students from the computational programmes on independent research projects, as I have done with interns and research assistants.",
+          "text": "\\textbf{Group and funding.} By year three I aim to lead three to four PhD candidates and one or two postdoctoral researchers. I will apply to NERC and to the Engineering and Physical Sciences Research Council (EPSRC), to the UK Research and Innovation (UKRI) Future Leaders Fellowships, to European Space Agency (ESA) Earth observation calls, and to industry partners in Earth observation, building on the 8 proposals I have already led. I will continue my close collaboration with the Woodwell Climate Research Center and my other partners in the United States, through the Permafrost Discovery Gateway and NSF-funded projects, which keeps a route to United States funding through joint proposals. I will widen these links to UK and European groups and stay active in large international programmes such as Permafrost Pathways. I will also supervise master's students from the computational programmes on independent research projects, as I have done with interns and research assistants.",
           "src": [
             "service.proposalsLed",
             "init:pdg",
@@ -146,7 +146,7 @@
           ]
         },
         {
-          "text": "\\textbf{Milestones.} In year one I will move the open mapping pipeline onto Imperial's computing infrastructure, recruit the first PhD student and submit a NERC standard grant on slump initiation. In year two I will release the first annual Arctic slump product and a paper on label-efficient refinement, and apply for a UKRI Future Leaders Fellowship. In year three I will take the methods beyond the Arctic to geohazards and resources, with students co-supervised across the department's groups.",
+          "text": "\\textbf{Milestones.} In year one I will move the open mapping pipeline onto Imperial's computing infrastructure, recruit the first PhD candidate and submit a NERC standard grant on slump initiation. In year two I will release the first annual Arctic slump product and a paper on label-efficient refinement, and apply for a UKRI Future Leaders Fellowship. In year three I will take the methods beyond the Arctic to geohazards and resources, with students co-supervised across the department's groups.",
           "src": [
             "exp:woodwell.b13",
             "exp:woodwell.b7",

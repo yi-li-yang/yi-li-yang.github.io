@@ -12,7 +12,7 @@
     "what a `mentor:` citation proves. Roles, levels and destinations of Sandeep Poudel, Marly",
     "Bartkus and Ridhima Singh are Yili's own words of 16 Dec 2026; each stayed about six",
     "months. Marly Bartkus publishes as Marlena Bartkus. Sandeep Poudel was already a Cornell",
-    "PhD student, so Cornell is where they came from, not where they went. Ridhima Singh is now an MIT undergraduate (Yili, 16 Dec 2026).",
+    "PhD candidate, so Cornell is where they came from, not where they went. Ridhima Singh is now an MIT undergraduate (Yili, 16 Dec 2026).",
     "`letter: true` means Yili wrote this person's recommendation letter for where they went next",
     "(Marly Bartkus, Yili's words of 16 Dec 2026). It is cited, not printed."
   ],
@@ -21,7 +21,7 @@
       "id": "multi-domain-ts",
       "title": "Multi-domain Timeseries Forecasting",
       "mentees": [
-        { "name": "Sandeep Poudel", "year": 2026, "role": "PhD student intern from Cornell University" },
+        { "name": "Sandeep Poudel", "year": 2026, "role": "PhD candidate intern from Cornell University" },
         { "name": "Dogukan Teber", "year": 2025 }
       ]
     },
