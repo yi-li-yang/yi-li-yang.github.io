@@ -17,17 +17,20 @@
 \usepackage{cite}
 \renewcommand\refname{\vskip -1.5cm}
 
-% Color definitions
-\usepackage[usenames,dvipsnames]{xcolor} 
-\definecolor{date}{HTML}{666666} 
-\definecolor{primary}{HTML}{2b2b2b} 
-\definecolor{headings}{HTML}{6A6A6A}
-\definecolor{subheadings}{HTML}{333333}
-
-% Set main fonts
-\usepackage{fontspec}
-\setmainfont[Color=primary, Path = fonts/lato/,BoldItalicFont=Lato-RegIta,BoldFont=Lato-Reg,ItalicFont=Lato-LigIta]{Lato-Lig}
-\setsansfont[Scale=MatchLowercase,Mapping=tex-text, Path = fonts/raleway/]{Raleway-ExtraLight}
+% Yili's visual system (cv/visual-preference/): ink text on paper, Albert Sans for text,
+% Source Serif 4 for the name and section headings, IBM Plex Mono for numbers, and the lichen
+% accent only in the rule under the name and the stop after it. The fonts load from fonts/
+% beside this class (vp-brand-fonts.sty). The colour names below are the ones the generated
+% partials and older templates already use, now mapped onto the system's tokens.
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{visual-preference}
+\usepackage{vp-brand-fonts}
+\colorlet{date}{vpmuted}
+\colorlet{primary}{vpink}
+\colorlet{headings}{vpink}
+\colorlet{subheadings}{vpink}
+\linespread{1.0}
+\setlength{\parindent}{0pt}
 
 % Date command
 \usepackage[absolute]{textpos}
@@ -35,51 +38,44 @@
 \setlength{\TPHorizModule}{1mm}
 \setlength{\TPVertModule}{1mm}
 \newcommand{\lastupdated}{\begin{textblock}{60}(155,5)
-\color{date}\fontspec[Path = fonts/raleway/]{Raleway-ExtraLight}\fontsize{8pt}{10pt}\selectfont 
-Last Updated on \today
+\raggedleft\color{vpmuted}\fontsize{7.5pt}{9pt}\selectfont
+Last updated \today
 \end{textblock}}
 
-% Name command
+% Name command (kept for templates that call it): name in the serif, the lichen stop after
+% it, then a muted subtitle and the lichen rule.
 \newcommand{\namesection}[3]{
-\centering{
-\fontsize{40pt}{60pt}
-\fontspec[Path = fonts/lato/]{Lato-Hai}\selectfont #1 
-\fontspec[Path = fonts/lato/]{Lato-Lig}\selectfont #2
-} \\[5pt]
-\centering{
-\color{headings}
-\fontspec[Path = fonts/raleway/]{Raleway-Medium}\fontsize{11pt}{14pt}\selectfont #3}
-\noindent\makebox[\linewidth]{\color{headings}\rule{\paperwidth}{0.4pt}}
-\vspace{-15pt}
+\raggedright{\vpserif\fontsize{30pt}{36pt}\selectfont #1 #2\vpstop}\\[4pt]
+{\color{vpmuted}\fontsize{10pt}{13pt}\selectfont #3}
+\vprule
+\vspace{-6pt}
 }
 
 % Section seperators 
 \usepackage{titlesec}
-\titlespacing{\section}{0pt}{0pt}{0pt} 
+\titlespacing{\section}{0pt}{0pt}{2pt}
 \titlespacing{\subsection}{0pt}{0pt}{0pt}
-\newcommand{\sectionsep}{\vspace{8pt}}
+\newcommand{\sectionsep}{\vspace{7pt}}
 
-% Headings command
-\titleformat{\section}{\color{headings}
-\scshape\fontspec[Path = fonts/lato/]{Lato-Lig}\fontsize{16pt}{24pt}\selectfont \raggedright\uppercase}{}{0em}{}
+% Section headings: the serif, ink, sentence case as written in ONE-PAGE.tex.
+\titleformat{\section}{\color{vpink}\vpserif\fontsize{14pt}{17pt}\selectfont\bfseries\raggedright}{}{0em}{}
 
-% Subeadings command
-\titleformat{\subsection}{
-\color{subheadings}\fontspec[Path = fonts/lato/]{Lato-Bol}\fontsize{12pt}{12pt}\selectfont\bfseries\uppercase}{}{0em}{}
+% Subheadings: Albert Sans SemiBold.
+\titleformat{\subsection}{\color{vpink}\fontsize{10.5pt}{13pt}\selectfont\bfseries}{}{0em}{}
 
-\newcommand{\runsubsection}[1]{
-\color{subheadings}\fontspec[Path = fonts/lato/]{Lato-Bol}\fontsize{12pt}{12pt}\selectfont\bfseries\uppercase {#1} \normalfont}
+\newcommand{\runsubsection}[1]{%
+{\color{vpink}\fontsize{10.5pt}{13pt}\selectfont\bfseries #1} \normalfont}
 
-% Descriptors command
-\newcommand{\descript}[1]{
-\color{subheadings}\raggedright\scshape\fontspec[Path = fonts/raleway/]{Raleway-Medium}\fontsize{11pt}{13pt}\selectfont {#1 \\} \normalfont}
+% Descriptors: the employer or degree, in the medium cut.
+\newcommand{\descript}[1]{%
+{\color{vpink}\raggedright\vpmedium\fontsize{10pt}{12.5pt}\selectfont #1\\} \normalfont}
 
-% Location command
-\newcommand{\location}[1]{
-\color{headings}\raggedright\fontspec[Path = fonts/raleway/]{Raleway-Medium}\fontsize{10pt}{12pt}\selectfont {#1\\} \normalfont}
+% Location and dates: muted.
+\newcommand{\location}[1]{%
+{\color{vpmuted}\raggedright\fontsize{9pt}{11pt}\selectfont #1\\} \normalfont}
 
 % Bullet Lists with fewer gaps command
 \newenvironment{tightemize}{
-\vspace{-\topsep}\begin{itemize}\itemsep1pt \parskip0pt \parsep0pt}
+\vspace{-\topsep}\begin{itemize}\raggedright\itemsep1pt \parskip0pt \parsep0pt}
 {\end{itemize}\vspace{-\topsep}}
 

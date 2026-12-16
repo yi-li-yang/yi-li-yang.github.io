@@ -76,8 +76,8 @@ if (cvs.includes('onepage')) {
   }
 }
 if (cvs.includes('biosketch')) {
-  // The full academic CV is pdfLaTeX + bibtex (see build-cv.yml), not Tectonic.
-  console.log(`\n  full CV: compile build/${slug}/biosketch/BIOSKETCH.tex with pdfLaTeX + bibtex`);
+  // The full academic CV is XeLaTeX + bibtex through latexmk (see build-cv.yml).
+  console.log(`\n  full CV: compile build/${slug}/biosketch/BIOSKETCH.tex with XeLaTeX + bibtex`);
   console.log("    (openin_any=a BIBINPUTS='.:..:'), or read the CI artifact.");
 }
 

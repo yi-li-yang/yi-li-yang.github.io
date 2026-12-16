@@ -134,13 +134,15 @@ jobs:
           done
           if [ -f letter.tex ]; then tectonic --keep-logs letter.tex; fi
 
-      # The full academic CV stays on pdfLaTeX + bibtex, as build-cv.yml compiles it.
-      - name: Compile the full academic CV (pdfLaTeX + bibtex)
+      # The full academic CV compiles with XeLaTeX + bibtex, as build-cv.yml compiles it. The
+      # brand fonts sit one level up, in build/<slug>/fonts/.
+      - name: Compile the full academic CV (XeLaTeX + bibtex)
         if: contains(steps.compile.outputs.cvs, 'biosketch')
         uses: xu-cheng/latex-action@v3
         with:
           root_file: BIOSKETCH.tex
           working_directory: ${{ env.BUILD }}/biosketch
+          latexmk_use_xelatex: true
         env:
           openin_any: a
           openout_any: a

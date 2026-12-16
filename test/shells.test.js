@@ -62,9 +62,9 @@ test('one-pager education prints the end year of each degree', () => {
 
 test('one-pager header carries name, email, phone and city from the profile', () => {
   const tex = render('onepage/generated/header.tex');
-  assert.match(tex, /\\textbf\{YILI YANG\}, PhD/);
+  assert.match(tex, /\\bfseries Yili Yang\\vpstop\}.*\{\\color\{vpmuted\}\\large PhD\}/);
   assert.match(tex, /\\href\{mailto:yyl\.eli@gmail\.com\}\{yyl\.eli@gmail\.com\}/);
-  assert.match(tex, /\+44 7490334233 \| \\faMapMarker London, UK/);
+  assert.match(tex, /\+44 7490334233 \\textbar\{\} \\faMapMarker\\ London, UK/);
 });
 
 test('one-pager links are built from the profile ids', () => {
@@ -203,8 +203,8 @@ test('biosketch mentorship names each person under each project', () => {
 test('biosketch header, scope and initiatives come from the data', () => {
   assert.ok(
     render('biosketch/generated/header.tex').includes(
-      '\\name{YILI YANG}\n\\address{+44 7490334233\\textbar\\textbar yyang@woodwellclimate.org' +
-        '\\textbar\\textbar ORCID 0000-0002-1791-3899}',
+      '\\name{Yili Yang}\n\\address{+44 7490334233\\vpsep{}yyang@woodwellclimate.org' +
+        '\\vpsep{}ORCID 0000-0002-1791-3899}',
     ),
   );
   assert.match(render('biosketch/generated/scope.tex'), /^My research develops\/applies advanced artificial intelligence \(AI\)/m);

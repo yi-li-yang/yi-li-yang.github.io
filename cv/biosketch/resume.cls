@@ -26,6 +26,7 @@
 \usepackage[parfill]{parskip} % Remove paragraph indentation
 \usepackage{array} % Required for boldface (\bf and \bfseries) tabular columns
 \usepackage{ifthen} % Required for ifthenelse statements
+\usepackage{needspace} % keeps a section title with the first lines under it
 
 \pagestyle{empty} % Suppress page numbers
 
@@ -36,7 +37,7 @@
 \def \name#1{\def\@name{#1}} % Defines the \name command to set name
 \def \@name {} % Sets \@name to empty by default
 
-\def \addressSep {$\diamond$} % Set default address separator to a diamond
+\def \addressSep {{\color{vprule}\textbar}} % Address separator: a light bar (visual system)
 
 % One, two or three address lines can be specified 
 \let \@addressone \relax
@@ -59,17 +60,18 @@
 \def \printaddress #1{
   \begingroup
     \def \\ {\addressSep\ }
-    \centerline{#1}
+    {\color{vpmuted}#1}
   \endgroup
   \par
   \addressskip
 }
 
 % \printname is used to print the name as a page header
+% The name in the serif with the lichen stop after it, left-aligned (visual system).
 \def \printname {
   \begingroup
-    \hfil{\MakeUppercase{\namesize\bf \@name}}\hfil
-    \nameskip\break
+    \noindent{\vpserif\namesize\bfseries \@name\vpstop}\par
+    \nameskip
   \endgroup
 }
 
@@ -87,6 +89,7 @@
     \printaddress{\@addresstwo}}
      \@ifundefined{@addressthree}{}{ % Print the third address if specified
     \printaddress{\@addressthree}}
+  \vspace{-0.4em}\vprule % the one lichen rule, under the header
 }
 
 %----------------------------------------------------------------------------------------
@@ -96,9 +99,10 @@
 % Defines the rSection environment for the large sections within the CV
 \newenvironment{rSection}[1]{ % 1 input argument - section name
   \sectionskip
-  \MakeUppercase{\bf #1} % Section title
+  \needspace{6\baselineskip}
+  {\vpserif\large\bfseries\color{vpink}#1} % Section title, serif, as written
   \sectionlineskip
-  \hrule % Horizontal line
+  {\color{vprule}\hrule} % Light rule; lichen stays for the header
   \begin{list}{}{ % List for each individual item in the section
     \setlength{\leftmargin}{1.5em} % Margin within the section
   }
@@ -112,10 +116,10 @@
 %----------------------------------------------------------------------------------------
 
 \newenvironment{rSubsection}[4]{ % 4 input arguments - company name, year(s) employed, job title and location
- {\bf #1} \hfill {#2} % Bold company name and date on the right
+ {\bf #1} \hfill {\color{vpmuted}#2} % Bold company name and date (muted) on the right
  \ifthenelse{\equal{#3}{}}{}{ % If the third argument is not specified, don't print the job title and location line
   \\
-  {\em #3} \hfill {\em #4} % Italic job title and location
+  {\em #3} \hfill {\color{vpmuted}\em #4} % Italic job title and location (muted)
   }\smallskip
   \begin{list}{$\cdot$}{\leftmargin=0em} % \cdot used for bullets, no indentation
    \itemsep -0.5em \vspace{-0.5em} % Compress items in list together for aesthetics
@@ -125,8 +129,8 @@
 }
 
 % The below commands define the whitespace after certain things in the document - they can be \smallskip, \medskip or \bigskip
-\def\namesize{\huge} % Size of the name at the top of the document
+\def\namesize{\LARGE} % Size of the name at the top of the document
 \def\addressskip{\smallskip} % The space between the two address (or phone/email) lines
-\def\sectionlineskip{\medskip} % The space above the horizontal line for each section 
+\def\sectionlineskip{\smallskip} % The space above the horizontal line for each section 
 \def\nameskip{\bigskip} % The space after your name at the top
 \def\sectionskip{\medskip} % The space after the heading section

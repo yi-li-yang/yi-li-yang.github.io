@@ -59,8 +59,7 @@ mkdir -p build/preview
 **Never copy a local build into `assets/`.** Those two PDFs are CI's bytes (invariant 2: no byte
 has two authors), and a locally compiled `assets/cv.pdf` is indistinguishable from the real one
 while silently disagreeing about its date stamp. Local compiles exist to check layout, nothing
-else. Tectonic is XeTeX-based, so the biosketch — which CI builds with pdfLaTeX — logs
-missing-character warnings locally that CI never sees. That is engine noise, not a regression.
+else. Both CVs are XeLaTeX documents, so Tectonic previews them with the same engine CI uses.
 
 Preview the site with the existing Live Server config (`.vscode/settings.json`, port 5501) or
 any static server — it just fetches `data/*.json`. `index.html` is rendered from
@@ -167,9 +166,11 @@ Keep the monthly `update-stats.yml` as the metrics refresh. Its commit is pushed
 dispatches Build CV and Tailor CV itself; that is how the PDFs pick up new citation counts.
 GitHub Pages serves the root of `main`.
 
-**The one environment risk:** the Deedy one-pager is XeLaTeX + `fontspec` with Lato/Raleway.
-Overleaf has those fonts; confirm the CI TeXLive image resolves `lato`/`raleway`/`fontawesome`,
-or pin the TeXLive version. This is the classic "works on Overleaf, fails in CI" break.
+**The one environment risk:** both CVs are XeLaTeX + `fontspec`. The brand fonts are files in
+`cv/onepage/fonts/` (loaded by `cv/visual-preference/vp-brand-fonts.sty`, which falls back to TeX
+Gyre with a warning if it cannot find them), so only `fontawesome` must come from the TeX Live
+image. `cv/onepage/` and `cv/biosketch/` hold symlinks to the two style files, so a compile in
+either directory finds them.
 
 ---
 

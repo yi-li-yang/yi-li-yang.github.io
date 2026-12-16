@@ -15,8 +15,8 @@
 // experience bullet. It cannot introduce a fact: skills, awards, collaborations, taglines and
 // publications are chosen by id and their text comes from data/, never from the manifest.
 //
-// build/<slug>/ is SELF-CONTAINED: the .cls and fonts/ are copied in, because
-// deedy-resume-openfont.cls resolves `Path = fonts/lato/` against the compile working
+// build/<slug>/ is SELF-CONTAINED: the .cls, fonts/ and the two style files are copied in, because
+// fontspec resolves `Path = fonts/...` (vp-brand-fonts.sty) against the compile working
 // directory rather than against itself. Copying them is what lets the directory compile
 // standalone — in CI, or locally if a TeX toolchain ever gets installed.
 
@@ -164,20 +164,16 @@ for (const job of sharedJobs(data, outDir)) renderPartial({ ...job, script: 'tai
 } // wants('onepage')
 
 // ── Self-contained compile context ───────────────────────────────────────────
-// The class and fonts must sit beside the shell, since fontspec resolves the class's
-// `Path = fonts/lato/` against the compile working directory. Copied only when absent, so
-// re-running tailor on the same slug stays fast.
+// The class, the fonts and the two style files must sit beside the shell, since fontspec
+// resolves `Path = fonts/...` against the compile working directory. Copied every run, so a
+// change to the class, the fonts or the visual system reaches an existing build directory.
+// visual-preference.sty is copied verbatim from the visual-preference skill; vp-brand-fonts.sty
+// loads the brand fonts from fonts/ (see cv/visual-preference/).
 for (const asset of ['deedy-resume-openfont.cls', 'fonts']) {
-  const dest = join(abs, asset);
-  if (!existsSync(dest)) {
-    cpSync(join(ROOT, 'cv/onepage', asset), dest, { recursive: true });
-    console.log(`copied ${asset} into ${outDir}/`);
-  }
+  cpSync(join(ROOT, 'cv/onepage', asset), join(abs, asset), { recursive: true });
 }
-// The statements use Yili's visual system (cv/visual-preference/visual-preference.sty, copied
-// verbatim from the visual-preference skill). Copied every run, so a new version of the style
-// reaches an existing build directory.
-cpSync(join(ROOT, 'cv/visual-preference/visual-preference.sty'), join(abs, 'visual-preference.sty'));
+const VP_STYLES = ['visual-preference.sty', 'vp-brand-fonts.sty'];
+for (const f of VP_STYLES) cpSync(join(ROOT, 'cv/visual-preference', f), join(abs, f));
 
 // ── The shell (one-pager) ────────────────────────────────────────────────────────────────
 // A copy of ONE-PAGE.tex whose \input paths point at this application's partials, which now
@@ -226,8 +222,12 @@ if (wants('biosketch')) {
   }
   cpSync(bmetrics, join(bdir, 'generated/metrics.tex'));
   for (const f of ['BIOSKETCH.tex', 'resume.cls']) cpSync(join(ROOT, 'cv/biosketch', f), join(bdir, f));
+  // The full CV uses the same visual system; it finds the fonts at ../fonts/.
+  for (const f of VP_STYLES) {
+    cpSync(join(ROOT, 'cv/visual-preference', f), join(bdir, f));
+  }
   cpSync(join(ROOT, 'cv/publications.bib'), join(abs, 'publications.bib'));
-  console.log(`wrote ${outDir}/biosketch/BIOSKETCH.tex  (the full CV; pdfLaTeX + bibtex)`);
+  console.log(`wrote ${outDir}/biosketch/BIOSKETCH.tex  (the full CV; XeLaTeX + bibtex)`);
 }
 
 // ── Cover letter ─────────────────────────────────────────────────────────────

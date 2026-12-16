@@ -179,7 +179,7 @@ A faculty post asks for a full CV, not a one-pager. Set `"cv": "biosketch"` in t
 the application sends the canonical biosketch, rendered from the data on that commit and **never
 tailored**: no selection fields are read, and the tailoring lives in the statements instead.
 `tailor` copies `BIOSKETCH.tex`, `resume.cls` and the biosketch partials into
-`build/<slug>/biosketch/`, and CI compiles them with pdfLaTeX + bibtex exactly as `build-cv.yml`
+`build/<slug>/biosketch/`, and CI compiles them with XeLaTeX + bibtex exactly as `build-cv.yml`
 compiles the site's copy. The default, `"cv": "onepage"`, is the tailored one-pager above.
 
 A faculty CV also lists teaching with dates, level and class size. That comes from
@@ -210,7 +210,7 @@ file in the application's `statements/` folder, checked like a letter and render
 }
 ```
 
-`tailor` writes `build/<slug>/<name>.tex` (XeLaTeX, Lato, A4) and a reviewer's copy
+`tailor` writes `build/<slug>/<name>.tex` (XeLaTeX, Yili's visual system, A4) and a reviewer's copy
 `statements/<name>.md` beside the JSON, with a table of which source each paragraph was built
 from. CI builds `<name>.pdf` with the rest of the documents.
 
