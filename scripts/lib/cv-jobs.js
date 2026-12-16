@@ -71,7 +71,7 @@ export function talksView(talks) {
       const first = e.occurrences[0];
       return {
         ...e,
-        prefix: first.invited ? INVITED_PREFIX[first.role] : '',
+        prefix: first.role === 'interview' ? 'Interview: ' : first.invited ? INVITED_PREFIX[first.role] : '',
         placeText: e.place ? `, ${e.place}` : '',
         years: e.occurrences
           .map((o) => o.year)

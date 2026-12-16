@@ -3,11 +3,14 @@
   "_comment": [
     "Talks, panels, conferences and workshops: one entry per event, one occurrence per year.",
     "",
-    "role: 'talk' | 'panel' | 'participant'. 'participant' claims no talk either way; use it",
+    "role: 'talk' | 'panel' | 'participant' | 'interview'. 'participant' claims no talk either way; use it",
     "where you attended or the record does not say. invited: true only for an invitation.",
     "Within one entry every year must agree on `invited`, and an invited entry must keep one",
     "role (the biosketch prints one 'Invited talk:' / 'Invited panel:' / 'Invited:' prefix per",
     "line). Split the entry if that ever stops being true.",
+    "",
+    "'interview' is an interview about the work (media, not an event): printed with an",
+    "'Interview:' prefix and left out of both counts below.",
     "",
     "Counts derived from this file (scripts/lib/derive.js), one event in one year = one:",
     "  Invited Talks & Panels = invited occurrences with role talk or panel",
@@ -17,6 +20,15 @@
     "order. Ids are cited from an application as `talk:<id>`."
   ],
   "entries": [
+    {
+      "id": "gisphere-gistory",
+      "_comment": "Yili's words, 16 Dec 2026: interviewed by GISphere for its GIStory series about two months earlier (autumn 2026); not yet published on gisphere.info/gistory. Drop 'forthcoming' from the name once it is up.",
+      "name": "GIStory series, GISphere (forthcoming)",
+      "kind": "media",
+      "occurrences": [
+        { "year": 2026, "role": "interview", "invited": true }
+      ]
+    },
     {
       "id": "tfff-lcaw",
       "name": "Tropical Forest Forever Facility (TFFF): Pathways to Impact, London Climate Action Week",

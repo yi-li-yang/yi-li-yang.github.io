@@ -149,7 +149,8 @@ test('biosketch talks list marks invited events by role and prints every year', 
   assert.match(tex, /\\item Invited talk: Permafrost Discovery Gateway Webinar \\hfill 2022/);
   assert.match(tex, /\\item European Geosciences Union General Assembly, EU \\hfill 2022, 2023, 2024/);
   assert.equal((tex.match(/\\item Invited/g) ?? []).length, 7);
-  assert.equal((tex.match(/\\item /g) ?? []).length, 2 + 15);
+  assert.match(tex, /\\item Interview: GIStory series, GISphere \(forthcoming\) \\hfill 2026/);
+  assert.equal((tex.match(/\\item /g) ?? []).length, 2 + 16);
 });
 
 test("biosketch talks list runs newest first by each event's latest year", () => {

@@ -220,3 +220,12 @@ test('peer reviews: a title or manuscript ID is refused, because the list is pub
     assert.throws(() => validatePeerReviews(bad), new RegExp(`unknown field "${field}"`));
   }
 });
+
+test('interviews are listed but left out of every talk count', () => {
+  const t = talks(
+    entry('a', [{ year: 2024, role: 'talk', invited: true }]),
+    entry('i', [{ year: 2026, role: 'interview', invited: true }]),
+  );
+  validateTalks(t);
+  assert.deepEqual(talkCounts(t), { occurrences: 1, invited: 1, invitedTalksPanels: 1, conferenceEvents: 0 });
+});
