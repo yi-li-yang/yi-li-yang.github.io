@@ -24,7 +24,7 @@ import { readFileSync, existsSync, writeFileSync, cpSync, mkdirSync, rmSync } fr
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { loadData, indexSkills, indexCollaborations, ROOT } from './lib/data.js';
-import { requireApplication, letterContext, cvKind } from './lib/applications.js';
+import { requireApplication, letterContext, cvKinds } from './lib/applications.js';
 import { renderPartial, env } from './lib/render.js';
 import {
   awardsView,
@@ -86,11 +86,12 @@ const must = (value, token) => {
 const outDir = `build/${slug}`;
 const src = `${app.rel}/manifest.json`;
 const cmd = `npm run tailor -- ${slug}`;
-const kind = cvKind(manifest);
+const kinds = cvKinds(manifest);
+const wants = (k) => kinds.includes(k);
 const abs = join(ROOT, outDir);
 mkdirSync(abs, { recursive: true });
 
-if (kind === 'onepage') {
+if (wants('onepage')) {
 
 // ── Skills ───────────────────────────────────────────────────────────────────
 // Tailored lines always use `break` (\\) rather than the canonical CV's mix of break and
@@ -160,7 +161,7 @@ emit('collaborations', { collaborations });
 // Rendered fresh from the data, not copied from cv/onepage/generated/, so a profile or
 // education change shows up without a separate `npm run build`.
 for (const job of sharedJobs(data, outDir)) renderPartial({ ...job, script: 'tailor.js', cmd });
-} // kind === 'onepage'
+} // wants('onepage')
 
 // ── Self-contained compile context ───────────────────────────────────────────
 // The class and fonts must sit beside the shell, since fontspec resolves the class's
@@ -179,7 +180,7 @@ for (const asset of ['deedy-resume-openfont.cls', 'fonts']) {
 // sit beside it — so the redirect is simply dropping the `generated/` prefix.
 // metrics.tex is the one partial copied in: the derived counts are identical for every reader
 // and come from scripts/emit-metrics-tex.js (`npm run build`).
-if (kind === 'onepage') {
+if (wants('onepage')) {
 let shell = readFileSync(join(ROOT, 'cv/onepage/ONE-PAGE.tex'), 'utf8');
 for (const b of [...TAILORED_BLOCKS, ...SHARED_BLOCKS, 'metrics']) {
   shell = shell.replace(`\\input{generated/${b}.tex}`, `\\input{${b}.tex}`);
@@ -199,7 +200,7 @@ console.log(`wrote ${outDir}/cv.tex  (compile this for the tailored one-pager)`)
 // manifest.cv = "biosketch": the canonical biosketch, untailored, rendered fresh from the data
 // into build/<slug>/biosketch/ so the document of record matches this commit. The shell
 // reaches the bib as ../publications, so the bib sits one level up, beside it.
-if (kind === 'biosketch') {
+if (wants('biosketch')) {
   const bdir = join(abs, 'biosketch');
   rmSync(bdir, { recursive: true, force: true });
   mkdirSync(join(bdir, 'generated'), { recursive: true });
@@ -276,12 +277,14 @@ for (const { name, file, doc } of statements) {
   renderPartial({ template: 'statement.md.njk', out: `${app.rel}/statements/${name}.md`, src: ssrc, context, banner: false });
 }
 
-// What CI compiles and how: which CV, and each statement with its page limit.
+// What CI compiles and how: which CVs (cv is the CV of record, cvs every CV to build), and each
+// statement with its page limit.
 writeFileSync(
   join(abs, 'documents.json'),
   JSON.stringify(
     {
-      cv: kind,
+      cv: kinds[0],
+      cvs: kinds,
       letter: Boolean(letterDoc),
       statements: statements.map(({ name, doc }) => ({ name, pageLimit: doc.pageLimit ?? null })),
     },

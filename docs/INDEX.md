@@ -6,7 +6,7 @@ One body of facts in `data/` and `cv/publications.bib`. Three things derived fro
 |---|---------|----------|----------|
 | ① | **Website** | `site/index.njk` → `index.html`, `css/`, `js/`, `assets/` | the public site, served from the repo root |
 | ② | **CV generator** | `cv/` (templates, `.tex` shells, fonts) | `assets/cv.pdf`, `assets/biosketch.pdf` |
-| ③ | **Tailored CVs** | private `job-applications` repo → `build/` | one CV + cover letter per job applied to |
+| ③ | **Tailored CVs** | `applications/` → `build/` | one CV + cover letter per job applied to |
 
 `data/` is shared: ① fetches it over HTTP at runtime, ② and ③ read it from disk at build time.
 

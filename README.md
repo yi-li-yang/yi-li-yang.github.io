@@ -16,7 +16,7 @@ it was read from the data layer, not retyped into a `.tex` file.
 ```text
 ① WEBSITE          site/ → index.html  css/  js/  assets/   served from the repo root
 ② CV GENERATOR     cv/  ← templates, .tex shells, fonts   two PDFs from the same facts
-③ TAILORED CVs     (private repo) → build/               one per job, cited and checked
+③ TAILORED CVs     applications/ → build/               one per job, cited and checked
 
    data/  is shared: ① fetches it over HTTP, ② and ③ read it from disk
 ```
@@ -95,10 +95,10 @@ build and the document an employer actually received must never be confusable. T
 optional; skip it and let CI do the compiling.
 
 `build-cv.yml` compiles the two canonical PDFs and commits them to `assets/`.
-Job applications live in a separate **private** repository, which checks this one out and points
-`APPLICATIONS_DIR` at its own `applications/` folder (see `docs/APPLICATIONS.md`). Its CI compiles
-one tailored CV, cover letter and statement set per application and asserts page limits; no PDF
-is committed, and a submitted version is kept as a release. An application folder there looks like:
+`tailor-cv.yml` compiles one tailored CV, cover letter and statement set per application and
+asserts page limits. No application PDF is committed: a push gives a run artifact, and a
+submission tag keeps the submitted version as a release (see `docs/APPLICATIONS.md`). An
+application folder looks like:
 
 ```text
 applications/drafting/<slug>/

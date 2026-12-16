@@ -5,12 +5,11 @@
 // An application's STATUS is its directory: applications/{drafting,submitted,closed}/<slug>/.
 // The directory tree is the record — there is no index file to drift out of sync with it.
 //
-// The applications live in a separate PRIVATE repository (yi-li-yang/job-applications), not
-// here: this repository is public, and a job application is not. That repository checks this
-// one out beside its own files and sets APPLICATIONS_DIR to its applications/ folder, so every
-// command here reads the facts from this repository and the applications from that one. With
-// no APPLICATIONS_DIR set, this repository's own applications/ folder is used; it is
-// gitignored, so nothing written there can be committed to the public repository.
+// The sources of an application (job.md, manifest.json, letter.json, statements/*.json) are
+// committed here; its PDFs are not. CI builds them as artifacts, and a submission tag
+// (submitted/<slug>-YYYYMMDD) attaches them to a release (.github/workflows/tailor-cv.yml).
+// APPLICATIONS_DIR can point the commands at an applications/ folder elsewhere; by default it
+// is this repository's own.
 //
 // That layout has exactly one hazard: an application's path changes when its status does. If
 // commands took paths, every status change would break muscle memory and half the docs. So no
@@ -28,8 +27,7 @@ export const STATUSES = ['drafting', 'submitted', 'closed'];
 //
 // CI is stricter still — it rebuilds only `drafting`, because a submitted application's PDFs
 // are the record of what was actually sent and must stop moving. See .github/workflows/
-// build.yml in the job-applications repository. Local and CI scope differ on purpose; this
-// constant is the local one.
+// tailor-cv.yml. Local and CI scope differ on purpose; this constant is the local one.
 export const BUILDABLE = ['drafting', 'submitted'];
 
 // Which CV an application sends, named by manifest.cv:
@@ -37,8 +35,14 @@ export const BUILDABLE = ['drafting', 'submitted'];
 //   biosketch  the full academic CV, cv/biosketch/BIOSKETCH.tex, exactly as the data renders
 //              it. Never tailored: a faculty post asks for the whole record, and one full CV
 //              for every academic application is one fewer copy to drift.
+// manifest.cv may also be a list, such as ["biosketch", "onepage"]: the first is the CV of
+// record (cv.pdf); each other is built beside it as cv-<kind>.pdf.
 export const CV_KINDS = ['onepage', 'biosketch'];
-export const cvKind = (manifest) => manifest.cv ?? 'onepage';
+export const cvKinds = (manifest) => {
+  const v = manifest.cv ?? 'onepage';
+  return Array.isArray(v) ? v : [v];
+};
+export const cvKind = (manifest) => cvKinds(manifest)[0];
 
 export const APPS = process.env.APPLICATIONS_DIR
   ? resolve(process.env.APPLICATIONS_DIR)
@@ -105,7 +109,7 @@ export function listApplications() {
         meta,
         hasLetter: existsSync(join(dir, 'letter.json')),
         // PDFs are no longer committed anywhere: CI builds them, and a submitted version is
-        // kept as a release of the job-applications repository. So this answers "is there a
+        // kept as a release of this repository. So this answers "is there a
         // local build to look at?", from build/<slug>/.
         hasPdf: existsSync(join(ROOT, 'build', slug, 'documents.json')),
       });

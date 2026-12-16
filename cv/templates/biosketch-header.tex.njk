@@ -1,4 +1,5 @@
 <# SOURCE — you own this file. Edit freely, by hand or by agent. #>
-<# Biosketch preamble: \name and \address from data/profile.json. \input before \begin{document}. #>
+<# Biosketch preamble: \name and two \address lines from data/profile.json. \input before \begin{document}. #>
 \name{<< profile.name | upper >>}
 \address{<< profile.phone >>\textbar\textbar << profile.workEmail >>\textbar\textbar ORCID << profile.profiles.orcid >>}
+\address{\href{<< profile.website >>}{<< profile.website | replace("https://", "") | replace("/", "") >>}\textbar\textbar \href{https://github.com/<< profile.profiles.github >>}{github.com/<< profile.profiles.github >>}}

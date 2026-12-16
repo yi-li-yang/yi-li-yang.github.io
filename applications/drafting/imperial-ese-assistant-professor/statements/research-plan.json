@@ -1,0 +1,190 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Statement of research plans over the next 3 and 10 years, 3 pages maximum (job.md,",
+    "Further Information). The guidance asks the plan to relate to the department's existing",
+    "research groups, so each theme names the groups it would work with (job.md archive note 4).",
+    "",
+    "Numbers from a paper (965 slumps, intersection over union 0.71 and 0.80, F1 0.85, the ARTS",
+    "counts) were read from the published abstract of the paper the sentence cites by `pub:`;",
+    "layer says: the principal investigator role on Funding for Climate Solutions comes from",
+    "its `role` in data/awards.json.",
+    "every other number resolves through its token. The principal investigator role on Funding",
+    "for Climate Solutions comes from its `role` in data/awards.json."
+  ],
+  "title": "Research plan: the next 3 and 10 years",
+  "pageLimit": 3,
+  "sections": [
+    {
+      "heading": "Vision: AI that keeps pace with a changing planet",
+      "paragraphs": [
+        {
+          "text": "Permafrost thaw, wildfire and erosion change the Arctic every summer, yet most of these changes are still mapped region by region, often by hand, long after they happen. My research builds AI that keeps pace with a changing planet: methods that turn satellite archives into maps of dynamic Earth features at the scale of a continent, updated as fast as the features change, with an uncertainty that a scientist can trust. I want to grow this programme at Imperial, where it can draw on the department's strengths in data learning, computational modelling, imaging and remote sensing.",
+          "src": [
+            "profile.researchScope",
+            "tagline:ml-earth-scale",
+            "pub:yang2026keeping",
+            "job:research-groups"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Where I start from",
+      "paragraphs": [
+        {
+          "text": "I trained as a geologist and petrophysicist at the University of Edinburgh. In my PhD at the International Centre for Carbonate Reservoirs, funded by Petróleo Brasileiro, I studied multiphase flow in porous rock with synchrotron X-ray micro-computed tomography at the Diamond Light Source, the Advanced Photon Source and the Swiss Light Source, and I used convolutional neural networks to segment four-dimensional micro-tomography volumes from core-flooding experiments. That work taught me two things I still rely on: physical measurements are noisy and expensive, and a model is only useful when it respects the process that made the data.",
+          "src": [
+            "edu:phd",
+            "exp:iccr.b2",
+            "exp:iccr.b3",
+            "exp:iccr.o2",
+            "pub:yang2022fast"
+          ]
+        },
+        {
+          "text": "Since 2022 I have led the pan-Arctic retrogressive thaw slump mapping initiative at the Woodwell Climate Research Center. Retrogressive thaw slumps are landslides that form when ice-rich permafrost thaws; they grow fast, release carbon and are hard to see in coarse imagery. My first deep learning model, trained on 965 slumps from Siberia and other Arctic regions with high-resolution optical imagery, vegetation indices and elevation, reached an intersection over union of 0.71 on held-out test data and transferred across regions (\\textit{Remote Sensing of Environment}, 2023). Because no shared training data existed, I designed the ARTS dataset, which brings 23,529 slump delineations and 20,434 negative samples from 20 sources under one curation framework (\\textit{Scientific Data}, 2025). I then released the first circumpolar slump probability map and polygon inventory at the National Science Foundation (NSF) Arctic Data Center: a deep learning sweep of 41.5 million tiles of 2025 PlanetScope imagery on Google Cloud Platform, which gave 19,068 quality-controlled slumps covering 529.7 km$^2$.",
+          "src": [
+            "exp:woodwell.b1",
+            "pub:yang2023mappingb",
+            "exp:woodwell.b2",
+            "pub:yang2025collaborative",
+            "exp:woodwell.b13"
+          ]
+        },
+        {
+          "text": "A map made once goes out of date, so I have also worked on keeping maps current and on making labels cheaper. I built a zero-shot, interactive labelling workflow on the Segment Anything Model (SAM), and then used old delineations as prompts for SAM on new imagery. This updated slump outlines with an intersection over union of 0.80, at about twice the speed of manual digitisation (\\textit{International Journal of Applied Earth Observation and Geoinformation}, 2026). With colleagues I applied deep learning to burned area: a convolutional neural network on Landsat and Sentinel-2 imagery mapped burn scars across the Arctic-boreal zone at 30 m with an F1 score of 0.85 (\\textit{International Journal of Remote Sensing}, 2026). Beyond images, I am developing a generic framework for multi-domain climate time-series prediction, funded by Woodwell's Funding for Climate Solutions with me as principal investigator, and I have contributed to carbon flux gap-filling and wildfire prediction, including a co-authored review of data-driven modelling of Arctic-boreal carbon dioxide and methane fluxes (accepted in \\textit{Global Change Biology}).",
+          "src": [
+            "exp:woodwell.b4",
+            "pub:yang2026keeping",
+            "pub:potter2026burned",
+            "exp:woodwell.o2",
+            "award:fcs-2025",
+            "mentor:multi-domain-ts",
+            "exp:woodwell.b10",
+            "exp:woodwell.b9",
+            "pub:virkkala2026data"
+          ]
+        },
+        {
+          "text": "This work is collaborative by design. I work with the University of Connecticut on location embeddings for vision foundation models, with Arizona State University on pan-Arctic statistics and on modelling where thaw begins, and with the University of Illinois Urbana-Champaign on running inference at Arctic scale. With Arizona State University I co-hosted the NSF-funded Cyber2A Arctic GeoAI challenge. My maps feed the Permafrost Discovery Gateway, funded by Google.org and NSF, and the Permafrost Pathways project. I have led 8 research proposals and collaborated on 2 more. I am principal investigator of the Funding for Climate Solutions award (USD 99,749, 2025 to 2026), and I direct the use of USD 70,000 of Google.org cloud credits held by the slump mapping project. I have given invited talks at The National Academies, the Esri User Conference Spatial Analytics Summit and the Cyber2A workshop.",
+          "src": [
+            "exp:woodwell.b5",
+            "exp:woodwell.b6",
+            "exp:woodwell.b7",
+            "exp:woodwell.b8",
+            "init:geoai-challenge",
+            "init:pdg",
+            "init:permafrost-pathways",
+            "service.proposalsLed",
+            "service.proposalsCollaborated",
+            "award:gcp-rts-2026",
+            "talk:nas-ai-workshop",
+            "talk:esri-uc",
+            "talk:cyber2a",
+            "award:fcs-2025"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "The next three years",
+      "paragraphs": [
+        {
+          "text": "In my first three years I will build a group around three linked themes. Each theme starts from work I already have running, so that the group can publish early, and each one needs the department's existing strengths to go further.",
+          "src": [
+            "exp:woodwell.b1",
+            "exp:woodwell.o2",
+            "job:research-groups"
+          ]
+        },
+        {
+          "text": "\\textbf{Theme 1. Watching permafrost thaw as it happens.} I will turn the one-off circumpolar map into a yearly record of thaw slumps across the Arctic, with an uncertainty for every polygon, and use that record to ask what starts a slump and how fast it grows. This needs elevation time series to estimate the volume and carbon that slumps lose, which my mentees have started to test, and process models of thaw. I will seek joint work with the Landscapes and Basins group on landscape response, and with the Applied Modelling and Computation Group on linking observations to models. Planned outputs are an open annual Arctic slump product, a PhD project on slump initiation, and a Natural Environment Research Council (NERC) standard grant.",
+          "src": [
+            "exp:woodwell.b13",
+            "exp:woodwell.b8",
+            "mentor:rts-volume-dem",
+            "job:research-groups",
+            "service.proposalsLed"
+          ]
+        },
+        {
+          "text": "\\textbf{Theme 2. Label-efficient GeoAI for dynamic Earth features.} Most change on the Earth's surface is rare, small and poorly labelled. I will develop methods that learn from few labels and from old maps: foundation models adapted with location embeddings, prompt-based refinement of past delineations, and active learning that sends experts only the cases a model is unsure of. I will test them on thaw slumps and burn scars, and then on other features whose maps go out of date, such as landslides, coastal erosion and mining footprints, so that the methods serve the department's work on geohazards and on resources. I will also study the questions underneath these methods: when a foundation model is worth its cost, how much labelled data a rare target needs, and how to evaluate a detector at the real prevalence of a rare feature. My circumpolar study has begun this: across 172 controlled experiments a convolutional network matched foundation-model encoders, whose advantage appeared only when labels were scarce. This theme links naturally with the Data Learning group, the Scalable Scientific Machine Learning Lab and the department's planetary and terrestrial remote sensing work.",
+          "src": [
+            "exp:woodwell.b4",
+            "exp:woodwell.b5",
+            "pub:yang2026keeping",
+            "pub:potter2026burned",
+            "mentor:sam-digitisation",
+            "job:research-groups",
+            "pub:yang2026circumpolarrts"
+          ]
+        },
+        {
+          "text": "\\textbf{Theme 3. AI for scientific time series.} Many Earth science records are long, full of gaps and measured by different instruments. Building on my multi-domain prediction framework and on carbon flux gap-filling, I will develop models that transfer between domains, such as flux towers, river gauges and borehole sensors, and that report when they are extrapolating. A first result shows the idea works: one transformer pretrained across Arctic carbon fluxes, rangelands and Amazon river basins beat domain-specific models at held-out sites, most of all where data were scarce. This theme serves the department's Climate and Environment and Energy and Resources themes, and it brings me back to my PhD work on pore-scale flow, where I would like to work with the Pore-Scale Modelling and Imaging group on learning from time-resolved micro-tomography.",
+          "src": [
+            "exp:woodwell.o2",
+            "award:fcs-2025",
+            "exp:woodwell.b10",
+            "exp:iccr.o2",
+            "pub:yang2022fast",
+            "job:research-groups",
+            "pub:poudel2026unified"
+          ]
+        },
+        {
+          "text": "\\textbf{Group and funding.} By year three I aim to lead three to four PhD students and one or two postdoctoral researchers. I will apply to NERC and to the Engineering and Physical Sciences Research Council (EPSRC), to the UK Research and Innovation (UKRI) Future Leaders Fellowships, to European Space Agency (ESA) Earth observation calls, and to industry partners in Earth observation, building on the 8 proposals I have already led. I will continue my close collaboration with the Woodwell Climate Research Center and my other partners in the United States, through the Permafrost Discovery Gateway and NSF-funded projects, which keeps a route to United States funding through joint proposals. I will widen these links to UK and European groups and stay active in large international programmes such as Permafrost Pathways. I will also supervise master's students from the computational programmes on independent research projects, as I have done with interns and research assistants.",
+          "src": [
+            "service.proposalsLed",
+            "init:pdg",
+            "init:geoai-challenge",
+            "derived.menteeCount",
+            "exp:woodwell.b12",
+            "job:teaching",
+            "exp:woodwell.b1",
+            "init:permafrost-pathways"
+          ]
+        },
+        {
+          "text": "\\textbf{Milestones.} In year one I will move the open mapping pipeline onto Imperial's computing infrastructure, recruit the first PhD student and submit a NERC standard grant on slump initiation. In year two I will release the first annual Arctic slump product and a paper on label-efficient refinement, and apply for a UKRI Future Leaders Fellowship. In year three I will take the methods beyond the Arctic to geohazards and resources, with students co-supervised across the department's groups.",
+          "src": [
+            "exp:woodwell.b13",
+            "exp:woodwell.b7",
+            "pub:yang2026keeping",
+            "service.proposalsLed",
+            "job:research-groups"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "The next ten years",
+      "paragraphs": [
+        {
+          "text": "In ten years I want the group to be known for one idea: Earth observation that updates itself. First, I aim to run open, continuously updated maps of fast-changing surface features across the Arctic and beyond, used by modellers, policy makers and the communities that live with thaw. Second, I aim to develop a family of label-efficient geospatial foundation-model methods that other groups can apply to their own features with little labelled data. Third, I aim to link these observations to physical models, so that we can forecast where thaw, fire and erosion will happen next and not only map where they did. Throughout, I want to train Earth scientists who are fluent in AI, and AI researchers who understand Earth data.",
+          "src": [
+            "exp:woodwell.b13",
+            "init:pdg",
+            "init:permafrost-pathways",
+            "tagline:ai-for-science",
+            "pub:yang2025collaborative"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Fit with the department",
+      "paragraphs": [
+        {
+          "text": "The department wants to grow in remote sensing and in AI, data science and machine learning, and it already uses both across its five research themes. My work sits where these meet. I bring large-scale satellite mapping, open datasets and label-efficient methods; the department brings modelling, imaging and field expertise that would let these methods answer process questions. I would contribute first to the Climate and Environment and the Earth Processes and Geohazards themes, and to Energy and Resources through time-series and pore-scale work.",
+          "src": [
+            "job:about-the-role",
+            "job:research-groups",
+            "exp:woodwell.b13",
+            "pub:yang2025collaborative"
+          ]
+        }
+      ]
+    }
+  ]
+}

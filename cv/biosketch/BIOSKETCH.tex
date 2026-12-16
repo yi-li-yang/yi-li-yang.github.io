@@ -46,6 +46,7 @@
 % Date command
 \usepackage[absolute]{textpos}
 \usepackage[UKenglish]{isodate}
+\usepackage[hidelinks]{hyperref} % website and GitHub links in the header
 \setlength{\TPHorizModule}{1mm}
 \setlength{\TPVertModule}{1mm}
 \newcommand{\lastupdated}{\begin{textblock}{60}(155,5)
@@ -56,7 +57,7 @@ Last Updated \today
 %%===================================================================================================
 %%===================================================================================================
 
-% Name, phone, work email and ORCID from data/profile.json (templates/biosketch-header.tex.njk).
+% Name, phone, work email, ORCID, website and GitHub from data/profile.json (templates/biosketch-header.tex.njk).
 \input{generated/header.tex}
 
 %-------------------------------------------------------------

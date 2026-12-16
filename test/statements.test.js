@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { loadData } from '../scripts/lib/data.js';
 import { makeResolver, teachingLine } from '../scripts/lib/tokens.js';
 import { wordCount, referenceText, statementContext } from '../scripts/lib/statements.js';
-import { cvKind, CV_KINDS } from '../scripts/lib/applications.js';
+import { cvKind, cvKinds, CV_KINDS } from '../scripts/lib/applications.js';
 import { env } from '../scripts/lib/render.js';
 
 const data = loadData();
@@ -72,4 +72,7 @@ test('an application sends the one-pager unless it asks for the full CV', () => 
   assert.deepEqual(CV_KINDS, ['onepage', 'biosketch']);
   assert.equal(cvKind({}), 'onepage');
   assert.equal(cvKind({ cv: 'biosketch' }), 'biosketch');
+  assert.deepEqual(cvKinds({}), ['onepage']);
+  assert.deepEqual(cvKinds({ cv: ['biosketch', 'onepage'] }), ['biosketch', 'onepage']);
+  assert.equal(cvKind({ cv: ['biosketch', 'onepage'] }), 'biosketch');
 });

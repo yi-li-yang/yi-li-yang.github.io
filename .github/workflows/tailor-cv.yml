@@ -1,0 +1,203 @@
+name: Tailor CV
+
+# Builds the PDFs for job applications from applications/<status>/<slug>/: a tailored one-pager
+# or the full academic CV (or both), the cover letter and the statements. Every claim is checked
+# with verify-application.js --strict before anything compiles.
+#
+# No PDF is committed, so the repository does not grow with every rebuild:
+#   - a push that changes an application, the data layer, the templates or the scripts builds
+#     every drafting application and uploads its PDFs as a run artifact;
+#   - a tag submitted/<slug>-YYYYMMDD builds that application and attaches its PDFs to a
+#     release, which is the record of what was sent;
+#   - a manual run builds one slug (any status), or every drafting application when blank.
+
+on:
+  push:
+    paths:
+      - 'applications/**'
+      - 'data/**'
+      - 'cv/**'
+      - 'scripts/**'
+      - '.github/workflows/tailor-cv.yml'
+    tags:
+      - 'submitted/*'
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Build this application slug, any status (blank = every drafting application)'
+        required: false
+        type: string
+
+concurrency:
+  group: tailor-cv-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TECTONIC_VERSION: '0.17.0'
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      slugs: ${{ steps.find.outputs.slugs }}
+      count: ${{ steps.find.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: find
+        name: Find the applications to build
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_SLUG: ${{ inputs.slug }}
+        run: |
+          set -euo pipefail
+          drafting() {
+            { find applications/drafting -mindepth 2 -maxdepth 2 -name manifest.json 2>/dev/null \
+              || true; } | awk -F/ '{print $3}' | sort -u
+          }
+          if [ "$REF_TYPE" = "tag" ]; then
+            # submitted/<slug>-YYYYMMDD -> <slug>
+            picked=$(printf '%s' "${REF_NAME#submitted/}" | sed -E 's/-[0-9]{8}$//')
+            if ! find applications -mindepth 3 -maxdepth 3 -name manifest.json -path "*/$picked/*" | grep -q .; then
+              echo "::error::Tag $REF_NAME names no application '$picked'. Use submitted/<slug>-YYYYMMDD."
+              exit 1
+            fi
+          elif [ "$EVENT" = "workflow_dispatch" ] && [ -n "$INPUT_SLUG" ]; then
+            picked="$INPUT_SLUG"
+          else
+            picked=$(drafting)
+          fi
+          slugs=$(printf '%s\n' "$picked" | { grep -v '^$' || true; } | sort -u | jq -R . | jq -sc .)
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          echo "count=$(echo "$slugs" | jq 'length')" >> "$GITHUB_OUTPUT"
+          echo "Building: $slugs"
+
+  build:
+    needs: discover
+    if: needs.discover.outputs.count != '0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJson(needs.discover.outputs.slugs) }}
+    env:
+      BUILD: build/${{ matrix.slug }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      # Generated files are not trusted from a branch; render them from the data.
+      - name: Generate metrics and shared partials
+        run: node scripts/emit-metrics-tex.js && node scripts/render-cv.js
+
+      - name: Cache Tectonic's package bundle
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Tectonic
+          key: tectonic-${{ env.TECTONIC_VERSION }}-${{ hashFiles('cv/onepage/*.cls') }}
+          restore-keys: tectonic-${{ env.TECTONIC_VERSION }}-
+
+      - name: Install Tectonic
+        run: |
+          url="https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL "$url" | tar xz
+          sudo mv tectonic /usr/local/bin/
+          tectonic --version
+
+      - name: Verify every claim traces to the data layer
+        run: node scripts/verify-application.js "${{ matrix.slug }}" --strict
+
+      - name: Render
+        run: node scripts/tailor.js "${{ matrix.slug }}" --skip-verify
+
+      # documents.json: cv is the CV of record (cv.pdf); cvs lists every CV to build.
+      - id: compile
+        name: Compile the one-pager, cover letter and statements
+        working-directory: ${{ env.BUILD }}
+        run: |
+          cvs=$(jq -r '(.cvs // [.cv]) | join(" ")' documents.json)
+          echo "cv=$(jq -r '.cv' documents.json)" >> "$GITHUB_OUTPUT"
+          echo "cvs=$cvs" >> "$GITHUB_OUTPUT"
+          case " $cvs " in *" onepage "*) tectonic --keep-logs cv.tex ;; esac
+          for name in $(jq -r '.statements[].name' documents.json); do
+            tectonic --keep-logs "$name.tex"
+          done
+          if [ -f letter.tex ]; then tectonic --keep-logs letter.tex; fi
+
+      # The full academic CV stays on pdfLaTeX + bibtex, as build-cv.yml compiles it.
+      - name: Compile the full academic CV (pdfLaTeX + bibtex)
+        if: contains(steps.compile.outputs.cvs, 'biosketch')
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: BIOSKETCH.tex
+          working_directory: ${{ env.BUILD }}/biosketch
+        env:
+          openin_any: a
+          openout_any: a
+          BIBINPUTS: '.:..:'
+
+      - name: Assert page limits
+        working-directory: ${{ env.BUILD }}
+        run: |
+          fail=0
+          pages_of() { sed -nE 's/.*Output written on [^ ]+ \(([0-9]+) pages?,.*/\1/p' "$1.log" | tail -1; }
+          while read -r name limit; do
+            [ -n "$name" ] || continue
+            pages=$(pages_of "$name")
+            echo "$name: ${pages:-unknown} page(s), limit $limit"
+            if [ -z "$pages" ]; then echo "::error::No page count for $name."; fail=1
+            elif [ "$limit" != "null" ] && [ "$pages" -gt "$limit" ]; then
+              echo "::error::$name is $pages pages; the limit is $limit."; fail=1
+            fi
+          done < <(jq -r '.statements[] | "\(.name) \(.pageLimit)"' documents.json)
+          case " ${{ steps.compile.outputs.cvs }} " in *" onepage "*)
+            pages=$(pages_of cv)
+            echo "one-pager: ${pages:-unknown} page(s)"
+            [ "${pages:-0}" -eq 1 ] || { echo "::error::The one-pager is ${pages:-unknown} pages."; fail=1; }
+          esac
+          exit $fail
+
+      # The CV of record is cv.pdf; any other CV sits beside it as cv-<kind>.pdf.
+      - name: Collect the documents
+        run: |
+          out="out/${{ matrix.slug }}"
+          mkdir -p "$out"
+          primary="${{ steps.compile.outputs.cv }}"
+          for kind in ${{ steps.compile.outputs.cvs }}; do
+            name=cv; [ "$kind" = "$primary" ] || name="cv-$kind"
+            if [ "$kind" = "biosketch" ]; then cp "$BUILD/biosketch/BIOSKETCH.pdf" "$out/$name.pdf"
+            else cp "$BUILD/cv.pdf" "$out/$name.pdf"; fi
+          done
+          for name in $(jq -r '.statements[].name' "$BUILD/documents.json"); do
+            cp "$BUILD/$name.pdf" "$out/$name.pdf"
+          done
+          if [ -f "$BUILD/letter.pdf" ]; then cp "$BUILD/letter.pdf" "$BUILD/letter.txt" "$out/"; fi
+          ls -la "$out"
+
+      - name: Upload documents
+        uses: actions/upload-artifact@v4
+        with:
+          name: documents-${{ matrix.slug }}
+          path: out/${{ matrix.slug }}
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Attach the documents to a release (submission tags only)
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" out/${{ matrix.slug }}/* \
+            --repo "$GITHUB_REPOSITORY" --title "$TAG" \
+            --notes "Documents as submitted for ${{ matrix.slug }}, built from $(git rev-parse --short HEAD)."

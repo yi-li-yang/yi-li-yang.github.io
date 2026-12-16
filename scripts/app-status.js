@@ -51,8 +51,8 @@ if (existsSync(destAbs)) {
 // `git mv` will not create intermediate directories, and a status folder legitimately may not
 // exist yet (nothing has been closed before, say). Create it first rather than failing at the
 // user for a directory this script knows the name of.
-// git runs in the applications' own repository, which is not this one when APPLICATIONS_DIR
-// points at the job-applications checkout.
+// git runs in the applications' own folder, so it also works when APPLICATIONS_DIR points at
+// a checkout elsewhere.
 mkdirSync(join(APPS, status), { recursive: true });
 execFileSync('git', ['mv', app.dir, destAbs], { cwd: APPS, stdio: 'inherit' });
 

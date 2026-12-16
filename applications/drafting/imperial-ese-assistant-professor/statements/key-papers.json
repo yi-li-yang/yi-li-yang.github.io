@@ -1,0 +1,78 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "The four best papers from the last five years, under 100 words each (Academic Application",
+    "Guidance; job.md archive note 2). One section per paper: `pub` prints the full reference",
+    "from cv/publications.bib above the summary, and `maxWords` is enforced by verify.",
+    "",
+    "Figures in each summary were read from that paper's published abstract. The contribution",
+    "sentence says only what authorship and data/experience.json support; add detail by hand.",
+    "",
+    "Papers 1 and 4 are preprints, chosen by Yili on 16 Dec 2026 over Yang et al. 2023 (RSE) and Potter et al. 2026 (IJRS); their figures were read from the arXiv and ESS Open Archive abstracts."
+  ],
+  "title": "Four key papers from the last five years",
+  "pageLimit": 2,
+  "sections": [
+    {
+      "heading": "1. Wall-to-wall thaw slump detection across circumpolar permafrost",
+      "pub": "yang2026circumpolarrts",
+      "maxWords": 100,
+      "paragraphs": [
+        {
+          "text": "Retrogressive thaw slumps fill only 0.1--0.5\\% of image tiles and labels are costly, so detecting them is a rare-target problem. This paper mapped 20.68 million square kilometres of circumpolar permafrost from 41.6 million PlanetScope tiles. Across 172 controlled experiments, a convolutional network matched multimodal fusion and foundation-model encoders at far less compute, and labelled data moved performance most. On held-out ecoregions at real-world prevalence, the model reached an object precision of 0.854, and the wall-to-wall run produced 19,068 high-confidence detections, released as an open map. I led this work as first author, with mentees as co-authors.",
+          "src": [
+            "pub:yang2026circumpolarrts",
+            "exp:woodwell.o10",
+            "exp:woodwell.b13",
+            "mentor:labelling-workflow"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "2. ARTS: a shared, standardised dataset for Arctic thaw slumps",
+      "pub": "yang2025collaborative",
+      "maxWords": 100,
+      "paragraphs": [
+        {
+          "text": "Deep learning for thaw slumps was held back by small training sets kept by separate groups in incompatible formats. This paper introduced ARTS, a pan-Arctic dataset that brings together 23,529 slump delineations and 20,434 negative samples from 20 datasets, with a data curation framework and standards that let new groups add their own data. It gives the community one benchmark for training and testing models. I designed the dataset and led the paper as first author.",
+          "src": [
+            "pub:yang2025collaborative",
+            "exp:woodwell.b2"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "3. Keeping maps of dynamic Earth features up to date",
+      "pub": "yang2026keeping",
+      "maxWords": 100,
+      "paragraphs": [
+        {
+          "text": "Maps of changing features go out of date as soon as they are made. This paper uses existing delineations as prompts for the Segment Anything Model (SAM) on new imagery, through an automated pipeline and an interactive tool for experts. For thaw slumps, routine updates reached an intersection over union of 0.80, with quality comparable to manual digitisation at about twice the speed. The framework works with any promptable segmentation model. I led this work as first author, with mentees as co-authors.",
+          "src": [
+            "pub:yang2026keeping",
+            "exp:woodwell.b4",
+            "mentor:sam-digitisation"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "4. One model for river discharge, wildfire and carbon fluxes",
+      "pub": "poudel2026unified",
+      "maxWords": 100,
+      "paragraphs": [
+        {
+          "text": "Land-surface models are usually built one domain at a time and do poorly where observations are sparse. This paper pretrained one shared transformer encoder across Arctic carbon fluxes, North American rangelands, and river discharge and fire in Amazon basins, then fine-tuned it for each. At held-out sites it beat domain-specific baselines for most targets, most of all in the data-scarce Amazon, where median Kling--Gupta efficiency for discharge rose from 0.32 to 0.69. I led the project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author; I am last author.",
+          "src": [
+            "pub:poudel2026unified",
+            "exp:woodwell.o2",
+            "award:fcs-2025",
+            "mentor:multi-domain-ts"
+          ]
+        }
+      ]
+    }
+  ]
+}

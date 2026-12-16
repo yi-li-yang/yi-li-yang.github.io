@@ -3,25 +3,15 @@
 Phase D of the SSOT pipeline. A job posting goes in; a tailored one-pager and a cover letter
 come out, both assembled **only** from facts already in the data layer.
 
-## Where the applications live
+## Where the PDFs live
 
-This repository is public, and a job application is not. So the applications live in the
-**private** repository `yi-li-yang/job-applications`, and this repository keeps only what is
-public: the data layer, the templates, the scripts and the canonical CVs. There is one copy of
-every fact, here; the private repository holds no data of its own beyond the applications.
-
-The scripts here find the applications through the `APPLICATIONS_DIR` environment variable. The
-private repository checks this repository out into `site/` and sets `APPLICATIONS_DIR` to its own
-`applications/` folder, so `npm run tailor -- <slug>` reads the facts from here and the
-application from there. `applications/` is gitignored here, so nothing can be committed to the
-public repository by mistake.
-
-No PDF is committed anywhere. The private repository's CI builds the PDFs and keeps them as a run
-artifact. When an application is submitted, a tag (`submitted/<slug>-YYYYMMDD`) makes CI build it
-once more and attach the PDFs to a GitHub release: that release is the record of what was sent.
+The sources of each application are committed under `applications/`; its PDFs are not, so the
+repository does not grow with every rebuild. `tailor-cv.yml` builds the PDFs and keeps them as a
+run artifact. When an application is submitted, a tag (`submitted/<slug>-YYYYMMDD`) makes CI build
+it once more and attach the PDFs to a GitHub release: that release is the record of what was sent.
 
 ```text
-$APPLICATIONS_DIR/<status>/<slug>/     status is the DIRECTORY (job-applications repo)
+applications/<status>/<slug>/          status is the DIRECTORY
   job.md         pasted posting, verbatim          (evidence; never edited to match the CV)
   manifest.json  CV tailoring: selection + cited rephrasings
   letter.json    cover letter: paragraphs, each cited
@@ -33,7 +23,7 @@ $APPLICATIONS_DIR/<status>/<slug>/     status is the DIRECTORY (job-applications
                    cv.tex  letter.tex  letter.txt
                    *.tex partials      .cls + fonts/ (copied in)
                           │
-                  push to job-applications → build.yml → compiles:
+                  push → tailor-cv.yml → compiles:
                           │
                  run artifact  (a tag submitted/<slug>-YYYYMMDD → a release with the PDFs)
 ```
@@ -52,12 +42,11 @@ No **command** ever takes a status. Everything resolves an application by **slug
 (`scripts/lib/applications.js`), so `npm run tailor -- <slug>` behaves identically wherever the
 application sits.
 
-**CI is the exception, and deliberately so.** A push to the job-applications repository
-rebuilds every `drafting/` application. `submitted/` and `closed/` never rebuild automatically:
-their record is the release made when they were submitted. A change to the data layer here does
-not start a build there, because a push here cannot reach a private repository without a token;
-run the job-applications workflow by hand (blank slug rebuilds every draft, an explicit slug
-reaches any application in any status) after a change here that a draft should pick up.
+**CI is the exception, and deliberately so.** A push that changes an application, the data
+layer, the templates or the scripts rebuilds every `drafting/` application. `submitted/` and
+`closed/` never rebuild automatically: their record is the release made when they were
+submitted. A manual run (blank slug rebuilds every draft, an explicit slug reaches any
+application in any status) covers anything else.
 
 ## The documents of record are releases
 
@@ -273,7 +262,7 @@ npm run verify:app -- <slug>            # the report on its own, without renderi
 npm run verify:app -- <slug> --strict   # warnings become failures — what CI runs
 ```
 
-To get the PDFs, push to the job-applications repository and download the run's artifact; for
+To get the PDFs, push and download the run's artifact; for
 the PDF of record, tag the submission (see above). For a layout check without that round trip,
 `npm run pdf -- <slug>` compiles the same `.tex` locally with Tectonic, only into the gitignored
 `build/<slug>/`.

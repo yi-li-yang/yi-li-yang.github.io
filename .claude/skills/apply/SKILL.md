@@ -8,11 +8,8 @@ description: Turn a pasted job description into a tailored one-page CV and cover
 Turn a job posting into `applications/drafting/<slug>/` — a tailored one-pager and a cover letter, both
 built by **selecting** facts that already exist in this repo.
 
-The application folder lives in the **private** repository `yi-li-yang/job-applications`, never in
-this public one (`applications/` is gitignored here). Work from a job-applications checkout, which
-has this repository in `site/`, and run the commands there with `APPLICATIONS_DIR` set to its
-`applications/` folder; its README gives the exact commands. Facts still come only from this
-repository's `data/` and `cv/publications.bib`.
+The application's sources are committed; its PDFs never are (`applications/**/*.pdf` is
+gitignored). Facts come only from this repository's `data/` and `cv/publications.bib`.
 
 ## The one rule
 
@@ -130,7 +127,7 @@ Show the user:
 
 Then stop. **Never commit.** The user accepts or rejects per item.
 
-After they commit and push to job-applications, its CI compiles the documents as a run artifact.
+After they commit and push, CI (`tailor-cv.yml`) compiles the documents as a run artifact.
 Nothing commits a PDF. When they submit, a tag `submitted/<slug>-YYYYMMDD` makes CI attach the PDFs
 to a release, which is the record of what was sent (docs/APPLICATIONS.md).
 

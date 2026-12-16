@@ -139,10 +139,10 @@ dist
 # rebuilt on demand (`npm run tailor -- <slug>`) and compiled by CI. Never committed.
 build/
 
-# Job applications live in the private yi-li-yang/job-applications repository, which reads
-# the facts from this one through APPLICATIONS_DIR. This repository is public, so an
-# applications/ folder here is ignored and can never be committed by mistake.
-applications/
+# Application PDFs are never committed: CI builds them as artifacts, and a submission tag
+# (submitted/<slug>-YYYYMMDD) attaches them to a GitHub release, which is the record of what
+# was sent. The sources (job.md, manifest.json, letter.json, statements/*.json) are tracked.
+applications/**/*.pdf
 
 # Claude Code local settings (permission allowlists) stay local, but the /apply skill is part
 # of the workflow and must travel with the repo.

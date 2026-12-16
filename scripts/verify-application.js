@@ -30,7 +30,7 @@ import {
   indexExperienceBullets,
   indexCollaborations,
 } from './lib/data.js';
-import { requireApplication, CV_KINDS } from './lib/applications.js';
+import { requireApplication, CV_KINDS, cvKinds } from './lib/applications.js';
 import { makeResolver, normaliseToken } from './lib/tokens.js';
 import { listStatements, wordCount } from './lib/statements.js';
 
@@ -41,7 +41,7 @@ const args = process.argv.slice(2);
 const strict = args.includes('--strict');
 const slug = args.find((a) => !a.startsWith('-'));
 if (!slug) {
-  console.error('usage: npm run verify:app -- <slug> [--strict]   (a directory under $APPLICATIONS_DIR)');
+  console.error('usage: npm run verify:app -- <slug> [--strict]   (a directory under applications/)');
   process.exit(2);
 }
 
@@ -229,8 +229,15 @@ for (const { file, doc } of statements) {
   });
 }
 
-if (manifest.cv !== undefined && !CV_KINDS.includes(manifest.cv)) {
-  errors.push(`manifest.cv is "${manifest.cv}"; it must be one of: ${CV_KINDS.join(', ')}.`);
+{
+  const kinds = cvKinds(manifest);
+  if (!kinds.length) errors.push('manifest.cv is an empty list; name at least one CV.');
+  if (new Set(kinds).size !== kinds.length) errors.push('manifest.cv names the same CV twice.');
+  for (const k of kinds) {
+    if (!CV_KINDS.includes(k)) {
+      errors.push(`manifest.cv names "${k}"; each must be one of: ${CV_KINDS.join(', ')}.`);
+    }
+  }
 }
 
 // ── Gap report ───────────────────────────────────────────────────────────────

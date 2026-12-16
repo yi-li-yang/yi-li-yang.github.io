@@ -1,0 +1,81 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Statement of teaching interests, 1 page maximum (job.md, Further Information). The guidance",
+    "asks it to name department courses the candidate could teach, or new ones; the programmes",
+    "named here are the ones job.md lists.",
+    "",
+    "Teaching facts cite data/teaching.json by `teach:`; class sizes there are the",
+    "candidate's own estimates.",
+    "",
+    "The teaching philosophy (first two paragraphs) is Yili's own, given on 16 Dec 2026: embrace AI as a lever, teach the way they learn, learning how to learn over drills, personalised teaching and alternative assessment; no micromanagement, end goal with the process owned by the student, hints but the breakthrough is theirs, and sparking interest."
+  ],
+  "title": "Statement of teaching interests",
+  "pageLimit": 1,
+  "sections": [
+    {
+      "paragraphs": [
+        {
+          "text": "AI is now one of the strongest levers an Earth scientist has, and I want my students to use it to the full rather than avoid what it changes. So I teach the way I learn. We start from a real problem, break it into parts, reason from first principles about what each part needs, and build a working solution. Above all I want students to learn how to learn: how to ask a good question, how to find the way of learning that suits them, and how to judge when an answer, their own or a model's, can be trusted. That matters far more than working through exercises or remembering facts.",
+          "src": [
+            "exp:woodwell.b11",
+            "tagline:ai-for-science"
+          ]
+        },
+        {
+          "text": "This changes how I run a class. Each session starts from why a problem is useful and interesting, because students who enjoy a problem do the rest of the work themselves. I set clear learning outcomes, then let each student reach them through a problem they own, often on a real dataset close to their interests, instead of identical drills; class time goes to their questions, not to reading slides. I do not micromanage. When a student is stuck I give a hint or a new angle, but the step that solves it must be theirs. Students use AI tools openly and show how they used them. Assessment rests on project work with a short oral defence or a log of the decisions they made, so that I assess their reasoning and judgement, which no tool can supply for them. Personal routes also make a class more inclusive, because every student starts from what they already know.",
+          "src": [
+            "exp:woodwell.b11",
+            "exp:woodwell.b12"
+          ]
+        },
+        {
+          "text": "My teaching started in geology. As a PhD student I was a teaching assistant many times, including on the University of Edinburgh's two-week undergraduate field course in Cyprus for about 20 students, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro. At the Woodwell Climate Research Center I designed and led a machine learning workshop series for 15 to 20 researchers in 2022 and 2023, building up from image processing to time-series forecasting for learners with very different backgrounds. I have mentored 8 interns and research assistants on six projects in the same way: I give each a clear end goal, let them run the process, and step in when they ask. Their work was presented at the American Geophysical Union annual meeting, and with Arizona State University I co-hosted the NSF-funded Cyber2A Arctic Challenge on detecting permafrost thaw with AI.",
+          "src": [
+            "teach:edinburgh-cyprus-2019",
+            "teach:iccr-microct-2017",
+            "teach:woodwell-ml-workshops",
+            "exp:woodwell.b11",
+            "derived.menteeCount",
+            "mentor:vit-rts",
+            "mentor:multi-domain-ts",
+            "exp:woodwell.b12",
+            "init:geoai-challenge"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "What I could teach",
+      "paragraphs": [
+        {
+          "text": "\\textbf{Computational master's programmes.} From my first year I could teach or co-teach deep learning for imagery, geospatial data and remote sensing, and machine learning for time series, in Environmental Data Science and Machine Learning (EDSML), and supervise its independent research projects. The same material fits Applied Computational Science and Engineering, Geo-Energy with Machine Learning and Data Science, and Renewable Energy with AI and Data Science.",
+          "src": [
+            "job:teaching",
+            "exp:woodwell.b11",
+            "exp:woodwell.b3",
+            "exp:woodwell.o2"
+          ]
+        },
+        {
+          "text": "\\textbf{Undergraduate programmes.} For Geology and Geophysics and for Earth and Planetary Science, I could teach an introduction to remote sensing and to Python for geoscience, and help with field teaching, where my own training as a geologist began.",
+          "src": [
+            "job:teaching",
+            "edu:bsc",
+            "edu:msc",
+            "exp:woodwell.b1"
+          ]
+        },
+        {
+          "text": "\\textbf{A new module: GeoAI for a changing planet.} Students would take one problem from start to finish: build a labelled dataset, choose and train a model with AI tools as their assistants, validate it honestly across regions, estimate its uncertainty and release an open map product. The cases would come from my research, such as thaw slumps and burn scars. Assessment would be the released project with an individual oral defence, which gives every student a piece of work they can show.",
+          "src": [
+            "pub:yang2025collaborative",
+            "pub:yang2023mappingb",
+            "pub:potter2026burned",
+            "exp:woodwell.b13"
+          ]
+        }
+      ]
+    }
+  ]
+}

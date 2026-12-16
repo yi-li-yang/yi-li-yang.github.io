@@ -7,7 +7,7 @@
 // cached its package bundle.
 //
 // It writes ONLY into build/<slug>/, which is gitignored. It never puts a PDF next to the
-// manifest: the document of record is the PDF that the job-applications repository's CI
+// manifest: the document of record is the PDF that CI (tailor-cv.yml)
 // attaches to a release when an application is submitted, and a local build beside the
 // manifest could be confused with it.
 //
@@ -43,7 +43,7 @@ try {
 } catch {
   console.error('tectonic not found on PATH.');
   console.error('  Get the single binary from https://github.com/tectonic-typesetting/tectonic/releases');
-  console.error('  (CI installs the same version — see TECTONIC_VERSION in the job-applications build.yml.)');
+  console.error('  (CI installs the same version — see TECTONIC_VERSION in .github/workflows/tailor-cv.yml.)');
   process.exit(1);
 }
 
@@ -60,7 +60,9 @@ const pagesOf = (name) => {
 
 let failed = false;
 
-if (docs.cv === 'onepage') {
+const cvs = docs.cvs ?? [docs.cv];
+
+if (cvs.includes('onepage')) {
   compile('cv.tex');
   // The one-page rule is asserted in CI, but finding out here costs nothing and saves a round trip.
   const pages = pagesOf('cv');
@@ -72,7 +74,8 @@ if (docs.cv === 'onepage') {
   } else {
     console.log(`\n  one page ✓   build/${slug}/cv.pdf`);
   }
-} else {
+}
+if (cvs.includes('biosketch')) {
   // The full academic CV is pdfLaTeX + bibtex (see build-cv.yml), not Tectonic.
   console.log(`\n  full CV: compile build/${slug}/biosketch/BIOSKETCH.tex with pdfLaTeX + bibtex`);
   console.log("    (openin_any=a BIBINPUTS='.:..:'), or read the CI artifact.");
