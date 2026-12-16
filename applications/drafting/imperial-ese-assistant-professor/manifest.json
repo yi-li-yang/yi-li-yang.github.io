@@ -135,7 +135,7 @@
               "exp:woodwell.b2"
             ],
             "label": "Data",
-            "text": "Built the ARTS benchmark dataset for deep learning in environmental monitoring"
+            "text": "Built the Arctic Retrogressive Thaw Slumps (ARTS) benchmark dataset for deep learning in environmental monitoring"
           },
           {
             "src": [
@@ -143,7 +143,7 @@
               "exp:woodwell.b5"
             ],
             "label": "Foundation Models",
-            "text": "Zero-shot segmentation with SAM; location embeddings for vision foundation models"
+            "text": "Zero-shot segmentation with the Segment Anything Model; location embeddings for vision foundation models"
           },
           {
             "src": [
@@ -151,7 +151,7 @@
               "exp:woodwell.b12"
             ],
             "label": "Teaching",
-            "text": "Led ML workshop series for researchers; mentored interns, whose work was presented at AGU"
+            "text": "Led machine learning workshops for researchers; mentored interns, whose work was presented at the American Geophysical Union meeting"
           }
         ]
       }
@@ -190,7 +190,7 @@
               "exp:iccr.o2",
               "exp:iccr.o3"
             ],
-            "text": "PetroBras-funded PhD on multiphase flow in porous rock; deep-learning segmentation of synchrotron $\\mu$-CT"
+            "text": "PetroBras-funded PhD on multiphase flow in porous rock; deep-learning segmentation of synchrotron micro-computed tomography"
           }
         ]
       }

@@ -89,11 +89,11 @@
           },
           {
             "id": "b2",
-            "text": "Designed and built the ARTS scientific dataset, establishing a benchmark training resource for deep learning applications in environmental monitoring"
+            "text": "Designed and built the Arctic Retrogressive Thaw Slumps (ARTS) scientific dataset, establishing a benchmark training resource for deep learning applications in environmental monitoring"
           },
           {
             "id": "b13",
-            "text": "Published the first circumpolar retrogressive thaw slump probability map and polygon inventory (NSF Arctic Data Center, doi:10.18739/A26970107), produced by a 41.5-million-tile deep learning inference sweep of 2025 PlanetScope imagery on Google Cloud Platform: 19,068 quality-controlled slump polygons covering 529.7 km$^2$, released as cloud-optimised rasters and open vectors"
+            "text": "Published the first circumpolar retrogressive thaw slump probability map and polygon inventory (Arctic Data Center of the US National Science Foundation (NSF), doi:10.18739/A26970107), produced by a 41.5-million-tile deep learning inference sweep of 2025 PlanetScope imagery on Google Cloud Platform: 19,068 quality-controlled slump polygons covering 529.7 km$^2$, released as cloud-optimised rasters and open vectors"
           },
           {
             "id": "b3",
@@ -105,15 +105,15 @@
           },
           {
             "id": "b5",
-            "text": "Collaborated with UCONN in using Location Embeddings to improve satellite image segmentation with vision foundation models."
+            "text": "Collaborated with the University of Connecticut in using Location Embeddings to improve satellite image segmentation with vision foundation models."
           },
           {
             "id": "b6",
-            "text": "Collaborated with ASU in using big geospatial data to produce pan-Arctic statistics."
+            "text": "Collaborated with Arizona State University (ASU) in using big geospatial data to produce pan-Arctic statistics."
           },
           {
             "id": "b7",
-            "text": "Collaborated with UIUC in optimising the workflow of the Deep Learning model inference in big geospatial data (Arctic-scale) in GCP."
+            "text": "Collaborated with the University of Illinois Urbana-Champaign in optimising the workflow of the Deep Learning model inference in big geospatial data (Arctic-scale) on Google Cloud Platform."
           },
           {
             "id": "b8",
@@ -133,7 +133,7 @@
           },
           {
             "id": "b12",
-            "text": "Mentored interns and research assistants, created training materials for interns and research assistants. Mentee Works were presented at the AGU annual conference."
+            "text": "Mentored interns and research assistants, created training materials for interns and research assistants. Mentee Works were presented at the American Geophysical Union (AGU) annual conference."
           },
           {
             "id": "b14",
@@ -197,7 +197,7 @@
           },
           {
             "id": "o3",
-            "text": "Synchrotron X-ray $\\mu$-CT multiphase fluid experiments"
+            "text": "Synchrotron X-ray micro-computed tomography (micro-CT) multiphase fluid experiments"
           }
         ]
       },
@@ -215,7 +215,7 @@
           },
           {
             "id": "b3",
-            "text": "Parcipitated in petrophysical experiments at the Diamond Light Source UK, the Advanced Photon Source Argonne National Laboratory, US and the Swiss Light Source Paul Scherrer Institute, CH"
+            "text": "Parcipitated in petrophysical experiments at the Diamond Light Source UK, the Advanced Photon Source Argonne National Laboratory, US and the Swiss Light Source Paul Scherrer Institute, Switzerland"
           }
         ]
       }

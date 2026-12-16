@@ -28,7 +28,7 @@
     {
       "id": "iccr-microct-2017",
       "role": "Instructor",
-      "course": "Short course: Advanced X-ray micro-CT image processing using Python (scikit-image)",
+      "course": "Short course: Advanced X-ray micro-computed tomography (micro-CT) image processing using Python (scikit-image)",
       "institution": "International Centre for Carbonate Reservoirs, for Petrobras staff, Rio de Janeiro",
       "level": "Professional training",
       "students": null,

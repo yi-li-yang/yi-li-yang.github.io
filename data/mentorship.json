@@ -35,7 +35,7 @@
     },
     {
       "id": "esri-label-curation",
-      "title": "Deep Learning label data curation for ESRI-Woodwell Collaboration",
+      "title": "Deep Learning label data curation for Esri-Woodwell Collaboration",
       "mentees": [
         { "name": "Marly Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta", "letter": true }
       ]
@@ -50,7 +50,7 @@
     },
     {
       "id": "rts-volume-dem",
-      "title": "Estimation of the Volumetric Loss of Retrogressive Thaw Slumps using DEM",
+      "title": "Estimation of the Volumetric Loss of Retrogressive Thaw Slumps using Digital Elevation Models (DEMs)",
       "mentees": [
         { "name": "Margo Moceyunas", "year": 2024 }
       ]

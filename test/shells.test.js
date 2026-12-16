@@ -143,7 +143,7 @@ test('shared partials are rendered fresh into the build folder', () => {
 test('biosketch talks list marks invited events by role and prints every year', () => {
   const tex = render('biosketch/generated/services.tex');
   assert.match(tex, /\\item Manuscripts review: \\peerreviews/);
-  assert.match(tex, /\\item Invited panel: Esri UC Spatial Analytics Summit, US \\hfill 2024/);
+  assert.match(tex, /\\item Invited panel: Esri User Conference Spatial Analytics Summit, US \\hfill 2024/);
   assert.match(tex, /\\item Invited talk: Arctic Carbon Flux Upscaling Workshop, Sweden \\hfill 2024/);
   assert.match(tex, /\\item Invited: Tropical Forest Forever Facility/);
   assert.match(tex, /\\item Invited talk: Permafrost Discovery Gateway Webinar \\hfill 2022/);
@@ -207,7 +207,7 @@ test('biosketch header, scope and initiatives come from the data', () => {
         '\\textbar\\textbar ORCID 0000-0002-1791-3899}',
     ),
   );
-  assert.match(render('biosketch/generated/scope.tex'), /^My research develops\/applies advanced AI/m);
+  assert.match(render('biosketch/generated/scope.tex'), /^My research develops\/applies advanced artificial intelligence \(AI\)/m);
   assert.ok(
     render('biosketch/generated/initiatives.tex').includes(
       '\\textbf{Permafrost Discovery Gateway} Funded by Google.org',
