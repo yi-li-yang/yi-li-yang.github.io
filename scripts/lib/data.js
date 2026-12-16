@@ -142,6 +142,11 @@ export function loadData() {
     readJsonIfExists('data/collaborations.json') ?? { industry: [], academic: [] };
   const taglines = readJsonIfExists('data/taglines.json') ?? { default: null, options: [] };
 
+  // Courses taught, demonstrated or designed, each with its level, dates and class size, the
+  // record a faculty application asks for. Optional: without it the biosketch prints no
+  // Teaching section. Cited from an application as `teach:<id>`.
+  const teaching = readJsonIfExists('data/teaching.json') ?? { entries: [] };
+
   // The lists behind the derived counts, and the facts that used to be typed into the .tex
   // shells (docs/superpowers/specs/2026-11-27-cv-site-ssot-design.md). Required: a CV built
   // without them would print empty sections, so a missing file fails here, loudly.
@@ -173,6 +178,7 @@ export function loadData() {
     awards,
     collaborations,
     taglines,
+    teaching,
     education,
     mentorship,
     talks,

@@ -1,0 +1,49 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Statement of teaching interests, 1 page maximum (job.md, Further Information). The guidance",
+    "asks it to name department courses the candidate could teach, or new ones; the programmes",
+    "named here are the ones job.md lists.",
+    "",
+    "¶2 cites two teaching entries by `teach:`. They come from documents in the candidate's",
+    "Drive, not from the data layer, so they stay unresolved (and verify fails) until",
+    "data/teaching.json holds them. The entries to paste are in ../to-add.md."
+  ],
+  "title": "Statement of teaching interests",
+  "pageLimit": 1,
+  "sections": [
+    {
+      "paragraphs": [
+        {
+          "text": "I teach AI the way I learned it: start from a real scientific question and a real dataset, then build only as much method as the question needs. Students who leave my classes should be able to judge when a model can be trusted, not only how to train one. This is the gap I see most often between Earth scientists who are new to machine learning and machine learning researchers who are new to Earth data, and closing it from both sides is what I want to do at Imperial.",
+          "src": ["exp:woodwell.b11", "tagline:ai-for-science"]
+        },
+        {
+          "text": "My teaching started in geology. As a PhD student I demonstrated on the University of Edinburgh's compulsory two-week undergraduate field course in Cyprus for students of Geology and of Geology and Physical Geography, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro, with a lecture, a guided practical and a written handout.",
+          "src": ["teach:edinburgh-cyprus-2019", "teach:iccr-microct-2017"]
+        },
+        {
+          "text": "At the Woodwell Climate Research Center I designed and led a machine learning workshop series for researchers in 2022 and 2023. The curriculum built up step by step from image processing to time-series forecasting, and I adapted the teaching for learners with very different backgrounds. I have also mentored 8 interns and research assistants on six projects, from vision transformers for thaw slump segmentation to multi-domain forecasting, and created the training materials they started from; their work was presented at the American Geophysical Union annual meeting. With Arizona State University I co-hosted the NSF-funded Cyber2A Arctic Challenge, an AI challenge on detecting permafrost thaw in satellite imagery.",
+          "src": ["exp:woodwell.b11", "exp:woodwell.o9", "derived.menteeCount", "mentor:vit-rts", "mentor:multi-domain-ts", "exp:woodwell.b12", "init:geoai-challenge"]
+        }
+      ]
+    },
+    {
+      "heading": "What I could teach",
+      "paragraphs": [
+        {
+          "text": "\\textbf{Computational master's programmes.} I could contribute from my first year to Environmental Data Science and Machine Learning (EDSML), teaching or co-teaching deep learning for imagery, geospatial data and remote sensing, and machine learning for time series, and supervising independent research projects. The same material fits Applied Computational Science and Engineering, Geo-Energy with Machine Learning and Data Science, and Renewable Energy with AI and Data Science.",
+          "src": ["job:teaching", "exp:woodwell.b11", "exp:woodwell.b3", "exp:woodwell.o2"]
+        },
+        {
+          "text": "\\textbf{Undergraduate programmes.} For Geology and Geophysics and for Earth and Planetary Science, I could teach an introduction to remote sensing and to Python for geoscience, and help with field teaching, where my own training as a geologist began.",
+          "src": ["job:teaching", "edu:bsc", "edu:msc", "exp:woodwell.b1"]
+        },
+        {
+          "text": "\\textbf{A new module: GeoAI for a changing planet.} Students would take one problem from start to finish: build a labelled dataset, choose and train a model, validate it honestly across regions, estimate its uncertainty and release an open map product. The cases would come from my own research, such as thaw slumps and burn scars, so students meet real data with real problems. Assessment would be a group project released as open code and data, which gives every student a piece of work they can show.",
+          "src": ["pub:yang2025collaborative", "pub:yang2023mappingb", "pub:potter2026burned", "exp:woodwell.b13"]
+        }
+      ]
+    }
+  ]
+}

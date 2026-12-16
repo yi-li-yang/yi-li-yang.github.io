@@ -24,6 +24,14 @@ export const STATUSES = ['drafting', 'submitted', 'closed'];
 // tailor-cv.yml. Local and CI scope differ on purpose; this constant is the local one.
 export const BUILDABLE = ['drafting', 'submitted'];
 
+// Which CV an application sends, named by manifest.cv:
+//   onepage    (the default) a one-pager tailored from the manifest's selections
+//   biosketch  the full academic CV, cv/biosketch/BIOSKETCH.tex, exactly as the data renders
+//              it. Never tailored: a faculty post asks for the whole record, and one full CV
+//              for every academic application is one fewer copy to drift.
+export const CV_KINDS = ['onepage', 'biosketch'];
+export const cvKind = (manifest) => manifest.cv ?? 'onepage';
+
 const APPS = join(ROOT, 'applications');
 
 const slugsIn = (status) => {

@@ -127,6 +127,7 @@ So the design removes the opportunity rather than relying on vigilance:
 | `talk:<entryId>` | `data/talks.json` — e.g. `talk:esri-uc` (all its years, roles and invited flags) |
 | `mentor:<projectId>` | `data/mentorship.json` — a project and the people mentored on it |
 | `init:<id>` | `data/initiatives.json` |
+| `teach:<id>` | `data/teaching.json` — a course taught, with role, level, class size and dates (optional file; absent means no teaching entries) |
 | `profile.<key>` | `data/profile.json` — e.g. `profile.location` |
 | `stats.<dotted.path>` | `data/stats.json` — machine-written ingest figures |
 | `service.<key>` | `data/service.json` — NSF proposal reviews and proposals written: numbers no list stands behind |
@@ -198,6 +199,51 @@ There is no `sender` block. `scripts/tailor.js` builds the sender (name, email, 
 
 Renders to a LaTeX PDF **and** a plain-text twin. The `.txt` carries no provenance banner
 because it gets pasted into application forms verbatim.
+
+## The full academic CV: `"cv": "biosketch"`
+
+A faculty post asks for a full CV, not a one-pager. Set `"cv": "biosketch"` in the manifest and
+the application sends the canonical biosketch, rendered from the data on that commit and **never
+tailored**: no selection fields are read, and the tailoring lives in the statements instead.
+`tailor` copies `BIOSKETCH.tex`, `resume.cls` and the biosketch partials into
+`build/<slug>/biosketch/`, and CI compiles them with pdfLaTeX + bibtex exactly as `build-cv.yml`
+compiles the site's copy. The default, `"cv": "onepage"`, is the tailored one-pager above.
+
+A faculty CV also lists teaching with dates, level and class size. That comes from
+`data/teaching.json`, which the biosketch prints as a Teaching section when it has entries:
+
+```jsonc
+{ "entries": [
+  { "id": "field-course", "role": "Demonstrator", "course": "...", "institution": "...",
+    "level": "Undergraduate", "students": 24, "dates": "Apr 2019" } ] }
+```
+
+## `statements/*.json`
+
+Academic applications ask for documents a cover letter cannot be: a research plan, a teaching
+statement, an equality, diversity and inclusion statement, key-paper summaries. Each one is a
+file in the application's `statements/` folder, checked like a letter and rendered once:
+
+```jsonc
+{
+  "title": "Research plan: the next 3 and 10 years",
+  "pageLimit": 3,                       // asserted from the compile log in CI
+  "sections": [
+    { "heading": "Vision",              // optional
+      "pub": "yang2023mappingb",         // optional: prints the full reference above the text
+      "maxWords": 100,                   // optional: verify fails past it
+      "paragraphs": [ { "src": ["exp:woodwell.b1"], "text": "...", "criterion": "optional note" } ] }
+  ]
+}
+```
+
+`tailor` writes `build/<slug>/<name>.tex` (XeLaTeX, Lato, A4) and a reviewer's copy
+`statements/<name>.md` beside the JSON, with a table of which source each paragraph was built
+from. CI commits `statements/<name>.pdf` next to it on main.
+
+A fact the record lacks is never typed into a statement to make it build. Put it in a
+`to-add.md` beside the manifest with its source, and let the owner add it to the data layer;
+until then verify stays red on the unresolved token.
 
 ## What rephrasing means
 

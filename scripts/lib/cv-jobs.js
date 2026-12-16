@@ -161,6 +161,7 @@ export function canonicalJobs(data) {
     }),
     bio('funding', 'data/awards.json', { awards: awardsView(awards.awards) }),
     bio('initiatives', 'data/initiatives.json', { initiatives: data.initiatives.initiatives }),
+    bio('teaching', 'data/teaching.json', { entries: data.teaching?.entries ?? [] }),
     bio('mentorship', 'data/mentorship.json', {
       projects: data.mentorship.projects.map((p) => ({
         ...p,

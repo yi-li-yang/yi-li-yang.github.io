@@ -1,0 +1,21 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Faculty application. Imperial asks for a FULL CV, so this manifest selects no one-pager",
+    "content: \"cv\": \"biosketch\" sends the canonical biosketch, untailored, rendered from the data",
+    "on this commit. The tailoring lives in statements/: research plan, teaching statement,",
+    "equality, diversity and inclusion statement, and the four key papers. Each paragraph cites",
+    "its source and is checked by `npm run verify:app -- imperial-ese-assistant-professor`.",
+    "",
+    "The application form itself is filled in on Imperial's site by the applicant; where it asks",
+    "for something a statement already holds, it should name the statement, not repeat it."
+  ],
+  "meta": {
+    "company": "Imperial College London, Department of Earth Science and Engineering",
+    "role": "Assistant Professor (ref ENG04086)",
+    "source": "applications/drafting/imperial-ese-assistant-professor/job.md",
+    "date": "2026-12-16",
+    "note": "Closes 4 Jan 2027; interviews 5-23 Apr 2027. Grade applied for: Assistant Professor."
+  },
+  "cv": "biosketch"
+}

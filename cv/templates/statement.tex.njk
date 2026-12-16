@@ -1,0 +1,55 @@
+<# SOURCE — you own this file. Edit freely, by hand or by agent. #>
+<# One statement of an academic application (research plan, teaching statement, EDI statement,
+   key papers) — the WHOLE document, rendered once per applications/<…>/statements/<name>.json.
+
+   Same fonts and engine as the cover letter: Lato from fonts/, which tailor.js copies into
+   build/<slug>/, compiled with XeLaTeX. 11 pt on A4 with 2 cm margins is the densest layout
+   that still reads comfortably; page limits are checked by CI from the compile log.
+
+   Every paragraph is checked by scripts/verify-application.js before this renders. A section
+   with `pub` prints the full reference from cv/publications.bib above its paragraphs. #>
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[left=2cm,top=2cm,right=2cm,bottom=2cm]{geometry}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=black,linkcolor=black]{hyperref}
+
+\setmainfont[
+  Path = fonts/lato/,
+  Extension = .ttf,
+  UprightFont = *-Reg,
+  BoldFont = *-Bol,
+  ItalicFont = *-RegIta,
+  BoldItalicFont = *-BolIta
+]{Lato}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.04}
+\pagestyle{plain}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.2em}
+
+\begin{document}
+
+{\Large \textbf{<< title >>}}\hfill << author >>
+
+\vspace{0.4em}
+
+<% for s in sections %>
+<% if s.heading %>
+\section*{<< s.heading >>}
+<% endif %>
+<% if s.reference %>
+<< s.reference >>
+
+<% endif %>
+<% for p in s.paragraphs %>
+<< p.text >>
+
+<% endfor %>
+<% endfor %>
+\end{document}

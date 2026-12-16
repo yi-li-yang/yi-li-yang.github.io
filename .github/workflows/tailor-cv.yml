@@ -1,6 +1,7 @@
 name: Tailor CV
 
-# Compiles job-tailored one-pagers and cover letters from applications/<status>/<slug>/, then
+# Compiles job-tailored one-pagers (or the full academic CV), cover letters and statements from
+# applications/<status>/<slug>/, then
 # COMMITS THE DOCUMENTS BACK BESIDE THEIR APPLICATION.
 #
 # Output lives with input on purpose: an application folder is the complete record of one job —
@@ -105,7 +106,7 @@ jobs:
             # Only the SOURCE files count. cv.pdf/letter.pdf/letter.txt are this workflow's own
             # output, and the commit job writes them back into the application folder — so a push
             # landing after a build would otherwise "see" them and rebuild what the bot touched.
-            src='^applications/drafting/[^/]+/(manifest\.json|letter\.json|job\.md)$'
+            src='^applications/drafting/[^/]+/(manifest\.json|letter\.json|job\.md|statements/[^/]+\.json)$'
             picked=$(printf '%s\n' "$changed" | { grep -E "$src" || true; } \
                      | awk -F/ '{print $3}' | sort -u)
 
@@ -217,13 +218,25 @@ jobs:
       # the class resolves `Path = fonts/lato/` against the working directory. That is why
       # tectonic runs FROM that directory rather than being pointed at the file.
       #
+      # tailor.js writes build/<slug>/documents.json saying what it rendered: which CV
+      # (`onepage`, the tailored one-pager, or `biosketch`, the full academic CV), whether
+      # there is a letter, and each statement with its page limit. Every later step reads
+      # that file instead of guessing from what exists.
+      #
       # letter.json is optional — an application may be CV-only — so the letter's existence
       # is decided here and handed to the staging step.
       - id: compile
-        name: Compile the tailored one-pager and cover letter
+        name: Compile the tailored one-pager, cover letter and statements
         working-directory: build/${{ matrix.slug }}
         run: |
-          tectonic --keep-logs cv.tex
+          cv=$(jq -r '.cv' documents.json)
+          echo "cv=$cv" >> "$GITHUB_OUTPUT"
+          if [ "$cv" = "onepage" ]; then
+            tectonic --keep-logs cv.tex
+          fi
+          for name in $(jq -r '.statements[].name' documents.json); do
+            tectonic --keep-logs "$name.tex"
+          done
           if [ -f letter.tex ]; then
             tectonic --keep-logs letter.tex
             echo "letter=true" >> "$GITHUB_OUTPUT"
@@ -232,10 +245,46 @@ jobs:
             echo "::notice::No letter.json for ${{ matrix.slug }} — building the CV only."
           fi
 
+      # The full academic CV stays on pdfLaTeX + bibtex, exactly as build-cv.yml compiles the
+      # canonical biosketch, so the CV an application sends is the same document as the site's.
+      # tailor.js copied BIOSKETCH.tex, resume.cls and the generated partials into
+      # build/<slug>/biosketch/ and cv/publications.bib into build/<slug>/, so the shell's
+      # `\bibliography{../publications}` resolves just as it does in cv/biosketch/.
+      - name: Compile the full academic CV (pdfLaTeX + bibtex)
+        if: steps.compile.outputs.cv == 'biosketch'
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: BIOSKETCH.tex
+          working_directory: build/${{ matrix.slug }}/biosketch
+        env:
+          openin_any: a
+          openout_any: a
+          BIBINPUTS: '.:..:'
+
+      # Each statement has a page limit set by the employer (statements/<name>.json,
+      # `pageLimit`). Going over it can get an application rejected unread, so assert it from
+      # the log, as the one-page check below does for the one-pager.
+      - name: Assert statement page limits
+        working-directory: build/${{ matrix.slug }}
+        run: |
+          fail=0
+          while read -r name limit; do
+            [ -n "$name" ] || continue
+            pages=$(sed -nE 's/.*Output written on [^ ]+ \(([0-9]+) pages?,.*/\1/p' "$name.log" | tail -1)
+            echo "$name: ${pages:-unknown} page(s), limit ${limit}"
+            if [ -z "$pages" ]; then
+              echo "::error::Could not read a page count for $name. Did the compile fail?"; fail=1
+            elif [ "$limit" != "null" ] && [ "$pages" -gt "$limit" ]; then
+              echo "::error::$name is $pages pages; the limit is $limit. Shorten statements/$name.json."; fail=1
+            fi
+          done < <(jq -r '.statements[] | "\(.name) \(.pageLimit)"' documents.json)
+          exit $fail
+
       # The Deedy template overflows to a second page silently, and a tailored variant adds a
       # publications block to an already-full page. A two-page "one-pager" is the most likely
       # way this goes wrong unnoticed, so assert it rather than trusting a glance.
       - name: Assert one page, and a dated edge stamp
+        if: steps.compile.outputs.cv == 'onepage'
         run: |
           # The page count comes from the TeX log, not from pdfinfo. This used to
           # `apt-get update && apt-get install poppler-utils`, which cost ~10s per application
@@ -280,7 +329,18 @@ jobs:
                               -path "*/${{ matrix.slug }}/*" | head -1)")
           echo "application dir: $appdir"
           mkdir -p "out/$appdir"
-          cp "build/${{ matrix.slug }}/cv.pdf" "out/$appdir/cv.pdf"
+          if [ "${{ steps.compile.outputs.cv }}" = "biosketch" ]; then
+            cp "build/${{ matrix.slug }}/biosketch/BIOSKETCH.pdf" "out/$appdir/cv.pdf"
+          else
+            cp "build/${{ matrix.slug }}/cv.pdf" "out/$appdir/cv.pdf"
+          fi
+          # Statements: the PDF beside the JSON it came from, plus the reviewer's markdown copy
+          # that tailor.js already wrote into $appdir/statements/ (refreshed with the rest).
+          for name in $(jq -r '.statements[].name' "build/${{ matrix.slug }}/documents.json"); do
+            mkdir -p "out/$appdir/statements"
+            cp "build/${{ matrix.slug }}/$name.pdf" "out/$appdir/statements/$name.pdf"
+            cp "$appdir/statements/$name.md" "out/$appdir/statements/$name.md"
+          done
           if [ "${{ steps.compile.outputs.letter }}" = "true" ]; then
             cp "build/${{ matrix.slug }}/letter.pdf" "out/$appdir/letter.pdf"
             cp "build/${{ matrix.slug }}/letter.txt" "out/$appdir/letter.txt"
@@ -336,7 +396,7 @@ jobs:
           fi
           cp -r incoming/applications/. applications/
           rm -rf incoming
-          find applications \( -name '*.pdf' -o -name 'letter.txt' \) | sort
+          find applications \( -name '*.pdf' -o -name 'letter.txt' -o -name '*.md' \) | sort
 
       - name: Commit if changed
         run: |
@@ -347,7 +407,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "documents unchanged — nothing to commit"
           else
-            git commit -m "build: tailored CV + cover letter [automated] [skip ci]"
+            git commit -m "build: tailored CV, cover letter and statements [automated] [skip ci]"
             # Another push may have landed while this run compiled.
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"

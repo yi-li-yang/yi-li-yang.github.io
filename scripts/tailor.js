@@ -20,13 +20,20 @@
 // directory rather than against itself. Copying them is what lets the directory compile
 // standalone — in CI, or locally if a TeX toolchain ever gets installed.
 
-import { readFileSync, existsSync, writeFileSync, cpSync, mkdirSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, cpSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { loadData, indexSkills, indexCollaborations, ROOT } from './lib/data.js';
-import { requireApplication, letterContext } from './lib/applications.js';
-import { renderPartial } from './lib/render.js';
-import { awardsView, sharedJobs, TAILORED_BLOCKS, SHARED_BLOCKS } from './lib/cv-jobs.js';
+import { requireApplication, letterContext, cvKind } from './lib/applications.js';
+import { renderPartial, env } from './lib/render.js';
+import {
+  awardsView,
+  sharedJobs,
+  canonicalJobs,
+  TAILORED_BLOCKS,
+  SHARED_BLOCKS,
+} from './lib/cv-jobs.js';
+import { listStatements, statementContext } from './lib/statements.js';
 
 const args = process.argv.slice(2);
 const skipVerify = args.includes('--skip-verify');
@@ -79,6 +86,11 @@ const must = (value, token) => {
 const outDir = `build/${slug}`;
 const src = `${app.rel}/manifest.json`;
 const cmd = `npm run tailor -- ${slug}`;
+const kind = cvKind(manifest);
+const abs = join(ROOT, outDir);
+mkdirSync(abs, { recursive: true });
+
+if (kind === 'onepage') {
 
 // ── Skills ───────────────────────────────────────────────────────────────────
 // Tailored lines always use `break` (\\) rather than the canonical CV's mix of break and
@@ -148,13 +160,12 @@ emit('collaborations', { collaborations });
 // Rendered fresh from the data, not copied from cv/onepage/generated/, so a profile or
 // education change shows up without a separate `npm run build`.
 for (const job of sharedJobs(data, outDir)) renderPartial({ ...job, script: 'tailor.js', cmd });
+} // kind === 'onepage'
 
 // ── Self-contained compile context ───────────────────────────────────────────
 // The class and fonts must sit beside the shell, since fontspec resolves the class's
 // `Path = fonts/lato/` against the compile working directory. Copied only when absent, so
 // re-running tailor on the same slug stays fast.
-const abs = join(ROOT, outDir);
-mkdirSync(abs, { recursive: true });
 for (const asset of ['deedy-resume-openfont.cls', 'fonts']) {
   const dest = join(abs, asset);
   if (!existsSync(dest)) {
@@ -163,11 +174,12 @@ for (const asset of ['deedy-resume-openfont.cls', 'fonts']) {
   }
 }
 
-// ── The shell ────────────────────────────────────────────────────────────────
+// ── The shell (one-pager) ────────────────────────────────────────────────────────────────
 // A copy of ONE-PAGE.tex whose \input paths point at this application's partials, which now
 // sit beside it — so the redirect is simply dropping the `generated/` prefix.
 // metrics.tex is the one partial copied in: the derived counts are identical for every reader
 // and come from scripts/emit-metrics-tex.js (`npm run build`).
+if (kind === 'onepage') {
 let shell = readFileSync(join(ROOT, 'cv/onepage/ONE-PAGE.tex'), 'utf8');
 for (const b of [...TAILORED_BLOCKS, ...SHARED_BLOCKS, 'metrics']) {
   shell = shell.replace(`\\input{generated/${b}.tex}`, `\\input{${b}.tex}`);
@@ -181,6 +193,34 @@ cpSync(metrics, join(abs, 'metrics.tex'));
 
 writeFileSync(join(abs, 'cv.tex'), shell, 'utf8');
 console.log(`wrote ${outDir}/cv.tex  (compile this for the tailored one-pager)`);
+}
+
+// ── The full academic CV ─────────────────────────────────────────────────────
+// manifest.cv = "biosketch": the canonical biosketch, untailored, rendered fresh from the data
+// into build/<slug>/biosketch/ so the document of record matches this commit. The shell
+// reaches the bib as ../publications, so the bib sits one level up, beside it.
+if (kind === 'biosketch') {
+  const bdir = join(abs, 'biosketch');
+  rmSync(bdir, { recursive: true, force: true });
+  mkdirSync(join(bdir, 'generated'), { recursive: true });
+  for (const job of canonicalJobs(data).filter((j) => j.out.startsWith('cv/biosketch/generated/'))) {
+    renderPartial({
+      ...job,
+      out: job.out.replace('cv/biosketch/', `${outDir}/biosketch/`),
+      script: 'tailor.js',
+      cmd,
+    });
+  }
+  const bmetrics = join(ROOT, 'cv/biosketch/generated/metrics.tex');
+  if (!existsSync(bmetrics)) {
+    console.error('missing cv/biosketch/generated/metrics.tex — run `npm run build` first.');
+    process.exit(1);
+  }
+  cpSync(bmetrics, join(bdir, 'generated/metrics.tex'));
+  for (const f of ['BIOSKETCH.tex', 'resume.cls']) cpSync(join(ROOT, 'cv/biosketch', f), join(bdir, f));
+  cpSync(join(ROOT, 'cv/publications.bib'), join(abs, 'publications.bib'));
+  console.log(`wrote ${outDir}/biosketch/BIOSKETCH.tex  (the full CV; pdfLaTeX + bibtex)`);
+}
 
 // ── Cover letter ─────────────────────────────────────────────────────────────
 if (letterDoc) {
@@ -223,5 +263,31 @@ if (letterDoc) {
 } else {
   console.log(`no ${app.rel}/letter.json — skipped the cover letter`);
 }
+
+// ── Statements ───────────────────────────────────────────────────────────────
+// One whole document per statements/<name>.json, beside a markdown twin in the application
+// directory (statements/<name>.md) for review, as the letter has letter.md.
+const texesc = env.getFilter('texesc');
+const statements = listStatements(app.dir);
+for (const { name, file, doc } of statements) {
+  const context = { ...statementContext(doc, data, texesc), file, pageLimit: doc.pageLimit };
+  const ssrc = `${app.rel}/${file}`;
+  renderPartial({ template: 'statement.tex.njk', out: `${outDir}/${name}.tex`, src: ssrc, context, script: 'tailor.js', cmd });
+  renderPartial({ template: 'statement.md.njk', out: `${app.rel}/statements/${name}.md`, src: ssrc, context, banner: false });
+}
+
+// What CI compiles and how: which CV, and each statement with its page limit.
+writeFileSync(
+  join(abs, 'documents.json'),
+  JSON.stringify(
+    {
+      cv: kind,
+      letter: Boolean(letterDoc),
+      statements: statements.map(({ name, doc }) => ({ name, pageLimit: doc.pageLimit ?? null })),
+    },
+    null,
+    2,
+  ) + '\n',
+);
 
 console.log(`\n${app.status}/${slug} → ${outDir}/`);

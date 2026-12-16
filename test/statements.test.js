@@ -1,0 +1,75 @@
+// SOURCE — you own this file. Edit freely, by hand or by agent.
+// Application statements (scripts/lib/statements.js), the `teach:` token and CV kinds.
+// Run: npm test
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadData } from '../scripts/lib/data.js';
+import { makeResolver, teachingLine } from '../scripts/lib/tokens.js';
+import { wordCount, referenceText, statementContext } from '../scripts/lib/statements.js';
+import { cvKind, CV_KINDS } from '../scripts/lib/applications.js';
+import { env } from '../scripts/lib/render.js';
+
+const data = loadData();
+const texesc = env.getFilter('texesc');
+
+const entry = {
+  id: 'field-course',
+  role: 'Demonstrator',
+  course: 'Field course',
+  institution: 'Somewhere University',
+  level: 'Undergraduate',
+  students: 24,
+  dates: 'Apr 2019',
+};
+
+test('a teaching entry resolves by id, and only when the data layer holds it', () => {
+  const withEntry = makeResolver({ ...data, teaching: { entries: [entry] } });
+  const r = withEntry('teach:field-course');
+  assert.equal(r.kind, 'teaching');
+  assert.match(r.text, /Demonstrator, Field course/);
+  assert.match(r.text, /24 students/);
+  const without = makeResolver({ ...data, teaching: { entries: [] } });
+  assert.equal(without('teach:field-course'), null);
+});
+
+test('a teaching line leaves out a class size nobody recorded', () => {
+  const line = teachingLine({ ...entry, students: null });
+  assert.doesNotMatch(line, /students/);
+  assert.match(line, /Apr 2019$/);
+});
+
+test('word counts ignore LaTeX markup and punctuation', () => {
+  assert.equal(wordCount('\\textbf{Theme 1.} Watching thaw, as it happens.'), 7);
+  assert.equal(wordCount('529.7 km$^2$ in 2025'), 4);
+  assert.equal(wordCount(''), 0);
+});
+
+test('a key-paper section carries the full reference from the bib', () => {
+  const doc = {
+    title: 'Key papers',
+    sections: [{ heading: 'One', pub: 'yang2023mappingb', maxWords: 100, paragraphs: [{ text: 'Short.', src: 'none' }] }],
+  };
+  const ctx = statementContext(doc, data, texesc);
+  const [s] = ctx.sections;
+  assert.match(s.reference, /Remote Sensing of Environment/);
+  assert.match(s.reference, /10\.1016\/j\.rse\.2023\.113495/);
+  assert.match(s.referenceText, /Mapping retrogressive thaw slumps/);
+  assert.equal(s.words, 1);
+});
+
+test('a section naming a publication the bib lacks is refused', () => {
+  const doc = { title: 'x', sections: [{ pub: 'no-such-key', paragraphs: [] }] };
+  assert.throws(() => statementContext(doc, data, texesc));
+});
+
+test('the reference text has no LaTeX left in it', () => {
+  const pub = data.publications.find((p) => p.key === 'yang2025collaborative');
+  assert.doesNotMatch(referenceText(pub), /\\textbf|\\href|[{}]/);
+});
+
+test('an application sends the one-pager unless it asks for the full CV', () => {
+  assert.deepEqual(CV_KINDS, ['onepage', 'biosketch']);
+  assert.equal(cvKind({}), 'onepage');
+  assert.equal(cvKind({ cv: 'biosketch' }), 'biosketch');
+});

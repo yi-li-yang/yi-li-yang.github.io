@@ -83,6 +83,15 @@ plainly in the letter rather than steering around it. A letter that quietly omit
 requirement reads as evasive; one that names it and pivots reads as honest. Never imply
 experience the data layer does not contain.
 
+### 5b. Academic posts: full CV and statements
+
+For a faculty post, set `"cv": "biosketch"` in the manifest (the full CV, never tailored) and
+write each requested document as `statements/<name>.json` with its `pageLimit`; key papers get
+one section each with `pub` and `maxWords`. The schema is in `docs/APPLICATIONS.md`. Same rule
+as the letter: every paragraph carries `src`. A fact found outside the repo (a letter in Drive,
+an old course sheet) goes in `to-add.md` with its source for the user to add; never into
+`data/**`.
+
 ### 6. Verify — and do not proceed past red
 
 ```bash
