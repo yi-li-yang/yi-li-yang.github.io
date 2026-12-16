@@ -53,7 +53,7 @@
           ]
         },
         {
-          "text": "A map made once goes out of date, so I have also worked on keeping maps current and on making labels cheaper. I built a zero-shot, interactive labelling workflow on the Segment Anything Model (SAM), and then used old delineations as prompts for SAM on new imagery. This updated slump outlines with an intersection over union of 0.80, at about twice the speed of manual digitisation (\\textit{International Journal of Applied Earth Observation and Geoinformation}, 2026). With colleagues I applied deep learning to burned area: a convolutional neural network on Landsat and Sentinel-2 imagery mapped burn scars across the Arctic-boreal zone at 30 m with an F1 score of 0.85 (\\textit{International Journal of Remote Sensing}, 2026). Beyond images, I am developing a generic framework for multi-domain climate time-series prediction, funded by Woodwell's Funding for Climate Solutions with me as principal investigator, and I have contributed to carbon flux gap-filling and wildfire prediction.",
+          "text": "A map made once goes out of date, so I have also worked on keeping maps current and on making labels cheaper. I built a zero-shot, interactive labelling workflow on the Segment Anything Model (SAM), and then used old delineations as prompts for SAM on new imagery. This updated slump outlines with an intersection over union of 0.80, at about twice the speed of manual digitisation (\\textit{International Journal of Applied Earth Observation and Geoinformation}, 2026). With colleagues I applied deep learning to burned area: a convolutional neural network on Landsat and Sentinel-2 imagery mapped burn scars across the Arctic-boreal zone at 30 m with an F1 score of 0.85 (\\textit{International Journal of Remote Sensing}, 2026). Beyond images, I am developing a generic framework for multi-domain climate time-series prediction, funded by Woodwell's Funding for Climate Solutions with me as principal investigator, and I have contributed to carbon flux gap-filling and wildfire prediction, including a co-authored review of data-driven modelling of Arctic-boreal carbon dioxide and methane fluxes (accepted in \\textit{Global Change Biology}).",
           "src": [
             "exp:woodwell.b4",
             "pub:yang2026keeping",
@@ -62,7 +62,8 @@
             "award:fcs-2025",
             "mentor:multi-domain-ts",
             "exp:woodwell.b10",
-            "exp:woodwell.b9"
+            "exp:woodwell.b9",
+            "pub:virkkala2026data"
           ]
         },
         {

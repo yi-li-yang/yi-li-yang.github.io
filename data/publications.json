@@ -1,7 +1,7 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-07T23:03:57.262Z",
+  "generatedAt": "2026-12-16T14:05:46.314Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 18,
@@ -203,7 +203,7 @@
           "isOwner": false
         }
       ],
-      "venue": "submitted to Global Change Biology",
+      "venue": "Accepted, Global Change Biology",
       "year": null,
       "doi": "10.31223/X5TJ4W",
       "url": "https://doi.org/10.31223/X5TJ4W",
