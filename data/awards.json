@@ -29,6 +29,7 @@
       "title": "Funding for Climate Solutions",
       "location": "Funding for Climate Solutions, Woodwell Climate Research Center",
       "org": "Woodwell Climate Research Center",
+      "role": "Principal Investigator",
       "amount": { "value": 99749, "currency": "USD" },
       "period": "2025-2026",
       "project": "A Generic Climate AI Framework for Multi-domain Time Series Prediction",

@@ -98,7 +98,9 @@ const credits = {
   amount: { value: 70000, currency: 'USD', inKind: 'Cloud credits' },
   period: '2026', project: 'The Project', objectives: 'Cloud use.',
 };
-const withCredits = { ...data, awards: { awards: [...data.awards.awards.filter((a) => !a.amount?.inKind), credits] } };
+// The cash award's role is dropped here so "only then" stays tested whatever data/awards.json says.
+const cashNoRole = data.awards.awards.filter((a) => !a.amount?.inKind).map(({ role, ...a }) => a);
+const withCredits = { ...data, awards: { awards: [...cashNoRole, credits] } };
 const renderWith = (d, suffix) => {
   const job = canonicalJobs(d).find((j) => j.out.endsWith(suffix));
   return env.render(job.template, job.context);

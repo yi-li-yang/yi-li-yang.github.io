@@ -7,9 +7,10 @@
     "",
     "Numbers from a paper (965 slumps, intersection over union 0.71 and 0.80, F1 0.85, the ARTS",
     "counts) were read from the published abstract of the paper the sentence cites by `pub:`;",
-    "every other number resolves through its token. Funding is described by what the data",
-    "layer says: Funding for Climate Solutions has no recorded role, so no sentence calls the",
-    "candidate its principal investigator until data/awards.json says so."
+    "layer says: the principal investigator role on Funding for Climate Solutions comes from",
+    "its `role` in data/awards.json.",
+    "every other number resolves through its token. The principal investigator role on Funding",
+    "for Climate Solutions comes from its `role` in data/awards.json."
   ],
   "title": "Research plan: the next 3 and 10 years",
   "pageLimit": 3,
@@ -52,7 +53,7 @@
           ]
         },
         {
-          "text": "A map made once goes out of date, so I have also worked on keeping maps current and on making labels cheaper. I built a zero-shot, interactive labelling workflow on the Segment Anything Model (SAM), and then used old delineations as prompts for SAM on new imagery. This updated slump outlines with an intersection over union of 0.80, at about twice the speed of manual digitisation (\\textit{International Journal of Applied Earth Observation and Geoinformation}, 2026). With colleagues I applied deep learning to burned area: a convolutional neural network on Landsat and Sentinel-2 imagery mapped burn scars across the Arctic-boreal zone at 30 m with an F1 score of 0.85 (\\textit{International Journal of Remote Sensing}, 2026). Beyond images, I am developing a generic framework for multi-domain climate time-series prediction, supported by Woodwell's Funding for Climate Solutions, and I have contributed to carbon flux gap-filling and wildfire prediction.",
+          "text": "A map made once goes out of date, so I have also worked on keeping maps current and on making labels cheaper. I built a zero-shot, interactive labelling workflow on the Segment Anything Model (SAM), and then used old delineations as prompts for SAM on new imagery. This updated slump outlines with an intersection over union of 0.80, at about twice the speed of manual digitisation (\\textit{International Journal of Applied Earth Observation and Geoinformation}, 2026). With colleagues I applied deep learning to burned area: a convolutional neural network on Landsat and Sentinel-2 imagery mapped burn scars across the Arctic-boreal zone at 30 m with an F1 score of 0.85 (\\textit{International Journal of Remote Sensing}, 2026). Beyond images, I am developing a generic framework for multi-domain climate time-series prediction, funded by Woodwell's Funding for Climate Solutions with me as principal investigator, and I have contributed to carbon flux gap-filling and wildfire prediction.",
           "src": [
             "exp:woodwell.b4",
             "pub:yang2026keeping",
@@ -65,7 +66,7 @@
           ]
         },
         {
-          "text": "This work is collaborative by design. I work with the University of Connecticut on location embeddings for vision foundation models, with Arizona State University on pan-Arctic statistics and on modelling where thaw begins, and with the University of Illinois Urbana-Champaign on running inference at Arctic scale. With Arizona State University I co-hosted the NSF-funded Cyber2A Arctic GeoAI challenge. My maps feed the Permafrost Discovery Gateway, funded by Google.org and NSF, and the Permafrost Pathways project. I have led 8 research proposals and collaborated on 2 more, and I direct the use of USD 70,000 of Google.org cloud credits held by the slump mapping project. I have given invited talks at The National Academies, the Esri User Conference Spatial Analytics Summit and the Cyber2A workshop.",
+          "text": "This work is collaborative by design. I work with the University of Connecticut on location embeddings for vision foundation models, with Arizona State University on pan-Arctic statistics and on modelling where thaw begins, and with the University of Illinois Urbana-Champaign on running inference at Arctic scale. With Arizona State University I co-hosted the NSF-funded Cyber2A Arctic GeoAI challenge. My maps feed the Permafrost Discovery Gateway, funded by Google.org and NSF, and the Permafrost Pathways project. I have led 8 research proposals and collaborated on 2 more. I am principal investigator of the Funding for Climate Solutions award (USD 99,749, 2025 to 2026), and I direct the use of USD 70,000 of Google.org cloud credits held by the slump mapping project. I have given invited talks at The National Academies, the Esri User Conference Spatial Analytics Summit and the Cyber2A workshop.",
           "src": [
             "exp:woodwell.b5",
             "exp:woodwell.b6",
@@ -79,7 +80,8 @@
             "award:gcp-rts-2026",
             "talk:nas-ai-workshop",
             "talk:esri-uc",
-            "talk:cyber2a"
+            "talk:cyber2a",
+            "award:fcs-2025"
           ]
         }
       ]

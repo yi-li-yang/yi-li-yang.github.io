@@ -8,9 +8,9 @@ Yili Yang, PhD
 
 I teach AI the way I learned it: start from a real scientific question and a real dataset, then build only as much method as the question needs. Students who leave my classes should be able to judge when a model can be trusted, not only how to train one. This is the gap I see most often between Earth scientists who are new to machine learning and machine learning researchers who are new to Earth data, and closing it from both sides is what I want to do at Imperial.
 
-My teaching started in geology. As a PhD student I demonstrated on the University of Edinburgh's compulsory two-week undergraduate field course in Cyprus for students of Geology and of Geology and Physical Geography, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro, with a lecture, a guided practical and a written handout.
+My teaching started in geology. As a PhD student I worked as a teaching assistant many times, including on the University of Edinburgh's compulsory two-week undergraduate field course in Cyprus for about 20 students of Geology and of Geology and Physical Geography, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro, with a lecture, a guided practical and a written handout.
 
-At the Woodwell Climate Research Center I designed and led a machine learning workshop series for researchers in 2022 and 2023. The curriculum built up step by step from image processing to time-series forecasting, and I adapted the teaching for learners with very different backgrounds. I have also mentored 8 interns and research assistants on six projects, from vision transformers for thaw slump segmentation to multi-domain forecasting, and created the training materials they started from; their work was presented at the American Geophysical Union annual meeting. With Arizona State University I co-hosted the NSF-funded Cyber2A Arctic Challenge, an AI challenge on detecting permafrost thaw in satellite imagery.
+At the Woodwell Climate Research Center I designed and led a machine learning workshop series for groups of 15 to 20 researchers in 2022 and 2023. The curriculum built up step by step from image processing to time-series forecasting, and I adapted the teaching for learners with very different backgrounds. I have also mentored 8 interns and research assistants on six projects, from vision transformers for thaw slump segmentation to multi-domain forecasting, and created the training materials they started from; their work was presented at the American Geophysical Union annual meeting. With Arizona State University I co-hosted the NSF-funded Cyber2A Arctic Challenge, an AI challenge on detecting permafrost thaw in satellite imagery.
 
 ## What I could teach
 
@@ -30,7 +30,7 @@ Page limit: 1 (CI checks the PDF).
 |---|---|---|---|
 | §1 | 1 | — | `exp:woodwell.b11`, `tagline:ai-for-science` |
 | §1 | 2 | — | `teach:edinburgh-cyprus-2019`, `teach:iccr-microct-2017` |
-| §1 | 3 | — | `exp:woodwell.b11`, `exp:woodwell.o9`, `derived.menteeCount`, `mentor:vit-rts`, `mentor:multi-domain-ts`, `exp:woodwell.b12`, `init:geoai-challenge` |
+| §1 | 3 | — | `exp:woodwell.b11`, `exp:woodwell.o9`, `derived.menteeCount`, `mentor:vit-rts`, `mentor:multi-domain-ts`, `exp:woodwell.b12`, `init:geoai-challenge`, `teach:woodwell-ml-workshops` |
 | What I could teach | 1 | — | `job:teaching`, `exp:woodwell.b11`, `exp:woodwell.b3`, `exp:woodwell.o2` |
 | What I could teach | 2 | — | `job:teaching`, `edu:bsc`, `edu:msc`, `exp:woodwell.b1` |
 | What I could teach | 3 | — | `pub:yang2025collaborative`, `pub:yang2023mappingb`, `pub:potter2026burned`, `exp:woodwell.b13` |
