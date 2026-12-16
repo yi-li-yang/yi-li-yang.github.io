@@ -1,12 +1,12 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-16T14:05:46.314Z",
+  "generatedAt": "2026-12-16T14:23:37.987Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 18,
     "datasets": 2,
-    "total": 37
+    "total": 38
   },
   "publications": [
     {
@@ -274,82 +274,6 @@
       "dataset": false
     },
     {
-      "key": "yang2026circumpolarrts",
-      "type": "misc",
-      "title": "Circumpolar-scale detection of retrogressive thaw slumps with deep learning",
-      "authors": [
-        {
-          "name": "Yili Yang",
-          "isOwner": true
-        },
-        {
-          "name": "Heidi Rodenhizer",
-          "isOwner": false
-        },
-        {
-          "name": "Robb Young",
-          "isOwner": false
-        },
-        {
-          "name": "Brendan M. Rogers",
-          "isOwner": false
-        },
-        {
-          "name": "Marlena Bartkus",
-          "isOwner": false
-        },
-        {
-          "name": "Stefano Potter",
-          "isOwner": false
-        },
-        {
-          "name": "Greg Fiske",
-          "isOwner": false
-        },
-        {
-          "name": "Scott Zolkos",
-          "isOwner": false
-        },
-        {
-          "name": "Wenwen Li",
-          "isOwner": false
-        },
-        {
-          "name": "Chia-Yu Hsu",
-          "isOwner": false
-        },
-        {
-          "name": "Luigi Marini",
-          "isOwner": false
-        },
-        {
-          "name": "Todd C. Nicholson",
-          "isOwner": false
-        },
-        {
-          "name": "Benjamin C. Maglio",
-          "isOwner": false
-        },
-        {
-          "name": "Jennifer Watts",
-          "isOwner": false
-        },
-        {
-          "name": "Anna Liljedahl",
-          "isOwner": false
-        },
-        {
-          "name": "Susan M. Natali",
-          "isOwner": false
-        }
-      ],
-      "venue": "In preparation for Remote Sensing of Environment",
-      "year": null,
-      "doi": "",
-      "url": "",
-      "dataset": false
-    },
-    {
       "key": "li2026artificial",
       "type": "misc",
       "title": "Artificial intelligence for abrupt permafrost thaw forecasting: Prospects and challenges",
@@ -577,6 +501,126 @@
       "year": 2026,
       "doi": "",
       "url": "",
+      "dataset": false
+    },
+    {
+      "key": "yang2026circumpolarrts",
+      "type": "misc",
+      "title": "Circumpolar wall-to-wall detection of retrogressive thaw slumps with scarce labels and extreme class imbalance",
+      "authors": [
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Heidi Rodenhizer",
+          "isOwner": false
+        },
+        {
+          "name": "Robb Young",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M. Rogers",
+          "isOwner": false
+        },
+        {
+          "name": "Marlena Bartkus",
+          "isOwner": false
+        },
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Greg Fiske",
+          "isOwner": false
+        },
+        {
+          "name": "Scott Zolkos",
+          "isOwner": false
+        },
+        {
+          "name": "Wenwen Li",
+          "isOwner": false
+        },
+        {
+          "name": "Chia-Yu Hsu",
+          "isOwner": false
+        },
+        {
+          "name": "Luigi Marini",
+          "isOwner": false
+        },
+        {
+          "name": "Todd C. Nicholson",
+          "isOwner": false
+        },
+        {
+          "name": "Benjamin C. Maglio",
+          "isOwner": false
+        },
+        {
+          "name": "Jennifer Watts",
+          "isOwner": false
+        },
+        {
+          "name": "Anna Liljedahl",
+          "isOwner": false
+        },
+        {
+          "name": "Susan M. Natali",
+          "isOwner": false
+        }
+      ],
+      "venue": "Preprint, arXiv",
+      "year": 2026,
+      "doi": "10.48550/arXiv.2611.00046",
+      "url": "https://doi.org/10.48550/arXiv.2611.00046",
+      "dataset": false
+    },
+    {
+      "key": "poudel2026unified",
+      "type": "misc",
+      "title": "Unified climate AI framework for time series prediction of river discharge, wildfires, and carbon fluxes across multiple ecosystems",
+      "authors": [
+        {
+          "name": "Sandeep Poudel",
+          "isOwner": false
+        },
+        {
+          "name": "Elchin E. Jafarov",
+          "isOwner": false
+        },
+        {
+          "name": "Jose L. Safanelli",
+          "isOwner": false
+        },
+        {
+          "name": "Andrea Castanho",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M. Rogers",
+          "isOwner": false
+        },
+        {
+          "name": "Andrew Mullen",
+          "isOwner": false
+        },
+        {
+          "name": "Dominick Dusseau",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        }
+      ],
+      "venue": "Preprint, ESS Open Archive",
+      "year": 2026,
+      "doi": "10.22541/essoar.15012181/v1",
+      "url": "https://doi.org/10.22541/essoar.15012181/v1",
       "dataset": false
     },
     {
