@@ -24,7 +24,7 @@ import { readFileSync, existsSync, writeFileSync, cpSync, mkdirSync, rmSync } fr
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { loadData, indexSkills, indexCollaborations, ROOT } from './lib/data.js';
-import { requireApplication, letterContext, cvKinds } from './lib/applications.js';
+import { requireApplication, letterContext, cvKinds, cvExtras } from './lib/applications.js';
 import { renderPartial, env } from './lib/render.js';
 import {
   awardsView,
@@ -197,14 +197,17 @@ console.log(`wrote ${outDir}/cv.tex  (compile this for the tailored one-pager)`)
 }
 
 // ── The full academic CV ─────────────────────────────────────────────────────
-// manifest.cv = "biosketch": the canonical biosketch, untailored, rendered fresh from the data
+// manifest.cv = "biosketch": the canonical biosketch, plus any details manifest.cvExtras switches
+// on, rendered fresh from the data
 // into build/<slug>/biosketch/ so the document of record matches this commit. The shell
 // reaches the bib as ../publications, so the bib sits one level up, beside it.
 if (wants('biosketch')) {
   const bdir = join(abs, 'biosketch');
   rmSync(bdir, { recursive: true, force: true });
   mkdirSync(join(bdir, 'generated'), { recursive: true });
-  for (const job of canonicalJobs(data).filter((j) => j.out.startsWith('cv/biosketch/generated/'))) {
+  for (const job of canonicalJobs(data, { extras: cvExtras(manifest) }).filter((j) =>
+    j.out.startsWith('cv/biosketch/generated/'),
+  )) {
     renderPartial({
       ...job,
       out: job.out.replace('cv/biosketch/', `${outDir}/biosketch/`),

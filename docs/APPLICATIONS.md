@@ -278,4 +278,8 @@ only by choosing to (`--skip-verify`, which CI uses because it runs the strict c
 - Never write to `data/**` or `cv/publications.bib` to make a claim true. A missing fact is
   reported to the owner, who decides whether to add it.
 - Tailoring never runs unattended: the human accepts per item before a PDF exists.
-- The biosketch is never tailored. It is the complete academic record, not a pitch.
+- The biosketch is never re-selected or reworded. It is the complete academic record, not a
+  pitch. The website CV is the general version; an application may add details to its own
+  copy only through `manifest.cvExtras` (names in `CV_EXTRAS`, `scripts/lib/applications.js`),
+  such as `"mentee-details"` for each mentee's role and where they went next. The facts stay
+  in `data/**` once; an extra only switches on printing them.

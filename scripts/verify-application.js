@@ -30,7 +30,7 @@ import {
   indexExperienceBullets,
   indexCollaborations,
 } from './lib/data.js';
-import { requireApplication, CV_KINDS, cvKinds } from './lib/applications.js';
+import { requireApplication, CV_KINDS, cvKinds, CV_EXTRAS, cvExtras } from './lib/applications.js';
 import { makeResolver, normaliseToken } from './lib/tokens.js';
 import { listStatements, wordCount } from './lib/statements.js';
 
@@ -236,6 +236,18 @@ for (const { file, doc } of statements) {
   for (const k of kinds) {
     if (!CV_KINDS.includes(k)) {
       errors.push(`manifest.cv names "${k}"; each must be one of: ${CV_KINDS.join(', ')}.`);
+    }
+  }
+  const extras = cvExtras(manifest);
+  if (!Array.isArray(extras)) errors.push('manifest.cvExtras must be a list.');
+  else {
+    for (const x of extras) {
+      if (!(x in CV_EXTRAS)) {
+        errors.push(`manifest.cvExtras names "${x}"; each must be one of: ${Object.keys(CV_EXTRAS).join(', ')}.`);
+      }
+    }
+    if (extras.length && !kinds.includes('biosketch')) {
+      errors.push('manifest.cvExtras only changes the full CV, but manifest.cv does not send "biosketch".');
     }
   }
 }

@@ -88,7 +88,8 @@ experience the data layer does not contain.
 
 ### 5b. Academic posts: full CV and statements
 
-For a faculty post, set `"cv": "biosketch"` in the manifest (the full CV, never tailored) and
+For a faculty post, set `"cv": "biosketch"` in the manifest (the full CV, never re-selected; `"cvExtras"` may add
+details the website CV leaves out, see `docs/APPLICATIONS.md`) and
 write each requested document as `statements/<name>.json` with its `pageLimit`; key papers get
 one section each with `pub` and `maxWords`. The schema is in `docs/APPLICATIONS.md`. Same rule
 as the letter: every paragraph carries `src`. A fact found outside the repo (a letter in Drive,

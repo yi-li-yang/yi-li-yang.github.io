@@ -32,12 +32,21 @@ export const BUILDABLE = ['drafting', 'submitted'];
 
 // Which CV an application sends, named by manifest.cv:
 //   onepage    (the default) a one-pager tailored from the manifest's selections
-//   biosketch  the full academic CV, cv/biosketch/BIOSKETCH.tex, exactly as the data renders
-//              it. Never tailored: a faculty post asks for the whole record, and one full CV
-//              for every academic application is one fewer copy to drift.
+//   biosketch  the full academic CV, cv/biosketch/BIOSKETCH.tex, rendered from the data.
+//              Never re-selected or reworded: a faculty post asks for the whole record. It
+//              may only add the details manifest.cvExtras switches on (CV_EXTRAS below).
 // manifest.cv may also be a list, such as ["biosketch", "onepage"]: the first is the CV of
 // record (cv.pdf); each other is built beside it as cv-<kind>.pdf.
 export const CV_KINDS = ['onepage', 'biosketch'];
+
+// Extra details an application's full CV may show beyond the website CV, named by
+// manifest.cvExtras. The website CV is the general version; an application's CV is a
+// tailored version, so a fact that suits one application can be shown there alone. The
+// facts themselves live once, in data/**; an extra only switches on printing them.
+export const CV_EXTRAS = {
+  'mentee-details': "each mentee's role and where they went next (data/mentorship.json role, next)",
+};
+export const cvExtras = (manifest) => manifest.cvExtras ?? [];
 export const cvKinds = (manifest) => {
   const v = manifest.cv ?? 'onepage';
   return Array.isArray(v) ? v : [v];

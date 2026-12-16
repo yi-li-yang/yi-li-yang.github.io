@@ -191,11 +191,10 @@ test('biosketch mentorship names each person under each project', () => {
   assert.ok(
     tex.includes(
       'Multi-domain Timeseries Forecasting\n\\begin{indentpar}{0.5cm}\n' +
-        'Sandeep Poudel, PhD student intern from Cornell University \\hfill2026\\\\\n' +
-        'Dogukan Teber \\hfill2025\n\\end{indentpar}',
+        'Sandeep Poudel \\hfill2026\\\\\nDogukan Teber \\hfill2025\n\\end{indentpar}',
     ),
   );
-  assert.ok(tex.includes('Ridhima Singh, high-school intern; later undergraduate, Massachusetts Institute of Technology \\hfill2023'));
+  assert.ok(!tex.includes('high-school intern'), 'the website CV leaves mentee details out');
   assert.equal((tex.match(/Marly Bartkus/g) ?? []).length, 2);
   assert.equal(new Set([...tex.matchAll(/^(.+?) \\hfill\d{4}/gm)].map((m) => m[1])).size, 8);
 });
@@ -213,4 +212,17 @@ test('biosketch header, scope and initiatives come from the data', () => {
       '\\textbf{Permafrost Discovery Gateway} Funded by Google.org',
     ),
   );
+});
+
+test("an application's cvExtras adds mentee roles and destinations to its full CV only", () => {
+  const job = canonicalJobs(data, { extras: ['mentee-details'] }).find((j) =>
+    j.out.endsWith('biosketch/generated/mentorship.tex'),
+  );
+  const tex = env.render(job.template, job.context);
+  assert.ok(
+    tex.includes(
+      'Ridhima Singh, high-school intern; later undergraduate, Massachusetts Institute of Technology \\hfill2023',
+    ),
+  );
+  assert.ok(tex.includes('Sandeep Poudel, PhD student intern from Cornell University \\hfill2026'));
 });

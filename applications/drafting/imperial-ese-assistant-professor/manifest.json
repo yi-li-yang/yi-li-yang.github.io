@@ -2,12 +2,16 @@
   "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
   "_comment": [
     "Faculty application. Imperial asks for a FULL CV, so the CV of record is the canonical",
-    "biosketch, untailored, rendered from the data on this commit (\"cv\" lists it first, so it",
+    "biosketch, rendered from the data on this commit (\"cv\" lists it first, so it",
     "builds as cv.pdf). The one-pager is built beside it as cv-onepage.pdf: a one-page academic",
     "summary for a panel member skimming the pack, or for an extra upload where the form allows",
     "one. It selects the AI-for-science research line, the four key papers, the two grants and",
     "the teaching and mentoring record; it drops the full publication list, the funding detail,",
     "the service record and the collaborations (no room on one page), which the full CV holds.",
+    "",
+    "cvExtras adds to this CV only (not the website CV) each mentee's role and where they went",
+    "next, such as a high-school intern now at MIT: Yili's rule of 16 Dec 2026 is that the",
+    "website CV is the general version and each application's CV is its own tailored version.",
     "",
     "The tailoring lives in statements/: research plan, teaching statement, equality, diversity",
     "and inclusion statement, and the four key papers. Each paragraph cites its source and is",
@@ -27,6 +31,7 @@
     "biosketch",
     "onepage"
   ],
+  "cvExtras": ["mentee-details"],
   "tagline": "ai-for-science",
   "skills": [
     {
