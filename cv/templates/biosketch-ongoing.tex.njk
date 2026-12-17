@@ -1,0 +1,14 @@
+<# SOURCE — you own this file. Edit freely, by hand or by agent. #>
+<# Biosketch Ongoing collaborations: manuscripts in progress that have no title yet, from
+   data/collaborations.json `manuscripts`. They are kept out of the publication list, which needs
+   a title. The section heading is printed here, so a record with none prints nothing. #>
+<% if manuscripts.length %>
+\begin{rSection}{Ongoing collaborations}
+<% for m in manuscripts %>
+\textbf{<< m.topic >>} \hfill \mbox{<< m.status >>}
+\begin{indentpar}{0.5cm}
+Led by << m.lead >>, with << m.partner >><% if m.via %> through the << m.via >><% endif %>.
+\end{indentpar}
+<% endfor %>
+\end{rSection}
+<% endif %>

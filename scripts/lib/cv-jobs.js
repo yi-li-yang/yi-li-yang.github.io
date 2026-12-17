@@ -161,6 +161,9 @@ export function canonicalJobs(data, { extras = [] } = {}) {
     bio('nocite', 'cv/publications.bib', {
       keys: sortPublications(data.publications).map((p) => p.key),
     }),
+    bio('ongoing', 'data/collaborations.json', {
+      manuscripts: data.collaborations?.manuscripts ?? [],
+    }),
     bio('funding', 'data/awards.json', { awards: awardsView(awards.awards) }),
     bio('initiatives', 'data/initiatives.json', { initiatives: data.initiatives.initiatives }),
     bio('teaching', 'data/teaching.json', { entries: data.teaching?.entries ?? [] }),

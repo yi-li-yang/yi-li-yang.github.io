@@ -201,6 +201,18 @@ test('biosketch mentorship names each person under each project', () => {
   assert.equal(new Set([...tex.matchAll(/^(.+?) \\hfill\d{4}/gm)].map((m) => m[1])).size, 8);
 });
 
+test('biosketch lists untitled manuscripts under Ongoing collaborations, not as publications', () => {
+  const tex = render('biosketch/generated/ongoing.tex');
+  assert.ok(tex.includes('\\begin{rSection}{Ongoing collaborations}'));
+  assert.ok(
+    tex.includes(
+      '\\textbf{Ice-wedge polygon data analysis} \\hfill \\mbox{Manuscript in preparation}\n' +
+        '\\begin{indentpar}{0.5cm}\nLed by Xiao Chen, with Arizona State University through the Permafrost Discovery Gateway.',
+    ),
+  );
+  assert.ok(tex.includes('Retrogressive thaw slump initiation prediction'));
+});
+
 test('biosketch header, scope and initiatives come from the data', () => {
   assert.ok(
     render('biosketch/generated/header.tex').includes(
