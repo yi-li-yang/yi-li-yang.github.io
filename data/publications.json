@@ -1,12 +1,12 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-16T18:21:20.666Z",
+  "generatedAt": "2026-12-17T10:10:11.631Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 18,
     "datasets": 2,
-    "total": 38
+    "total": 40
   },
   "publications": [
     {
@@ -274,6 +274,74 @@
       "dataset": false
     },
     {
+      "key": "yang2026future",
+      "type": "misc",
+      "title": "On the future of AI for Arctic research: From data gaps to predictive understanding of a rapidly changing Earth system",
+      "authors": [
+        {
+          "name": "Daryl Yang",
+          "isOwner": false
+        },
+        {
+          "name": "Wouter Hantson",
+          "isOwner": false
+        },
+        {
+          "name": "Mark Lara",
+          "isOwner": false
+        },
+        {
+          "name": "Matt Macender",
+          "isOwner": false
+        },
+        {
+          "name": "Katrina Bennett",
+          "isOwner": false
+        },
+        {
+          "name": "Dan Lu",
+          "isOwner": false
+        },
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Anna-Maria Virkkala",
+          "isOwner": false
+        },
+        {
+          "name": "Ingmar Nitze",
+          "isOwner": false
+        },
+        {
+          "name": "Philipe Dias",
+          "isOwner": false
+        },
+        {
+          "name": "Anna Liljedahl",
+          "isOwner": false
+        },
+        {
+          "name": "Chandi Withrahana",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Wenwen Li",
+          "isOwner": false
+        }
+      ],
+      "venue": "In preparation for Nature Reviews Earth & Environment",
+      "year": null,
+      "doi": "",
+      "url": "",
+      "dataset": false
+    },
+    {
       "key": "li2026artificial",
       "type": "misc",
       "title": "Artificial intelligence for abrupt permafrost thaw forecasting: Prospects and challenges",
@@ -300,6 +368,66 @@
         }
       ],
       "venue": "Submitted to Current Opinion in Environmental Sustainability",
+      "year": null,
+      "doi": "",
+      "url": "",
+      "dataset": false
+    },
+    {
+      "key": "huang2026grid",
+      "type": "misc",
+      "title": "A grid-based approach to mapping retrogressive thaw slumps at a continental scale",
+      "authors": [
+        {
+          "name": "Lingcao Huang",
+          "isOwner": false
+        },
+        {
+          "name": "Zhuoxuan Xia",
+          "isOwner": false
+        },
+        {
+          "name": "Yi Zhang",
+          "isOwner": false
+        },
+        {
+          "name": "Yufei Chen",
+          "isOwner": false
+        },
+        {
+          "name": "Chunxia Zhou",
+          "isOwner": false
+        },
+        {
+          "name": "Xie Hu",
+          "isOwner": false
+        },
+        {
+          "name": "Lin Liu",
+          "isOwner": false
+        },
+        {
+          "name": "Wei Wu",
+          "isOwner": false
+        },
+        {
+          "name": "Mei-Po Kwan",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Heidi Rodenhizer",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan Rogers",
+          "isOwner": false
+        }
+      ],
+      "venue": "Submitted to International Journal of Applied Earth Observation and Geoinformation",
       "year": null,
       "doi": "",
       "url": "",
