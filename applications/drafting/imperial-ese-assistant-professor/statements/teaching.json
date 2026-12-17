@@ -12,7 +12,8 @@
     "The teaching philosophy is Yili's own, given on 16 Dec 2026: teach the way they learn, problem decomposition and first principles, learning how to learn over drills, no micromanagement, an end goal with the process owned by the student, hints but the breakthrough is theirs, sparking interest, personalised teaching, alternative assessment and AI as a lever.",
     "The mentoring examples (Sandeep Poudel, Marly Bartkus, Ridhima Singh) are Yili's own account of 16 Dec 2026; roles and destinations are in data/mentorship.json.",
     "Second writing pass 16 Dec 2026, on Yili's ask that the text show no trace of AI generation: removed summary lines that ended paragraphs, cut a repeated point (start from why a problem matters, now said once), and shortened lists of three. Facts unchanged.",
-    "Blind-review pass 16 Dec 2026 (Yili's decisions of 18:08): the assistant in the mistakes story is no longer named; the learning paragraph keeps Yili's ideas (first principles, learning how to learn, hints) in plainer words; one sentence on running the approach for a master's class of a hundred (a plan, not a claim); Cyber2A explained; the module title no longer borrows the advert's 'changing planet'."
+    "Blind-review pass 16 Dec 2026 (Yili's decisions of 18:08): the assistant in the mistakes story is no longer named; the learning paragraph keeps Yili's ideas (first principles, learning how to learn, hints) in plainer words; one sentence on running the approach for a master's class of a hundred (a plan, not a claim); Cyber2A explained; the module title no longer borrows the advert's 'changing planet'.",
+    "17 Dec 2026, on Yili's note that the statement had lost ideas they gave on 16 Dec: restored, in their words, AI as a lever students should learn to use to the full rather than avoid; personal rather than one-size teaching; finding the way of learning that suits you; autonomy as the best place to learn, with the student calling for help when they need it; and helping students find why a problem is useful and fun, and enjoy the work."
   ],
   "title": "Statement of teaching interests",
   "pageLimit": 1,
@@ -20,21 +21,21 @@
     {
       "paragraphs": [
         {
-          "text": "Sandeep Poudel, a PhD candidate, spent six months with me as an intern building one forecasting model for river discharge, wildfires and carbon fluxes across several ecosystems. Nobody knew the right design in advance, so I did not give them one. We met once or twice a week: Sandeep showed me where the work stood and I asked questions for them to answer. When I had an idea, I offered it as an option they could improve or turn down. They took many of my ideas and turned down some, and the choices they made were good ones. The work is now a preprint with Sandeep as first author.",
+          "text": "Sandeep Poudel, a PhD candidate, spent six months with me as an intern building one forecasting model for river discharge, wildfires and carbon fluxes across several ecosystems. Nobody knew the right design in advance, so I did not give them one. We met once or twice a week: Sandeep showed me where the work stood and I asked questions for them to answer. When I had an idea, I offered it as an option they could improve or turn down. They took many of my ideas and turned down some, and chose well. The work is now a preprint with Sandeep as first author.",
           "src": [
             "mentor:multi-domain-ts",
             "pub:poudel2026unified"
           ]
         },
         {
-          "text": "I teach this way because this is how I learn. I learn a subject best by taking a real problem apart and building something that works, reasoning from what each part needs rather than from a recipe. Memorised facts help me much less than knowing how to ask a useful question and how to tell when an answer can be trusted. So I set a clear end goal and leave the route to the student. When someone is stuck, I give a hint or a new angle, and leave the last step to them.",
+          "text": "I teach this way because this is how I learn. I take a problem apart, reason from first principles and build something that works. Knowing how to learn matters more than solving exercises or memorising facts: how to ask a good question, how to tell when an answer can be trusted, and which way of learning suits you. That differs between students, so I teach each one in a personal way, not from one script. I do not micromanage. I set a clear end goal, leave the route to the student and step in when they ask, because owning the process is the best place to learn. When someone is stuck, I give a hint or a new angle, but the last step has to be theirs.",
           "src": [
             "exp:woodwell.b11",
             "exp:woodwell.b12"
           ]
         },
         {
-          "text": "How much I guide depends on the task. An assistant labelling satellite images once apologised for a few mistakes. I said that everyone makes mistakes, me included, and showed the right way, because a labelling task has one right answer and nothing is gained by making someone search for it. I have mentored 8 interns and assistants on six projects, from high-school students to PhD candidates. Ridhima Singh presented their vision transformer work as first author at the American Geophysical Union annual meeting while still at high school; they are now an undergraduate at the Massachusetts Institute of Technology. Marly Bartkus co-authored two of our papers; I wrote their recommendation letter, and they are now a graduate student at the University of Alberta.",
+          "text": "How much I guide depends on the task. When an assistant apologised for a few labelling mistakes, I said everyone makes them, me included, and showed the right way, because a labelling task has one right answer. I have mentored 8 interns and assistants, from high-school students to PhD candidates. Ridhima Singh presented their vision transformer work as first author at the American Geophysical Union meeting while at high school; they are now an undergraduate at the Massachusetts Institute of Technology. Marly Bartkus co-authored two of our papers; I wrote their recommendation letter, and they are now a graduate student at the University of Alberta.",
           "src": [
             "mentor:labelling-workflow",
             "derived.menteeCount",
@@ -45,7 +46,7 @@
           ]
         },
         {
-          "text": "I have also taught groups. As a PhD candidate I was a teaching assistant many times, including on the University of Edinburgh's undergraduate field course in Cyprus for about 20 students, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro. At the Woodwell Climate Research Center I designed and led a machine learning workshop series for 15 to 20 researchers in 2022 and 2023, and with Arizona State University I co-hosted the Cyber2A Arctic Challenge on detecting permafrost thaw with artificial intelligence (AI), part of a training project on AI in Arctic science funded by the US National Science Foundation.",
+          "text": "I have also taught groups. As a PhD candidate I was a teaching assistant many times, including on the University of Edinburgh's undergraduate field course in Cyprus for about 20 students, and I taught a short course on X-ray micro-computed tomography image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro. At the Woodwell Climate Research Center I designed and led a machine learning workshop series for 15 to 20 researchers in 2022 and 2023, and with Arizona State University I co-hosted the Cyber2A Arctic Challenge on detecting permafrost thaw with artificial intelligence (AI), within a US National Science Foundation training project.",
           "src": [
             "teach:edinburgh-cyprus-2019",
             "teach:iccr-microct-2017",
@@ -55,7 +56,7 @@
           ]
         },
         {
-          "text": "At Imperial I would start each session from a problem, often a real dataset close to the students' interests, and spend class time on their questions more than on slides. Students would use AI tools openly, to support their own reasoning, and record how they used them. I would assess project work with a short oral defence or a log of the decisions the student made, because both show how they reasoned. For a master's class of a hundred, I would use teams of four, oral checks on a sample of each team, a written marking scheme and teaching assistants trained to give hints, not answers.",
+          "text": "At Imperial I would start each session from a problem, often a real dataset close to the students' interests, so that they find out why it is useful and interesting and enjoy the work, and spend class time on their questions more than on slides. AI is the strongest lever my students will have, and I would not teach as if it did not exist: they would use AI tools openly, learn to get the most from them and record how they used them, while the reasoning stays theirs. I would assess project work with a short oral defence or a log of the decisions the student made, because both show how they reasoned. For a master's class of a hundred, I would use teams of four, oral checks on a sample, a written marking scheme and teaching assistants trained to give hints, not answers.",
           "src": [
             "exp:woodwell.b11",
             "exp:woodwell.b12",
@@ -77,7 +78,7 @@
           ]
         },
         {
-          "text": "\\textbf{Undergraduate programmes.} For Geology and Geophysics and for Earth and Planetary Science, I could teach an introduction to remote sensing and to Python for geoscience, and help with field teaching, where my own training as a geologist began.",
+          "text": "\\textbf{Undergraduate programmes.} For Geology and Geophysics and for Earth and Planetary Science, I could teach introductions to remote sensing and to Python for geoscience, and help with field teaching, where my training as a geologist began.",
           "src": [
             "job:teaching",
             "edu:bsc",
