@@ -28,16 +28,15 @@
           ]
         },
         {
-          "text": "I teach this way because this is how I learn. I take a problem apart, reason from first principles and build something that works. Knowing how to learn matters more than solving exercises or memorising facts. It is more important to ask a good question, decide whether an answer can be trusted, and discover one's own way of learning. That differs between students, so I teach each one in a personal way rather than from one script. I do not micromanage. I set a clear end goal, leave the route to the student and step in when they ask, because owning the process is the best place to learn. When someone is stuck, I give a hint or a new angle, but the last step has to be theirs.",
+          "text": "I teach this way because this is how I learn. I explore a problem freely and take it apart, reason from first principles, form my hypotheses about the system and learn through trial and error. Knowing how to learn matters more than solving exercises or memorising facts. It is more important to ask a good question, decide whether an answer can be trusted, and discover one's own way of learning. That differs between students, so I teach each one in a personal way rather than from one script. I do not micromanage, only set a clear end goal, leave the route to the student and step in when they ask, because owning the process is the best place to learn. When someone is stuck, I give a hint or a new angle, but the last step has to be theirs.",
           "src": [
             "exp:woodwell.b11",
             "exp:woodwell.b12"
           ]
         },
         {
-          "text": "How much I guide depends on the task. When an assistant apologised for a few labelling mistakes, I said everyone makes them, myself included, and showed the right way, because a labelling task has one right answer. I have mentored 8 interns and assistants, from high-school students to PhD candidates. Ridhima Singh presented their vision transformer work as first author at the American Geophysical Union meeting while at high school; she is now an undergraduate at the Massachusetts Institute of Technology. Marly Bartkus co-authored two of our papers; I wrote her recommendation letter, and she is now a PhD student at the University of Alberta.",
+          "text": "I have mentored 8 interns and assistants, from high-school students to PhD candidates. Ridhima Singh presented her vision transformer work as first author at the American Geophysical Union meeting while at high school; she is now an undergraduate at the Massachusetts Institute of Technology. Marly Bartkus co-authored two of our papers; I wrote her recommendation letter, and she is now a PhD student at the University of Alberta.",
           "src": [
-            "mentor:labelling-workflow",
             "derived.menteeCount",
             "mentor:vit-rts",
             "pub:singh2022mapping",
