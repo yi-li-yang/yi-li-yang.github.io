@@ -24,7 +24,7 @@ At the Woodwell Climate Research Center I served for a year on the Diversity, Eq
 
 I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute; the circumpolar thaw slump map is free at the US National Science Foundation (NSF) Arctic Data Center; and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, part of an NSF-funded training project on AI in Arctic science, which opened the permafrost thaw problem to participants outside our project.
 
-Permafrost Pathways. My thaw slump maps contribute to Permafrost Pathways, a project of the Woodwell Climate Research Center, the Arctic Initiative at Harvard Kennedy School and the Alaska Institute for Justice that links climate science with policy and environmental justice for people facing permafrost thaw.
+My thaw slump maps contribute to Permafrost Pathways, a project of the Woodwell Climate Research Center, the Arctic Initiative at Harvard Kennedy School and the Alaska Institute for Justice that links climate science with policy and environmental justice for people facing permafrost thaw.
 
 ## What I will do at Imperial
 
