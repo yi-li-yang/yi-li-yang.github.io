@@ -6,17 +6,23 @@
 
 Yili Yang, PhD
 
-Earth science and artificial intelligence (AI) both still underrepresent many groups. Most of what changes that happens in ordinary decisions: how a class is taught, how a post is advertised, who can get the data and who is named on the paper. Those are the decisions I have made so far, and the ones I will make at Imperial.
+Earth science and AI both still underrepresent many groups. Some everyday decisions can change that: how a class is taught, how a post is advertised, who can get the data and who is named on the paper. Those are the decisions I have made so far, and the ones I will make at Imperial.
 
-## What I have done
+## Teaching
 
-Teaching. When I designed the machine learning workshop series at the Woodwell Climate Research Center, the researchers who came had very different backgrounds, so each session built step by step on the one before.
+When I designed the machine learning workshop series at the Woodwell Climate Research Center, the researchers who came had very different experience and scientific backgrounds, so each session built step by step on the one before without assuming existing knowledge.
 
-Mentoring. I have mentored 8 interns and research assistants. I created training materials so that each of them started with the same basics. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.
+## Mentoring
 
-Fair credit. At the Woodwell Climate Research Center I served for a year on the Diversity, Equity, Inclusion and Justice (DEIJ) Committee and helped draft the Center's authorship guideline, which sets out how to share credit fairly when publishing. In my own group, everyone who contributes to a paper is an author, and a student who leads the work is first author: Sandeep Poudel, a PhD candidate intern, is first author of our climate forecasting preprint, and Ridhima Singh was first author of a conference abstract while still at high school.
+I have mentored 8 interns and research assistants, who came from different ethnic and educational backgrounds. I created training materials so that each of them started with the same basics. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.
 
-Open data and tools. I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute; the circumpolar thaw slump map is free at the US National Science Foundation (NSF) Arctic Data Center; and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, part of an NSF-funded training project on AI in Arctic science, which opened the permafrost thaw problem to participants outside our project.
+## Fair credit
+
+At the Woodwell Climate Research Center I served for a year on the Diversity, Equity, Inclusion and Justice (DEIJ) Committee for constructive discussions and communications, and helped draft the Center's authorship guideline, which sets out how to share credit fairly when publishing. In my own group, everyone who contributes to the work gets authorship, and a student who leads the work is first author: Sandeep Poudel, a PhD candidate intern, is first author of our climate forecasting preprint, and Ridhima Singh was first author of a conference abstract while still at high school.
+
+## Open data and tools
+
+I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute; the circumpolar thaw slump map is free at the US National Science Foundation (NSF) Arctic Data Center; and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, part of an NSF-funded training project on AI in Arctic science, which opened the permafrost thaw problem to participants outside our project.
 
 Permafrost Pathways. My thaw slump maps contribute to Permafrost Pathways, a project of the Woodwell Climate Research Center, the Arctic Initiative at Harvard Kennedy School and the Alaska Institute for Justice that links climate science with policy and environmental justice for people facing permafrost thaw.
 
@@ -33,11 +39,11 @@ Page limit: 1 (CI checks the PDF).
 | Section | ¶ | Addresses | Built from |
 |---|---|---|---|
 | §1 | 1 | — | `job:about-the-role`, `job:edi` |
-| What I have done | 1 | — | `exp:woodwell.b11` |
-| What I have done | 2 | — | `derived.menteeCount`, `exp:woodwell.b12`, `mentor:vit-rts`, `mentor:sam-digitisation`, `pub:yang2025collaborative`, `pub:yang2026keeping` |
-| What I have done | 3 | — | `exp:woodwell.b14`, `pub:poudel2026unified`, `pub:singh2022mapping`, `mentor:multi-domain-ts`, `mentor:vit-rts` |
-| What I have done | 4 | — | `pub:yang2025collaborative`, `exp:woodwell.b13`, `init:pdg`, `init:geoai-challenge` |
-| What I have done | 5 | — | `init:permafrost-pathways` |
+| Teaching | 1 | — | `exp:woodwell.b11` |
+| Mentoring | 1 | — | `derived.menteeCount`, `exp:woodwell.b12`, `mentor:vit-rts`, `mentor:sam-digitisation`, `pub:yang2025collaborative`, `pub:yang2026keeping` |
+| Fair credit | 1 | — | `exp:woodwell.b14`, `pub:poudel2026unified`, `pub:singh2022mapping`, `mentor:multi-domain-ts`, `mentor:vit-rts` |
+| Open data and tools | 1 | — | `pub:yang2025collaborative`, `exp:woodwell.b13`, `init:pdg`, `init:geoai-challenge` |
+| Open data and tools | 2 | — | `init:permafrost-pathways` |
 | What I will do at Imperial | 1 | — | `job:ada-lovelace-academy`, `job:edi`, `exp:woodwell.b11`, `exp:woodwell.b12`, `pub:yang2025collaborative` |
 
 `none` marks connective prose that asserts no fact about the applicant; `job:` marks a

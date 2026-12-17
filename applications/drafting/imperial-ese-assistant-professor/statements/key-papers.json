@@ -24,7 +24,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon from frozen ground. Earlier maps covered only parts of the Arctic, because slumps are small and rare: under half a percent of satellite image tiles contain one. Building on my 2023 regional study, I led this work: 172 experiments showed that a simple, low-cost artificial intelligence (AI) model matched far larger ones, and that more labelled examples helped most. We then scanned 41.6 million tiles and released the first open circumpolar map; on held-out regions, 85\\% of the slumps it reports are real.",
+          "text": "When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon from frozen ground. Earlier maps covered only parts of the Arctic, because slumps are small and rare: under half a percent of satellite image tiles contain one. Building on my 2023 regional study, I led this work: 172 experiments showed that a simple, low-cost AI model matched far larger ones, and that more labelled examples helped most. We then scanned 41.6 million satellite image tiles and released the first open circumpolar map; on held-out regions, 85\\% of the slumps it reports are real.",
           "src": [
             "pub:yang2026circumpolarrts",
             "pub:yang2023mappingb",
@@ -45,7 +45,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author, Sandeep Poudel, a PhD candidate intern; I am last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It beat single-problem models for most targets, especially in the data-poor Amazon, where a standard river-flow score rose from 0.32 to 0.69.",
+          "text": "Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author, Sandeep Poudel, a PhD candidate intern; I am the last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It beat single-problem models for most targets, especially in the data-poor Amazon, where a standard river-flow score rose from 0.32 to 0.69.",
           "src": [
             "pub:poudel2026unified",
             "exp:woodwell.o2",
@@ -63,7 +63,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset and led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without one, and its data standards let any group add more. Models can now be trained and compared on the same data, and I would build similar open datasets for other fast-changing landforms.",
+          "text": "Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the collaborative and scalable Arctic Retrogressive Thaw Slumps (ARTS) dataset and led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without one, and its data standards let any group add more. Models can now be trained and compared on the same data, and I would build similar open datasets for other fast-changing landforms.",
           "src": [
             "pub:yang2025collaborative",
             "exp:woodwell.b2",
