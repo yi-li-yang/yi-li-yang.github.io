@@ -112,7 +112,7 @@
           ]
         },
         {
-          "text": "\\textbf{Theme 2. One model across Earth data.} Building on our cross-domain model, I will develop models that train on different kinds of Earth data together: satellite time series, flux towers, river gauges and borehole sensors, with their gaps, different instruments and different scales. The aim is a shared representation in which a model can carry what it learned in one domain to another, and can say when it is extrapolating. This theme also brings me back to my PhD on pore-scale flow, where I used deep learning on time-resolved synchrotron micro-computed tomography: rock imaging is another kind of Earth data that such models could join. Partners would be the Scalable Scientific Machine Learning Lab, the Applied Modelling and Computation Group (AMCG), and the Pore-Scale Modelling and Imaging group. It serves the Climate and Environment and the Energy and Resources themes.",
+          "text": "\\textbf{Theme 2. One model across Earth data.} Building on our cross-domain model, I will develop models that train on different kinds of Earth data together: satellite time series, flux towers, river gauges and borehole sensors, with their gaps, different instruments and different scales. The aim is a shared representation in which a model can carry what it learned in one domain to another, and can say when it is extrapolating. Partners would be the Scalable Scientific Machine Learning Lab and the Applied Modelling and Computation Group (AMCG). It serves the Climate and Environment and the Energy and Resources themes.",
           "src": [
             "pub:poudel2026unified",
             "award:fcs-2025",
@@ -191,7 +191,7 @@
       "heading": "Fit with the department",
       "paragraphs": [
         {
-          "text": "My plan contributes first to the Climate and Environment and the Earth Processes and Geohazards themes, and to Energy and Resources through the cross-domain and pore-scale work. The methods in Themes 1 to 3 are also what students on the Environmental Data Science and Machine Learning (EDSML) programme learn, so their independent research projects could feed into the group.",
+          "text": "My plan contributes first to the Climate and Environment and the Earth Processes and Geohazards themes. The methods in Themes 1 to 3 are also what students on the Environmental Data Science and Machine Learning (EDSML) programme learn, so their independent research projects could feed into the group.",
           "src": [
             "job:about-the-role",
             "job:research-groups",

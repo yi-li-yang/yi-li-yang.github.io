@@ -10,13 +10,13 @@ Yili Yang, PhD
 
 **Yili Yang**, Heidi Rodenhizer, Robb Young, et al. (2026). Circumpolar wall-to-wall detection of retrogressive thaw slumps with scarce labels and extreme class imbalance. *Preprint, arXiv*. doi:10.48550/arXiv.2611.00046
 
-When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon from frozen ground. Earlier maps covered only parts of the Arctic, because slumps are small and rare: under half a percent of satellite image tiles contain one. In this study, which I led, 172 experiments showed that a simple, low-cost artificial intelligence (AI) model matched far larger ones, and that more labelled examples helped most. We then scanned 41.6 million tiles and released the first open circumpolar map; on held-out regions, 85% of the slumps it reports are real.
+When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon from frozen ground. Earlier maps covered only parts of the Arctic, because slumps are small and rare: under half a percent of satellite image tiles contain one. Building on my 2023 regional study, I led this work: 172 experiments showed that a simple, low-cost artificial intelligence (AI) model matched far larger ones, and that more labelled examples helped most. We then scanned 41.6 million tiles and released the first open circumpolar map; on held-out regions, 85% of the slumps it reports are real.
 
-## 2. Mapping thaw slumps with deep neural networks
+## 2. One AI model for rivers, wildfire and carbon
 
-**Yili Yang**, Brendan M Rogers, Greg Fiske, et al. (2023). Mapping retrogressive thaw slumps using deep neural networks. *Remote Sensing of Environment*. doi:10.1016/j.rse.2023.113495
+Sandeep Poudel, Elchin E. Jafarov, Jose L. Safanelli, …, **Yili Yang** (2026). Unified climate AI framework for time series prediction of river discharge, wildfires, and carbon fluxes across multiple ecosystems. *Preprint, Earth and Space Science Open Archive*. doi:10.22541/essoar.15012181/v1
 
-Thaw slumps used to be mapped mostly by hand. In this paper, which I led as first author, I showed that deep neural networks can map them from satellite images across regions. Models trained on 965 slumps from several Arctic regions, using high-resolution images, vegetation indices and elevation, reached an intersection over union of 0.71 on held-out data, and training on several regions helped them work in new ones. The models were light enough to run at large scale, which led to the circumpolar map above.
+Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author, Sandeep Poudel, a PhD candidate intern; I am last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It beat single-problem models for most targets, especially in the data-poor Amazon, where a standard river-flow score rose from 0.32 to 0.69.
 
 ## 3. One shared dataset for thaw slump research
 
@@ -38,8 +38,8 @@ Page limit: 2 (CI checks the PDF).
 
 | Section | ¶ | Addresses | Built from |
 |---|---|---|---|
-| 1. Mapping thaw slumps across circumpolar permafrost (91/100 words) | 1 | — | `pub:yang2026circumpolarrts`, `exp:woodwell.o10`, `exp:woodwell.b13`, `exp:woodwell.b1` |
-| 2. Mapping thaw slumps with deep neural networks (86/100 words) | 1 | — | `pub:yang2023mappingb`, `exp:woodwell.o1`, `exp:woodwell.b1` |
+| 1. Mapping thaw slumps across circumpolar permafrost (95/100 words) | 1 | — | `pub:yang2026circumpolarrts`, `pub:yang2023mappingb`, `exp:woodwell.o10`, `exp:woodwell.b13`, `exp:woodwell.b1` |
+| 2. One AI model for rivers, wildfire and carbon (87/100 words) | 1 | — | `pub:poudel2026unified`, `exp:woodwell.o2`, `award:fcs-2025`, `mentor:multi-domain-ts` |
 | 3. One shared dataset for thaw slump research (93/100 words) | 1 | — | `pub:yang2025collaborative`, `exp:woodwell.b2`, `job:research-groups` |
 | 4. Keeping landscape maps up to date (84/100 words) | 1 | — | `pub:yang2026keeping`, `exp:woodwell.b4`, `mentor:sam-digitisation` |
 
