@@ -1,7 +1,7 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-17T11:12:17.248Z",
+  "generatedAt": "2026-12-17T14:28:10.652Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 21,
@@ -514,8 +514,8 @@
       ],
       "venue": "International Journal of Remote Sensing",
       "year": 2026,
-      "doi": "",
-      "url": "",
+      "doi": "10.1080/01431161.2026.2639127",
+      "url": "https://doi.org/10.1080/01431161.2026.2639127",
       "dataset": false
     },
     {
@@ -627,8 +627,8 @@
       ],
       "venue": "International Journal of Applied Earth Observation and Geoinformation",
       "year": 2026,
-      "doi": "",
-      "url": "",
+      "doi": "10.1016/j.jag.2026.105187",
+      "url": "https://doi.org/10.1016/j.jag.2026.105187",
       "dataset": false
     },
     {

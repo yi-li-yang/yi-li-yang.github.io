@@ -26,7 +26,7 @@ Before this work, each team studying thaw slumps kept its own small set of mappe
 
 ## 4. Keeping landscape maps up to date
 
-**Yili Yang**, Arav Agarwal, Marlena Bartkus, et al. (2026). Keeping pace with a changing planet: An interactive segmentation framework for refining delineations of dynamic Earth features with the Segment Anything Model. *International Journal of Applied Earth Observation and Geoinformation*.
+**Yili Yang**, Arav Agarwal, Marlena Bartkus, et al. (2026). Keeping pace with a changing planet: An interactive segmentation framework for refining delineations of dynamic Earth features with the Segment Anything Model. *International Journal of Applied Earth Observation and Geoinformation*. doi:10.1016/j.jag.2026.105187
 
 Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature becomes a hint for a general-purpose AI image model, the Segment Anything Model, which redraws it on new satellite images; experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method works with any similar model.
 
