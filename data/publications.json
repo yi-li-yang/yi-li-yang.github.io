@@ -1,12 +1,12 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-17T10:14:39.826Z",
+  "generatedAt": "2026-12-17T11:12:17.248Z",
   "counts": {
     "journalPapers": 10,
-    "conferences": 18,
+    "conferences": 21,
     "datasets": 2,
-    "total": 40
+    "total": 43
   },
   "publications": [
     {
@@ -749,6 +749,158 @@
       "year": 2026,
       "doi": "10.22541/essoar.15012181/v1",
       "url": "https://doi.org/10.22541/essoar.15012181/v1",
+      "dataset": false
+    },
+    {
+      "key": "rodenhizer2026circumpolar",
+      "type": "inproceedings",
+      "title": "A circumpolar map of retrogressive thaw slumps: Geospatial patterns and implications",
+      "authors": [
+        {
+          "name": "Heidi Rodenhizer",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Marlena Bartkus",
+          "isOwner": false
+        },
+        {
+          "name": "Robb Young",
+          "isOwner": false
+        },
+        {
+          "name": "Jackie Dean",
+          "isOwner": false
+        },
+        {
+          "name": "Greg Fiske",
+          "isOwner": false
+        },
+        {
+          "name": "Luigi Marini",
+          "isOwner": false
+        },
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Jennifer Watts",
+          "isOwner": false
+        },
+        {
+          "name": "Scott Zolkos",
+          "isOwner": false
+        },
+        {
+          "name": "Anna K Liljedahl",
+          "isOwner": false
+        },
+        {
+          "name": "Susan Natali",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M Rogers",
+          "isOwner": false
+        }
+      ],
+      "venue": "AGU fall meeting abstracts",
+      "year": 2026,
+      "doi": "",
+      "url": "https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2084061",
+      "dataset": false
+    },
+    {
+      "key": "wargowsky2026upscaling",
+      "type": "inproceedings",
+      "title": "Upscaling Arctic-boreal CO₂ and CH₄ fluxes for improved terrestrial carbon budget estimates",
+      "authors": [
+        {
+          "name": "Isabel Wargowsky",
+          "isOwner": false
+        },
+        {
+          "name": "Anna-Maria Virkkala",
+          "isOwner": false
+        },
+        {
+          "name": "Judith Vogt",
+          "isOwner": false
+        },
+        {
+          "name": "McKenzie Kuhn",
+          "isOwner": false
+        },
+        {
+          "name": "Kyle Andreas Arndt",
+          "isOwner": false
+        },
+        {
+          "name": "Jennifer Watts",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M Rogers",
+          "isOwner": false
+        },
+        {
+          "name": "Susan Natali",
+          "isOwner": false
+        }
+      ],
+      "venue": "AGU fall meeting abstracts",
+      "year": 2026,
+      "doi": "",
+      "url": "https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2092275",
+      "dataset": false
+    },
+    {
+      "key": "potter2026integrating",
+      "type": "inproceedings",
+      "title": "Integrating high-resolution WorldView and Landsat imagery via transfer learning",
+      "authors": [
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Jackson Dueweke",
+          "isOwner": false
+        },
+        {
+          "name": "Anna Talucci",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "James Tremper Randerson",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M Rogers",
+          "isOwner": false
+        }
+      ],
+      "venue": "AGU fall meeting abstracts",
+      "year": 2026,
+      "doi": "",
+      "url": "https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2090306",
       "dataset": false
     },
     {
