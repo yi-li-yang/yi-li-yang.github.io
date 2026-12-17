@@ -1,10 +1,10 @@
 // SOURCE — you own this file. Edit freely, by hand or by agent.
-// Application statements (scripts/lib/statements.js), the `teach:` token and CV kinds.
+// Application statements (scripts/lib/statements.js), the `teach:` and `find:` tokens and CV kinds.
 // Run: npm test
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadData } from '../scripts/lib/data.js';
+import { loadData, validateData } from '../scripts/lib/data.js';
 import { makeResolver, teachingLine } from '../scripts/lib/tokens.js';
 import { wordCount, referenceText, statementContext } from '../scripts/lib/statements.js';
 import { cvKind, cvKinds, CV_KINDS } from '../scripts/lib/applications.js';
@@ -31,6 +31,26 @@ test('a teaching entry resolves by id, and only when the data layer holds it', (
   assert.match(r.text, /24 students/);
   const without = makeResolver({ ...data, teaching: { entries: [] } });
   assert.equal(without('teach:field-course'), null);
+});
+
+test('a finding resolves to its text and its paper, and only when the data layer holds it', () => {
+  const pub = data.publications[0];
+  const finding = { id: 'x', pub: pub.key, text: 'Precision 0.9', source: 'abstract' };
+  const r = makeResolver({ ...data, findings: { entries: [finding] } })('find:x');
+  assert.equal(r.kind, 'finding');
+  assert.match(r.text, /Precision 0\.9/);
+  assert.ok(r.text.includes(pub.title));
+  assert.equal(makeResolver({ ...data, findings: { entries: [] } })('find:x'), null);
+});
+
+test('a finding whose paper is not in the .bib fails the build', () => {
+  const bad = { id: 'y', pub: 'nosuchpaper2099', text: 't', source: 's' };
+  assert.throws(() => validateData({ ...data, findings: { entries: [bad] } }), /not in cv\/publications\.bib/);
+});
+
+test('every finding in data/findings.json names a paper in the .bib', () => {
+  const keys = new Set(data.publications.map((p) => p.key));
+  for (const f of data.findings.entries) assert.ok(keys.has(f.pub), f.id);
 });
 
 test('a teaching line leaves out a class size nobody recorded', () => {

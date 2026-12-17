@@ -12,7 +12,8 @@
     "16 Dec 2026, rewritten on Yili's ask: plain words for a non-specialist, each a short story (problem, what we did, why it matters), with Yili's contribution and why it supports this post. References are shortened (first three authors, then et al., with Yili kept) to save space.",
     "Second writing pass 16 Dec 2026, on Yili's ask that the text show no trace of AI generation: the four closing lines no longer share one pattern. Facts unchanged.",
     "Blind-review pass 16 Dec 2026 (Yili's decisions of 18:08): the 2023 Remote Sensing of Environment paper (first author) replaces the unified climate AI preprint (last author), so three of the four are journal papers led by Yili; its facts (965 slumps, intersection over union 0.71, multi-region training) are those of the earlier committed summary of the same paper. Closing sales lines cut; the held-out precision (0.854) added to paper 1 from the preprint's abstract.",
-    "17 Dec 2026, on Yili's note that papers 1 and 2 were one line of work (the 2023 paper was the pilot, the circumpolar preprint its scale-up): Yili chose to swap the 2023 Remote Sensing of Environment paper for the unified climate AI preprint (Poudel et al., Yili last author and PI), whose summary is the one committed in 9a84b4f without its closing line. Paper 1 now credits the 2023 pilot. Yili ruled out the 2022 micro-CT preprint."
+    "17 Dec 2026, on Yili's note that papers 1 and 2 were one line of work (the 2023 paper was the pilot, the circumpolar preprint its scale-up): Yili chose to swap the 2023 Remote Sensing of Environment paper for the unified climate AI preprint (Poudel et al., Yili last author and PI), whose summary is the one committed in 9a84b4f without its closing line. Paper 1 now credits the 2023 pilot. Yili ruled out the 2022 micro-CT preprint.",
+    "17 Dec 2026: each figure from a paper is now cited as a find: token, held once in data/findings.json and checked there against the paper's abstract, so these statements no longer carry the only copy of a number."
   ],
   "title": "Four key papers from the last five years",
   "pageLimit": 2,
@@ -29,7 +30,11 @@
             "pub:yang2023mappingb",
             "exp:woodwell.o10",
             "exp:woodwell.b13",
-            "exp:woodwell.b1"
+            "exp:woodwell.b1",
+            "find:circumpolar-prevalence",
+            "find:circumpolar-experiments",
+            "find:circumpolar-map",
+            "find:circumpolar-heldout"
           ]
         }
       ]
@@ -45,7 +50,9 @@
             "pub:poudel2026unified",
             "exp:woodwell.o2",
             "award:fcs-2025",
-            "mentor:multi-domain-ts"
+            "mentor:multi-domain-ts",
+            "find:unified-domains",
+            "find:unified-amazon"
           ]
         }
       ]
@@ -60,7 +67,8 @@
           "src": [
             "pub:yang2025collaborative",
             "exp:woodwell.b2",
-            "job:research-groups"
+            "job:research-groups",
+            "find:arts-size"
           ]
         }
       ]

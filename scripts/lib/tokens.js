@@ -69,6 +69,7 @@ export function makeResolver(data, { jobText = null } = {}) {
   const projectById = new Map((data.mentorship.projects ?? []).map((p) => [p.id, p]));
   const initiativeById = new Map((data.initiatives.initiatives ?? []).map((i) => [i.id, i]));
   const teachingById = new Map((data.teaching?.entries ?? []).map((t) => [t.id, t]));
+  const findingById = new Map((data.findings?.entries ?? []).map((f) => [f.id, f]));
   const derived = derivedFacts(data);
 
   return function resolveToken(token) {
@@ -127,6 +128,13 @@ export function makeResolver(data, { jobText = null } = {}) {
       case 'teach': {
         const t = teachingById.get(arg);
         return t ? { text: teachingLine(t), kind: 'teaching' } : null;
+      }
+      case 'find': {
+        // A paper's result, held once in data/findings.json.
+        const f = findingById.get(arg);
+        if (!f) return null;
+        const p = pubByKey.get(f.pub);
+        return { text: `${f.text} (${p ? p.title : f.pub})`, kind: 'finding' };
       }
       case 'job': {
         // Naming the company/role you are applying to is not a claim about yourself.

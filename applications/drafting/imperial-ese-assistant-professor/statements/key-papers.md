@@ -38,9 +38,9 @@ Page limit: 2 (CI checks the PDF).
 
 | Section | ¶ | Addresses | Built from |
 |---|---|---|---|
-| 1. Mapping thaw slumps across circumpolar permafrost (95/100 words) | 1 | — | `pub:yang2026circumpolarrts`, `pub:yang2023mappingb`, `exp:woodwell.o10`, `exp:woodwell.b13`, `exp:woodwell.b1` |
-| 2. One AI model for rivers, wildfire and carbon (87/100 words) | 1 | — | `pub:poudel2026unified`, `exp:woodwell.o2`, `award:fcs-2025`, `mentor:multi-domain-ts` |
-| 3. One shared dataset for thaw slump research (93/100 words) | 1 | — | `pub:yang2025collaborative`, `exp:woodwell.b2`, `job:research-groups` |
+| 1. Mapping thaw slumps across circumpolar permafrost (95/100 words) | 1 | — | `pub:yang2026circumpolarrts`, `pub:yang2023mappingb`, `exp:woodwell.o10`, `exp:woodwell.b13`, `exp:woodwell.b1`, `find:circumpolar-prevalence`, `find:circumpolar-experiments`, `find:circumpolar-map`, `find:circumpolar-heldout` |
+| 2. One AI model for rivers, wildfire and carbon (87/100 words) | 1 | — | `pub:poudel2026unified`, `exp:woodwell.o2`, `award:fcs-2025`, `mentor:multi-domain-ts`, `find:unified-domains`, `find:unified-amazon` |
+| 3. One shared dataset for thaw slump research (93/100 words) | 1 | — | `pub:yang2025collaborative`, `exp:woodwell.b2`, `job:research-groups`, `find:arts-size` |
 | 4. Keeping landscape maps up to date (84/100 words) | 1 | — | `pub:yang2026keeping`, `exp:woodwell.b4`, `mentor:sam-digitisation` |
 
 `none` marks connective prose that asserts no fact about the applicant; `job:` marks a

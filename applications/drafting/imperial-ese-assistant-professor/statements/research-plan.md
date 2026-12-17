@@ -63,13 +63,13 @@ Page limit: 3 (CI checks the PDF).
 | Research vision | 1 | — | `tagline:ai-for-science`, `profile.researchScope`, `pub:yang2026circumpolarrts` |
 | Research vision | 2 | — | `pub:yang2026circumpolarrts`, `pub:poudel2026unified`, `pub:virkkala2026data`, `exp:woodwell.b3` |
 | Research vision | 3 | — | `job:about-the-role`, `job:research-groups`, `exp:woodwell.b1` |
-| Where I start from | 1 | — | `exp:woodwell.b1`, `exp:woodwell.b13`, `pub:yang2026circumpolarrts`, `pub:poudel2026unified`, `award:fcs-2025`, `init:pdg`, `init:permafrost-pathways`, `exp:woodwell.b5`, `exp:woodwell.b6`, `exp:woodwell.b7` |
-| Where I start from | 2 | — | `pub:yang2026circumpolarrts`, `pub:poudel2026unified` |
-| Where I start from | 3 | — | `pub:yang2025collaborative`, `exp:woodwell.b2` |
+| Where I start from | 1 | — | `exp:woodwell.b1`, `exp:woodwell.b13`, `pub:yang2026circumpolarrts`, `pub:poudel2026unified`, `award:fcs-2025`, `init:pdg`, `init:permafrost-pathways`, `exp:woodwell.b5`, `exp:woodwell.b6`, `exp:woodwell.b7`, `find:circumpolar-map`, `find:circumpolar-heldout` |
+| Where I start from | 2 | — | `pub:yang2026circumpolarrts`, `pub:poudel2026unified`, `find:circumpolar-experiments`, `find:unified-amazon` |
+| Where I start from | 3 | — | `pub:yang2025collaborative`, `exp:woodwell.b2`, `find:arts-size` |
 | The next three years | 1 | — | `exp:woodwell.b1`, `exp:woodwell.o2`, `job:research-groups` |
 | The next three years | 2 | — | `exp:woodwell.b4`, `exp:woodwell.b5`, `pub:yang2026keeping`, `pub:potter2026burned`, `exp:woodwell.b13`, `mentor:rts-volume-dem`, `job:research-groups` |
 | The next three years | 3 | — | `pub:poudel2026unified`, `award:fcs-2025`, `exp:woodwell.o2`, `exp:woodwell.b10`, `job:research-groups` |
-| The next three years | 4 | — | `pub:yang2026circumpolarrts`, `pub:virkkala2026data`, `exp:woodwell.b8`, `exp:woodwell.b9`, `exp:woodwell.b10`, `job:research-groups` |
+| The next three years | 4 | — | `pub:yang2026circumpolarrts`, `pub:virkkala2026data`, `exp:woodwell.b8`, `exp:woodwell.b9`, `exp:woodwell.b10`, `job:research-groups`, `find:circumpolar-ablation` |
 | The next three years | 5 | — | `exp:woodwell.b1`, `exp:woodwell.b8`, `mentor:rts-volume-dem`, `pub:yang2026circumpolarrts` |
 | The next three years | 6 | — | `derived.menteeCount`, `job:teaching`, `exp:woodwell.b1`, `init:pdg`, `init:permafrost-pathways` |
 | The next three years | 7 | — | `exp:woodwell.b13`, `exp:woodwell.b7`, `pub:poudel2026unified`, `job:research-groups` |
