@@ -1,7 +1,7 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-17T10:10:11.631Z",
+  "generatedAt": "2026-12-17T10:14:39.826Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 18,
@@ -291,7 +291,7 @@
           "isOwner": false
         },
         {
-          "name": "Matt Macender",
+          "name": "Mathew J. Macander",
           "isOwner": false
         },
         {
@@ -323,7 +323,7 @@
           "isOwner": false
         },
         {
-          "name": "Chandi Withrahana",
+          "name": "Chandi Witharana",
           "isOwner": false
         },
         {
