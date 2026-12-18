@@ -84,7 +84,7 @@
           },
           "rarest": {
             "name": "Sect Elder",
-            "percent": 66.1
+            "percent": 66
           },
           "cover": "assets/steam/1468810.webp"
         },
@@ -98,7 +98,7 @@
           },
           "rarest": {
             "name": "Blotting Out the Sky",
-            "percent": 81.2
+            "percent": 81.3
           },
           "cover": "assets/steam/4115450.webp"
         }
@@ -297,8 +297,8 @@
             "total": 320
           },
           "rarest": {
-            "name": "Padishah Efendim",
-            "percent": 2.2
+            "name": "Limited Edition",
+            "percent": 4.2
           },
           "cover": "assets/steam/289070.webp"
         },
@@ -354,7 +354,7 @@
           },
           "rarest": {
             "name": "Not enough space",
-            "percent": 11.5
+            "percent": 11.6
           },
           "cover": "assets/steam/780310.webp"
         },
@@ -424,7 +424,7 @@
           },
           "rarest": {
             "name": "Self-reliant",
-            "percent": 61.1
+            "percent": 61
           },
           "cover": "assets/steam/736190.webp"
         },
@@ -438,7 +438,7 @@
           },
           "rarest": {
             "name": "Peer-Reviewed",
-            "percent": 14.4
+            "percent": 14.3
           },
           "cover": "assets/steam/535930.webp"
         },
@@ -565,7 +565,7 @@
           },
           "rarest": {
             "name": "All Prosthetic Tools",
-            "percent": 31.2
+            "percent": 31.1
           },
           "cover": "assets/steam/814380.webp"
         },
@@ -768,7 +768,7 @@
           },
           "rarest": {
             "name": "Closest Friends",
-            "percent": 15.5
+            "percent": 15.3
           },
           "cover": "assets/steam/448510.webp"
         },
