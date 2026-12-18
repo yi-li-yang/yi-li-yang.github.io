@@ -599,25 +599,83 @@
   }
 }
 
-/* ── Language donut chart ────────────────────── */
+/* ── GitHub activity (Projects) ──────────────── */
+/* js/modules/github-activity.js. The activity is wide and leads on the left; the languages
+   sit small on the right. Each part is drawn only when stats.json has its data. */
 
-.lang-chart {
-  position: relative;
-  margin-top: var(--space-4);
+.gh-activity {
+  margin-top: var(--space-12);
   padding-top: var(--space-6);
   border-top: 1px solid var(--rule);
 }
 
-.lang-chart-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-8);
+.gh-head {
   margin-bottom: var(--space-6);
 }
 
-.lang-chart-label {
+.gh-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.gh-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gh-title a:hover {
+  text-decoration: underline;
+}
+
+.gh-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: var(--space-3);
+}
+
+.gh-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.gh-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+/* Readouts: number in mono over a spaced-capital label, on a hairline, like the Metrics. */
+.gh-readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-4) var(--space-8);
+}
+
+.gh-readout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gh-readout-value {
+  font-family: var(--font-mono);
+  font-size: 25px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-readout-label {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -625,96 +683,206 @@
   color: var(--muted);
 }
 
-/* The repo and commit counts, moved by skills.js into the chart's header row: inline
-   figures rather than cards, so they caption the chart instead of floating beside it. */
-.lang-chart-head .github-stats-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-8);
+a.gh-readout:hover .gh-readout-label {
+  color: var(--ink);
+}
+
+/* The calendar: one square per day, a week per column. The steps mix the lichen accent into
+   the rule colour, the system's lichen ramp for small interface charts, so both themes work. */
+.gh-calendar {
   margin: 0;
 }
 
-.lang-chart-head .stat-card {
-  flex-direction: row;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding: 0;
-  background: none;
-  border: 0;
+.gh-calendar-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
-.lang-chart-head .stat-card:hover {
-  background: none;
-  transform: none;
+.gh-calendar-grid {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
 }
 
-.lang-chart-head .stat-card:hover .stat-label {
-  color: var(--ink);
+.gh-axis {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  fill: var(--muted);
 }
 
-.lang-chart-head .stat-value {
-  font-size: 25px;
+.gh-day {
+  stroke: none;
 }
 
-.lang-chart-head .stat-source {
-  display: none;
+.gh-l0 { fill: var(--rule);  background: var(--rule); }
+.gh-l1 { fill: color-mix(in oklab, var(--lichen) 30%, var(--rule)); background: color-mix(in oklab, var(--lichen) 30%, var(--rule)); }
+.gh-l2 { fill: color-mix(in oklab, var(--lichen) 55%, var(--rule)); background: color-mix(in oklab, var(--lichen) 55%, var(--rule)); }
+.gh-l3 { fill: color-mix(in oklab, var(--lichen) 80%, var(--rule)); background: color-mix(in oklab, var(--lichen) 80%, var(--rule)); }
+.gh-l4 { fill: var(--lichen); background: var(--lichen); }
+
+.gh-day:hover {
+  stroke: var(--ink);
+  stroke-width: 1;
 }
 
-.lang-chart-body {
+.gh-calendar-foot {
   display: flex;
-  align-items: center;
-  gap: var(--space-12);
   flex-wrap: wrap;
-}
-
-.lang-donut {
-  width: 180px;
-  height: 180px;
-  flex-shrink: 0;
-}
-
-.lang-legend {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(130px, 1fr));
-  gap: var(--space-2) var(--space-8);
-  flex: 1;
-  /* Without a cap the columns stretch to the panel width and each percentage drifts
-     hundreds of pixels away from its label. */
-  max-width: 520px;
-}
-
-.lang-item {
-  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-3);
+  font-size: 14px;
+  color: var(--muted);
 }
 
-.lang-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-dot);
-  flex-shrink: 0;
+.gh-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
 }
 
-.lang-name {
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--ink);
-  flex: 1;
+.gh-key > span:first-child { margin-right: var(--space-1); }
+.gh-key > span:last-child  { margin-left: var(--space-1); }
+
+.gh-key-cell {
+  width: 10px;
+  height: 10px;
 }
 
-.lang-pct {
+/* Commits per year beside the last twelve months by kind. */
+.gh-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-12);
+}
+
+.gh-year-list,
+.gh-lang-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gh-year {
+  display: grid;
+  grid-template-columns: 4ch minmax(0, 1fr) 6ch;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 3px 0;
+}
+
+.gh-year-name,
+.gh-year-value,
+.gh-lastyear-value,
+.gh-lang-pct {
   font-family: var(--font-mono);
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-year-name {
   color: var(--muted);
-  min-width: 3.5ch;
+}
+
+.gh-year-value {
+  color: var(--ink);
   text-align: right;
 }
 
-@media (max-width: 600px) {
-  .lang-legend {
-    grid-template-columns: 1fr;
+.gh-year-bar {
+  display: block;
+  height: 8px;
+}
+
+.gh-year-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--share) * 100%);
+  min-width: 1px;
+  background: var(--muted);
+}
+
+.gh-lastyear-list {
+  margin: 0;
+}
+
+.gh-lastyear-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+
+.gh-lastyear-row dt { color: var(--muted); }
+.gh-lastyear-row dd { margin: 0; color: var(--ink); }
+
+/* Languages: small, on the right. */
+.gh-donut {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin-bottom: var(--space-4);
+}
+
+.gh-donut path,
+.gh-lang {
+  transition: opacity var(--transition);
+}
+
+.gh-donut path.is-dim,
+.gh-lang.is-dim {
+  opacity: 0.25;
+}
+
+.gh-lang {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 0;
+  font-size: 14px;
+}
+
+.gh-lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-dot);
+}
+
+.gh-lang-name { color: var(--ink); }
+.gh-lang-pct  { color: var(--muted); text-align: right; }
+
+@media (max-width: 900px) {
+  .gh-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
   }
+  .gh-langs {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    column-gap: var(--space-8);
+    align-items: center;
+  }
+  .gh-langs .gh-label { grid-column: 1 / -1; }
+  .gh-donut { margin-bottom: 0; }
+}
+
+@media (max-width: 600px) {
+  .gh-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-donut path,
+  .gh-lang { transition: none; }
 }
 
 /* ── Hero Pills Panel ────────────────────────── */
@@ -2048,23 +2216,6 @@
   white-space: nowrap;
 }
 
-.skills-github-section {
-  margin-top: var(--space-8);
-}
-
-.github-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, max-content));
-  gap: var(--space-4);
-  margin-bottom: var(--space-8);
-}
-
-/* Empty until skills.js fills it and, normally, moves it into the chart header. Without this
-   its margin would hold 32px open and then vanish, nudging the chart up. */
-.github-stats-grid:empty {
-  margin-bottom: 0;
-}
-
 /* ── Number flip ─────────────────────────────── */
 /* js/modules/flip.js: a number rolls into its value the first time it scrolls into view. Each
    digit (.flip-cell) keeps the hidden final digit for its width and baseline, and the rolling
@@ -2343,7 +2494,7 @@
    index.html carries beside them (js/modules/fallback.js) are what the reader sees. */
 .js #flagships:empty,
 .js #capabilities-skills:empty,
-.js #lang-chart-skills:empty,
+.js #github-activity:empty,
 .js #thoughts-grid:empty,
 .js #publications-grid:empty,
 .js #stats:empty,
@@ -2354,7 +2505,7 @@
 
 .js #flagships:empty           { min-height: 770px; }
 .js #capabilities-skills:empty { min-height: 300px; }
-.js #lang-chart-skills:empty   { min-height: 290px; }
+.js #github-activity:empty     { min-height: 560px; }
 .js #thoughts-grid:empty       { min-height: 650px; }
 .js #publications-grid:empty   { min-height: 640px; }
 .js #stats:empty               { min-height: 240px; }
@@ -2368,7 +2519,6 @@
 @media (max-width: 900px) {
   .js #flagships:empty           { min-height: 770px; }
   .js #capabilities-skills:empty { min-height: 845px; }
-  .js #lang-chart-skills:empty   { min-height: 320px; }
   .js #publications-grid:empty   { min-height: 700px; }
   .js #stats:empty               { min-height: 280px; }
   .js #play-shelf:empty          { min-height: 880px; }
@@ -2377,7 +2527,6 @@
 
 @media (max-width: 600px) {
   .js #flagships:empty           { min-height: 670px; }
-  .js #lang-chart-skills:empty   { min-height: 380px; }
   .js #thoughts-grid:empty       { min-height: 580px; }
   .js #publications-grid:empty   { min-height: 870px; }
   .js #stats:empty               { min-height: 515px; }
@@ -2387,25 +2536,8 @@
 
 @media (max-width: 480px) {
   .js #flagships:empty           { min-height: 730px; }
-  .js #lang-chart-skills:empty   { min-height: 640px; }
   .js #publications-grid:empty   { min-height: 1030px; }
   .js #stats:empty               { min-height: 515px; }
-}
-
-/* ── Language Chart Tooltip ──────────────────── */
-
-.lang-tooltip {
-  position: absolute;
-  background: var(--raised);
-  border: 1px solid var(--rule);
-  border-radius: 0;
-  padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink);
-  pointer-events: none;
-  z-index: 10;
-  white-space: nowrap;
 }
 
 /* ── Responsive ──────────────────────────────── */

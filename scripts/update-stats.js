@@ -9,7 +9,8 @@
  *
  * Optional env vars:
  *   SERPAPI_KEY    — uses SerpAPI for Scholar (reliable in CI)
- *   GH_USER_TOKEN  — enables GraphQL: language breakdown across all repos + all-time commits
+ *   GH_USER_TOKEN  — enables GraphQL: language breakdown across all repos, all-time commits
+ *                    (and per year), stars, and the last year's contribution calendar
  */
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -118,6 +119,7 @@ async function fetchGitHubGraphQL() {
   // Paginate through all owned non-fork repos, collecting language byte sizes
   const langBytes = {};
   let repos = 0;
+  let stars = 0;
   let after = null;
 
   while (true) {
@@ -133,6 +135,7 @@ async function fetchGitHubGraphQL() {
             pageInfo { hasNextPage endCursor }
             nodes {
               isFork
+              stargazerCount
               languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
                 edges { size node { name } }
               }
@@ -148,6 +151,7 @@ async function fetchGitHubGraphQL() {
 
     for (const repo of conn.nodes) {
       if (repo.isFork) continue;
+      stars += repo.stargazerCount ?? 0;
       for (const edge of repo.languages.edges) {
         langBytes[edge.node.name] = (langBytes[edge.node.name] ?? 0) + edge.size;
       }
@@ -186,7 +190,8 @@ async function fetchGitHubGraphQL() {
   const years = yearsRes.data.viewer.contributionsCollection.contributionYears;
 
   let commits = 0;
-  for (const year of years) {
+  const commitsByYear = [];
+  for (const year of [...years].sort((a, b) => a - b)) {
     const from = `${year}-01-01T00:00:00Z`;
     const to   = `${year + 1}-01-01T00:00:00Z`;
     const res  = await gql(
@@ -195,11 +200,60 @@ async function fetchGitHubGraphQL() {
       }`,
       { from, to }
     );
-    commits += res.data.viewer.contributionsCollection.totalCommitContributions;
+    const yearCommits = res.data.viewer.contributionsCollection.totalCommitContributions;
+    commits += yearCommits;
+    commitsByYear.push({ year, commits: yearCommits });
   }
 
-  console.log(`  All-time commits: ${commits}`);
-  return { repos, languages, commits };
+  console.log(`  All-time commits: ${commits}, stars: ${stars}`);
+
+  // The last year, day by day, for the activity calendar. A failure here costs only the
+  // calendar: main() keeps the last good one, and the counts above still land.
+  let activity = null;
+  try {
+    activity = await fetchActivity(gql);
+    console.log(`  Last year: ${activity.calendar.total} contributions`);
+  } catch (e) {
+    console.error('  GitHub activity calendar failed:', e.message);
+  }
+
+  return { repos, languages, commits, commitsByYear, stars, ...(activity ?? {}) };
+}
+
+// The contribution calendar for the last year (GitHub's default window: the 53 weeks to today),
+// stored as the first day plus one count per day, and the year's totals by kind. Counts only:
+// no repository names, so a private repository's work is counted but never named.
+async function fetchActivity(gql) {
+  const res = await gql(
+    `{ viewer { contributionsCollection {
+        totalCommitContributions
+        totalPullRequestContributions
+        totalPullRequestReviewContributions
+        totalIssueContributions
+        totalRepositoriesWithContributedCommits
+        contributionCalendar {
+          totalContributions
+          weeks { contributionDays { date contributionCount } }
+        }
+    } } }`
+  );
+  const c = res.data.viewer.contributionsCollection;
+  const days = c.contributionCalendar.weeks.flatMap(w => w.contributionDays);
+  if (!days.length) throw new Error('empty contribution calendar');
+  return {
+    calendar: {
+      start: days[0].date,
+      total: c.contributionCalendar.totalContributions,
+      days: days.map(d => d.contributionCount)
+    },
+    lastYear: {
+      commits: c.totalCommitContributions,
+      pullRequests: c.totalPullRequestContributions,
+      reviews: c.totalPullRequestReviewContributions,
+      issues: c.totalIssueContributions,
+      repositories: c.totalRepositoriesWithContributedCommits
+    }
+  };
 }
 
 // ── Google Scholar ───────────────────────────────────────
@@ -275,7 +329,12 @@ async function main() {
   const github = {
     repos:     githubGql?.repos     ?? githubRest?.repos     ?? prevGithub.repos,
     commits:   githubGql?.commits   ?? prevGithub.commits,
-    languages: githubGql?.languages ?? githubRest?.languages ?? prevGithub.languages ?? []
+    languages: githubGql?.languages ?? githubRest?.languages ?? prevGithub.languages ?? [],
+    // Each kept from the last good run when this run could not fetch it (invariant 5).
+    commitsByYear: githubGql?.commitsByYear ?? prevGithub.commitsByYear ?? null,
+    stars:         githubGql?.stars         ?? prevGithub.stars         ?? null,
+    calendar:      githubGql?.calendar      ?? prevGithub.calendar      ?? null,
+    lastYear:      githubGql?.lastYear      ?? prevGithub.lastYear      ?? null
   };
 
   // NOTE: this file no longer carries a hand-authored `static` block. The figures no API
