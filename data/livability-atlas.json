@@ -1,13 +1,13 @@
 {
   "_edit": "DERIVED — written by scripts/fetch-atlas.js (npm run ingest:atlas) from the Livability Atlas's live data bundle. Never edit; the next run reverts you.",
-  "source": "https://yi-li-yang.github.io/Livability-Atlas/bundles/london/01eb396a5f73/manifest.json",
-  "version": "01eb396a5f73",
+  "source": "https://yi-li-yang.github.io/Livability-Atlas/bundles/london/7745b5bbbf44/manifest.json",
+  "version": "7745b5bbbf44",
   "region": "London",
   "cells": 16668,
-  "indicators": 76,
+  "indicators": 77,
   "factors": 15,
   "datasets": 53,
   "presets": 4,
-  "stations": 863,
+  "stations": 862,
   "resolution": 9
 }
