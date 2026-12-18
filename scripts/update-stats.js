@@ -9,7 +9,8 @@
  *
  * Optional env vars:
  *   SERPAPI_KEY    — uses SerpAPI for Scholar (reliable in CI)
- *   GH_USER_TOKEN  — enables GraphQL: language breakdown across all repos + all-time commits
+ *   GH_USER_TOKEN  — enables GraphQL: language breakdown across all repos, all-time commits,
+ *                    pull requests and code reviews, and the last year's contribution calendar
  */
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -185,21 +186,57 @@ async function fetchGitHubGraphQL() {
   );
   const years = yearsRes.data.viewer.contributionsCollection.contributionYears;
 
-  let commits = 0;
+  // Commits, pull requests and code reviews, summed over every year (GitHub answers one year
+  // per query).
+  let commits = 0, pullRequests = 0, reviews = 0;
   for (const year of years) {
     const from = `${year}-01-01T00:00:00Z`;
     const to   = `${year + 1}-01-01T00:00:00Z`;
     const res  = await gql(
       `query($from:DateTime!,$to:DateTime!){
-        viewer{contributionsCollection(from:$from,to:$to){totalCommitContributions}}
+        viewer{contributionsCollection(from:$from,to:$to){
+          totalCommitContributions
+          totalPullRequestContributions
+          totalPullRequestReviewContributions
+        }}
       }`,
       { from, to }
     );
-    commits += res.data.viewer.contributionsCollection.totalCommitContributions;
+    const c = res.data.viewer.contributionsCollection;
+    commits += c.totalCommitContributions;
+    pullRequests += c.totalPullRequestContributions;
+    reviews += c.totalPullRequestReviewContributions;
   }
 
-  console.log(`  All-time commits: ${commits}`);
-  return { repos, languages, commits };
+  console.log(`  All time: ${commits} commits, ${pullRequests} pull requests, ${reviews} code reviews`);
+
+  // The last year, day by day, for the activity calendar. A failure here costs only the
+  // calendar: main() keeps the last good one, and the counts above still land.
+  let calendar = null;
+  try {
+    calendar = await fetchCalendar(gql);
+    console.log(`  Last year: ${calendar.total} contributions`);
+  } catch (e) {
+    console.error('  GitHub contribution calendar failed:', e.message);
+  }
+
+  return { repos, languages, commits, pullRequests, reviews, calendar };
+}
+
+// The contribution calendar for the last year (GitHub's default window: the 53 weeks to today),
+// stored as the first day plus one count per day. Counts only: no repository names, so a
+// private repository's work is counted but never named.
+async function fetchCalendar(gql) {
+  const res = await gql(
+    `{ viewer { contributionsCollection { contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount } }
+    } } } }`
+  );
+  const cal = res.data.viewer.contributionsCollection.contributionCalendar;
+  const days = cal.weeks.flatMap(w => w.contributionDays);
+  if (!days.length) throw new Error('empty contribution calendar');
+  return { start: days[0].date, total: cal.totalContributions, days: days.map(d => d.contributionCount) };
 }
 
 // ── Google Scholar ───────────────────────────────────────
@@ -275,7 +312,11 @@ async function main() {
   const github = {
     repos:     githubGql?.repos     ?? githubRest?.repos     ?? prevGithub.repos,
     commits:   githubGql?.commits   ?? prevGithub.commits,
-    languages: githubGql?.languages ?? githubRest?.languages ?? prevGithub.languages ?? []
+    languages: githubGql?.languages ?? githubRest?.languages ?? prevGithub.languages ?? [],
+    // Each kept from the last good run when this run could not fetch it (invariant 5).
+    pullRequests: githubGql?.pullRequests ?? prevGithub.pullRequests ?? null,
+    reviews:      githubGql?.reviews      ?? prevGithub.reviews      ?? null,
+    calendar:     githubGql?.calendar     ?? prevGithub.calendar     ?? null
   };
 
   // NOTE: this file no longer carries a hand-authored `static` block. The figures no API
