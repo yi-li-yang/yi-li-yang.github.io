@@ -1,0 +1,38 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Teaching you have done, one entry per course. Rendered into the biosketch's Teaching",
+    "section and citable from an application as `teach:<id>`. `students` is the class size as",
+    "you remember it; leave it null when unknown and the CV prints no size."
+  ],
+  "entries": [
+    {
+      "id": "woodwell-ml-workshops",
+      "role": "Lead instructor",
+      "course": "Machine learning workshop series (image processing to time-series forecasting)",
+      "institution": "Woodwell Climate Research Center",
+      "level": "Researchers and staff",
+      "students": "15–20",
+      "dates": "2022, 2023"
+    },
+    {
+      "id": "edinburgh-cyprus-2019",
+      "role": "Teaching assistant",
+      "course": "Compulsory two-week undergraduate field course, Cyprus",
+      "institution": "School of GeoSciences, University of Edinburgh",
+      "level": "Undergraduate (Geology BSc; Geology and Physical Geography BSc)",
+      "students": "about 20",
+      "dates": "Apr 2019",
+      "note": "One of many teaching assistant roles during the PhD"
+    },
+    {
+      "id": "iccr-microct-2017",
+      "role": "Instructor",
+      "course": "Short course: Advanced X-ray micro-computed tomography (micro-CT) image processing using Python (scikit-image)",
+      "institution": "International Centre for Carbonate Reservoirs, for Petrobras staff, Rio de Janeiro",
+      "level": "Professional training",
+      "students": null,
+      "dates": "2017"
+    }
+  ]
+}

@@ -76,8 +76,14 @@ Confirm these or add them to the system.
    vanishes on the dark ground.
 10. **The card-row nudge** keeps its 900ms length (200ms is too short to notice), with the
     system's ease-out curve.
-11. **The CV PDFs are not restyled here.** The manual's CV style (Source Serif 4 headings, light
-    lichen rules) is a separate surface and a separate change.
+11. **The CV PDFs use the paper surface of the system.** The one-pager, the full CV and the
+    application statements share `cv/visual-preference/visual-preference.sty` (copied verbatim
+    from the skill) and `vp-brand-fonts.sty`, which loads Albert Sans, Source Serif 4 and IBM
+    Plex Mono from `cv/onepage/fonts/` so CI needs no installed fonts. Ink text, the name and
+    section headings in the serif, the lichen stop after the name and one lichen rule under the
+    header; section rules in the light rule colour, so the accent marks one thing per page. Text
+    is left-aligned. The full CV compiles with XeLaTeX for this. The cover letter template still
+    uses Lato and is a separate change.
 12. **Floating panels settle; they do not snap.** The project popover and the "How it was
     built" drawer take `--settle` (320ms) on a gentler ease-out, `--soft-out`
     (cubic-bezier(0.33, 1, 0.68, 1)), and leave in `--leave` (180ms). The system says 200ms for a

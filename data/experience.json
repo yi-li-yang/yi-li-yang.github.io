@@ -80,60 +80,64 @@
         ]
       },
       "biosketch": {
-        "heading": "AI Scientist -- Geospatial \\& Remote Sensing, Woodwell Climate Research Center, MA, USA (remote)",
-        "dates": "Jan 2022 - ",
+        "heading": "AI Scientist -- Geospatial \\& Remote Sensing, Woodwell Climate Research Center, Falmouth, MA, USA (remote, from London)",
+        "dates": "Jan 2022 - present",
         "bullets": [
           {
             "id": "b1",
-            "text": "Project Lead: the pan-Arctic Retrogressive Thaw Slumps (RTS) mapping initiative, applying state-of-the-art deep learning techniques to satellite imagery for detecting and quantifying permafrost thaw features, directly contributing to climate feedback modelling and carbon cycle research"
+            "text": "Project lead of the pan-Arctic Retrogressive Thaw Slumps (RTS) mapping initiative, which uses deep learning on satellite imagery to detect and measure thaw slumps, landslides caused by thawing permafrost"
           },
           {
             "id": "b2",
-            "text": "Designed and built the ARTS scientific dataset, establishing a benchmark training resource for deep learning applications in environmental monitoring"
+            "text": "Designed and built the Arctic Retrogressive Thaw Slumps (ARTS) dataset, which joins slump outlines from 20 datasets into one standard set for training and testing deep learning models"
           },
           {
             "id": "b13",
-            "text": "Published the first circumpolar retrogressive thaw slump probability map and polygon inventory (NSF Arctic Data Center, doi:10.18739/A26970107), produced by a 41.5-million-tile deep learning inference sweep of 2025 PlanetScope imagery on Google Cloud Platform: 19,068 quality-controlled slump polygons covering 529.7 km$^2$, released as cloud-optimised rasters and open vectors"
+            "text": "Published the first circumpolar retrogressive thaw slump probability map and polygon inventory (Arctic Data Center of the US National Science Foundation (NSF), doi:10.18739/A26970107), produced by running a deep learning model on 41.6 million image tiles of 2025 PlanetScope imagery on Google Cloud Platform: 19,068 quality-controlled slump polygons covering 529.7 km$^2$, released as cloud-optimised rasters and open vectors"
           },
           {
             "id": "b3",
-            "text": "Developed innovative machine learning workflows for multimodal data integration, combining various satellite imagery types and field observations to enhance feature detection accuracy"
+            "text": "Built machine learning workflows that combine several kinds of satellite imagery with field observations to detect landscape features"
           },
           {
             "id": "b4",
-            "text": "Developed A Zero-shot, interactive segmentation workflow for satellite image labelling using the Segment Anything Model (SAM)"
+            "text": "Developed a zero-shot, interactive segmentation workflow for labelling satellite images with the Segment Anything Model (SAM)"
           },
           {
             "id": "b5",
-            "text": "Collaborated with UCONN in using Location Embeddings to improve satellite image segmentation with vision foundation models."
+            "text": "With the University of Connecticut: location embeddings to improve satellite image segmentation with vision foundation models"
           },
           {
             "id": "b6",
-            "text": "Collaborated with ASU in using big geospatial data to produce pan-Arctic statistics."
+            "text": "With Arizona State University (ASU): pan-Arctic statistics from large geospatial datasets"
           },
           {
             "id": "b7",
-            "text": "Collaborated with UIUC in optimising the workflow of the Deep Learning model inference in big geospatial data (Arctic-scale) in GCP."
+            "text": "With the University of Illinois Urbana-Champaign: faster Arctic-scale deep learning inference on Google Cloud Platform"
           },
           {
             "id": "b8",
-            "text": "Collaborated with ASU in modelling abrupt thaw initialisation with remote sensing and deep neural networks."
+            "text": "With ASU: modelling where abrupt thaw starts, from remote sensing and deep neural networks"
           },
           {
             "id": "b9",
-            "text": "Collaborated in two wildfire projects using deep learning for wildfire mapping on satellite imagery and using environmental variables to predict wildfire using machine learning"
+            "text": "Two wildfire projects: deep learning to map burned areas on satellite imagery, and machine learning to predict wildfire from environmental variables"
           },
           {
             "id": "b10",
-            "text": "Collaborated in carbon flux time series imputation using machine learning"
+            "text": "Machine learning to fill gaps in carbon flux time series"
           },
           {
             "id": "b11",
-            "text": "Led the machine learning workshop series for Woodwell researchers in 2022 and 2023, providing training in advanced AI techniques for environmental science applications including image processing and time-series forecasting. Designed progressive curriculum materials and adapted teaching methods for diverse learner backgrounds."
+            "text": "Designed and led the machine learning workshop series for Woodwell researchers in 2022 and 2023, from image processing to time-series forecasting. The sessions built up step by step for researchers with very different backgrounds."
           },
           {
             "id": "b12",
-            "text": "Mentored interns and research assistants, created training materials for interns and research assistants. Mentee Works were presented at the AGU annual conference."
+            "text": "Mentored interns and research assistants and wrote their training materials. Mentees presented their work at the American Geophysical Union (AGU) annual meeting."
+          },
+          {
+            "id": "b14",
+            "text": "Member of the Diversity, Equity, Inclusion and Justice (DEIJ) Committee at Woodwell for one year, and helped draft the Center's authorship guideline on fair credit in publishing"
           }
         ]
       }
@@ -150,14 +154,14 @@
         "height": 405
       },
       "onepage": {
-        "descript": "| Faculty.AI",
+        "descript": "| Faculty.ai",
         "location": [
           "Sep 2021 - Dec 2021 | London, UK"
         ],
         "bullets": [
           {
             "id": "o1",
-            "text": "Technical and commercial training for professional data scientist followed by work placement on a client project"
+            "text": "Technical and commercial training as a data scientist, then a placement on a client project"
           }
         ]
       },
@@ -167,7 +171,7 @@
         "bullets": [
           {
             "id": "b1",
-            "text": "Completed intensive fellowship in Machine Learning and Artificial Intelligence, focusing on developing practical AI solutions for complex data challenges. Include trainings and courses for professional data scientist and an industry placement."
+            "text": "Full-time fellowship in machine learning and artificial intelligence: training courses for professional data scientists and an industry placement on a client project."
           }
         ]
       }
@@ -193,25 +197,25 @@
           },
           {
             "id": "o3",
-            "text": "Synchrotron X-ray $\\mu$-CT multiphase fluid experiments"
+            "text": "Synchrotron X-ray micro-computed tomography (micro-CT) multiphase fluid experiments"
           }
         ]
       },
       "biosketch": {
-        "heading": "PhD Researcher, International Centre for Carbonate Reservoirs, Edinburgh, UK",
+        "heading": "Doctoral researcher on a Petrobras-funded project, International Centre for Carbonate Reservoirs, Edinburgh, UK",
         "dates": "Sep 2017 - Sep 2020",
         "bullets": [
           {
             "id": "b1",
-            "text": "Funded by PetroBras, petrophysics and digital rock experimental study."
+            "text": "Petrophysics and digital rock experiments, funded by Petrobras"
           },
           {
             "id": "b2",
-            "text": "Conducted doctoral research on multiphase fluid flow in porous media, developing novel computational methods for analyzing complex flow dynamics, funded by Petróleo Brasileiro"
+            "text": "Doctoral research on multiphase fluid flow in porous rock: deep learning segmentation of time-resolved X-ray micro-computed tomography (micro-CT) images, and computational methods to measure how fluids move through the pores"
           },
           {
             "id": "b3",
-            "text": "Parcipitated in petrophysical experiments at the Diamond Light Source UK, the Advanced Photon Source Argonne National Laboratory, US and the Swiss Light Source Paul Scherrer Institute, CH"
+            "text": "Took part in petrophysical experiments at the Diamond Light Source UK, the Advanced Photon Source Argonne National Laboratory, US and the Swiss Light Source Paul Scherrer Institute, Switzerland"
           }
         ]
       }

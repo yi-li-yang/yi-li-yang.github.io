@@ -1,12 +1,12 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-07T23:03:57.262Z",
+  "generatedAt": "2026-12-17T14:28:10.652Z",
   "counts": {
     "journalPapers": 10,
-    "conferences": 18,
+    "conferences": 21,
     "datasets": 2,
-    "total": 37
+    "total": 43
   },
   "publications": [
     {
@@ -203,7 +203,7 @@
           "isOwner": false
         }
       ],
-      "venue": "submitted to Global Change Biology",
+      "venue": "Accepted, Global Change Biology",
       "year": null,
       "doi": "10.31223/X5TJ4W",
       "url": "https://doi.org/10.31223/X5TJ4W",
@@ -274,28 +274,32 @@
       "dataset": false
     },
     {
-      "key": "yang2026circumpolarrts",
+      "key": "yang2026future",
       "type": "misc",
-      "title": "Circumpolar-scale detection of retrogressive thaw slumps with deep learning",
+      "title": "On the future of AI for Arctic research: From data gaps to predictive understanding of a rapidly changing Earth system",
       "authors": [
         {
-          "name": "Yili Yang",
-          "isOwner": true
-        },
-        {
-          "name": "Heidi Rodenhizer",
+          "name": "Daryl Yang",
           "isOwner": false
         },
         {
-          "name": "Robb Young",
+          "name": "Wouter Hantson",
           "isOwner": false
         },
         {
-          "name": "Brendan M. Rogers",
+          "name": "Mark Lara",
           "isOwner": false
         },
         {
-          "name": "Marlena Bartkus",
+          "name": "Mathew J. Macander",
+          "isOwner": false
+        },
+        {
+          "name": "Katrina Bennett",
+          "isOwner": false
+        },
+        {
+          "name": "Dan Lu",
           "isOwner": false
         },
         {
@@ -303,35 +307,15 @@
           "isOwner": false
         },
         {
-          "name": "Greg Fiske",
+          "name": "Anna-Maria Virkkala",
           "isOwner": false
         },
         {
-          "name": "Scott Zolkos",
+          "name": "Ingmar Nitze",
           "isOwner": false
         },
         {
-          "name": "Wenwen Li",
-          "isOwner": false
-        },
-        {
-          "name": "Chia-Yu Hsu",
-          "isOwner": false
-        },
-        {
-          "name": "Luigi Marini",
-          "isOwner": false
-        },
-        {
-          "name": "Todd C. Nicholson",
-          "isOwner": false
-        },
-        {
-          "name": "Benjamin C. Maglio",
-          "isOwner": false
-        },
-        {
-          "name": "Jennifer Watts",
+          "name": "Philipe Dias",
           "isOwner": false
         },
         {
@@ -339,11 +323,19 @@
           "isOwner": false
         },
         {
-          "name": "Susan M. Natali",
+          "name": "Chandi Witharana",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Wenwen Li",
           "isOwner": false
         }
       ],
-      "venue": "In preparation for Remote Sensing of Environment",
+      "venue": "In preparation for Nature Reviews Earth & Environment",
       "year": null,
       "doi": "",
       "url": "",
@@ -376,6 +368,66 @@
         }
       ],
       "venue": "Submitted to Current Opinion in Environmental Sustainability",
+      "year": null,
+      "doi": "",
+      "url": "",
+      "dataset": false
+    },
+    {
+      "key": "huang2026grid",
+      "type": "misc",
+      "title": "A grid-based approach to mapping retrogressive thaw slumps at a continental scale",
+      "authors": [
+        {
+          "name": "Lingcao Huang",
+          "isOwner": false
+        },
+        {
+          "name": "Zhuoxuan Xia",
+          "isOwner": false
+        },
+        {
+          "name": "Yi Zhang",
+          "isOwner": false
+        },
+        {
+          "name": "Yufei Chen",
+          "isOwner": false
+        },
+        {
+          "name": "Chunxia Zhou",
+          "isOwner": false
+        },
+        {
+          "name": "Xie Hu",
+          "isOwner": false
+        },
+        {
+          "name": "Lin Liu",
+          "isOwner": false
+        },
+        {
+          "name": "Wei Wu",
+          "isOwner": false
+        },
+        {
+          "name": "Mei-Po Kwan",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Heidi Rodenhizer",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan Rogers",
+          "isOwner": false
+        }
+      ],
+      "venue": "Submitted to International Journal of Applied Earth Observation and Geoinformation",
       "year": null,
       "doi": "",
       "url": "",
@@ -462,8 +514,8 @@
       ],
       "venue": "International Journal of Remote Sensing",
       "year": 2026,
-      "doi": "",
-      "url": "",
+      "doi": "10.1080/01431161.2026.2639127",
+      "url": "https://doi.org/10.1080/01431161.2026.2639127",
       "dataset": false
     },
     {
@@ -575,8 +627,280 @@
       ],
       "venue": "International Journal of Applied Earth Observation and Geoinformation",
       "year": 2026,
+      "doi": "10.1016/j.jag.2026.105187",
+      "url": "https://doi.org/10.1016/j.jag.2026.105187",
+      "dataset": false
+    },
+    {
+      "key": "yang2026circumpolarrts",
+      "type": "misc",
+      "title": "Circumpolar wall-to-wall detection of retrogressive thaw slumps with scarce labels and extreme class imbalance",
+      "authors": [
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Heidi Rodenhizer",
+          "isOwner": false
+        },
+        {
+          "name": "Robb Young",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M. Rogers",
+          "isOwner": false
+        },
+        {
+          "name": "Marlena Bartkus",
+          "isOwner": false
+        },
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Greg Fiske",
+          "isOwner": false
+        },
+        {
+          "name": "Scott Zolkos",
+          "isOwner": false
+        },
+        {
+          "name": "Wenwen Li",
+          "isOwner": false
+        },
+        {
+          "name": "Chia-Yu Hsu",
+          "isOwner": false
+        },
+        {
+          "name": "Luigi Marini",
+          "isOwner": false
+        },
+        {
+          "name": "Todd C. Nicholson",
+          "isOwner": false
+        },
+        {
+          "name": "Benjamin C. Maglio",
+          "isOwner": false
+        },
+        {
+          "name": "Jennifer Watts",
+          "isOwner": false
+        },
+        {
+          "name": "Anna Liljedahl",
+          "isOwner": false
+        },
+        {
+          "name": "Susan M. Natali",
+          "isOwner": false
+        }
+      ],
+      "venue": "Preprint, arXiv",
+      "year": 2026,
+      "doi": "10.48550/arXiv.2611.00046",
+      "url": "https://doi.org/10.48550/arXiv.2611.00046",
+      "dataset": false
+    },
+    {
+      "key": "poudel2026unified",
+      "type": "misc",
+      "title": "Unified climate AI framework for time series prediction of river discharge, wildfires, and carbon fluxes across multiple ecosystems",
+      "authors": [
+        {
+          "name": "Sandeep Poudel",
+          "isOwner": false
+        },
+        {
+          "name": "Elchin E. Jafarov",
+          "isOwner": false
+        },
+        {
+          "name": "Jose L. Safanelli",
+          "isOwner": false
+        },
+        {
+          "name": "Andrea Castanho",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M. Rogers",
+          "isOwner": false
+        },
+        {
+          "name": "Andrew Mullen",
+          "isOwner": false
+        },
+        {
+          "name": "Dominick Dusseau",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        }
+      ],
+      "venue": "Preprint, Earth and Space Science Open Archive",
+      "year": 2026,
+      "doi": "10.22541/essoar.15012181/v1",
+      "url": "https://doi.org/10.22541/essoar.15012181/v1",
+      "dataset": false
+    },
+    {
+      "key": "rodenhizer2026circumpolar",
+      "type": "inproceedings",
+      "title": "A circumpolar map of retrogressive thaw slumps: Geospatial patterns and implications",
+      "authors": [
+        {
+          "name": "Heidi Rodenhizer",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Marlena Bartkus",
+          "isOwner": false
+        },
+        {
+          "name": "Robb Young",
+          "isOwner": false
+        },
+        {
+          "name": "Jackie Dean",
+          "isOwner": false
+        },
+        {
+          "name": "Greg Fiske",
+          "isOwner": false
+        },
+        {
+          "name": "Luigi Marini",
+          "isOwner": false
+        },
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Jennifer Watts",
+          "isOwner": false
+        },
+        {
+          "name": "Scott Zolkos",
+          "isOwner": false
+        },
+        {
+          "name": "Anna K Liljedahl",
+          "isOwner": false
+        },
+        {
+          "name": "Susan Natali",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M Rogers",
+          "isOwner": false
+        }
+      ],
+      "venue": "AGU fall meeting abstracts",
+      "year": 2026,
       "doi": "",
-      "url": "",
+      "url": "https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2084061",
+      "dataset": false
+    },
+    {
+      "key": "wargowsky2026upscaling",
+      "type": "inproceedings",
+      "title": "Upscaling Arctic-boreal CO₂ and CH₄ fluxes for improved terrestrial carbon budget estimates",
+      "authors": [
+        {
+          "name": "Isabel Wargowsky",
+          "isOwner": false
+        },
+        {
+          "name": "Anna-Maria Virkkala",
+          "isOwner": false
+        },
+        {
+          "name": "Judith Vogt",
+          "isOwner": false
+        },
+        {
+          "name": "McKenzie Kuhn",
+          "isOwner": false
+        },
+        {
+          "name": "Kyle Andreas Arndt",
+          "isOwner": false
+        },
+        {
+          "name": "Jennifer Watts",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M Rogers",
+          "isOwner": false
+        },
+        {
+          "name": "Susan Natali",
+          "isOwner": false
+        }
+      ],
+      "venue": "AGU fall meeting abstracts",
+      "year": 2026,
+      "doi": "",
+      "url": "https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2092275",
+      "dataset": false
+    },
+    {
+      "key": "potter2026integrating",
+      "type": "inproceedings",
+      "title": "Integrating high-resolution WorldView and Landsat imagery via transfer learning",
+      "authors": [
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Jackson Dueweke",
+          "isOwner": false
+        },
+        {
+          "name": "Anna Talucci",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "James Tremper Randerson",
+          "isOwner": false
+        },
+        {
+          "name": "Brendan M Rogers",
+          "isOwner": false
+        }
+      ],
+      "venue": "AGU fall meeting abstracts",
+      "year": 2026,
+      "doi": "",
+      "url": "https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2090306",
       "dataset": false
     },
     {
@@ -1784,7 +2108,7 @@
           "isOwner": false
         }
       ],
-      "venue": "Preprint, ESS Open Archive",
+      "venue": "Preprint, Earth and Space Science Open Archive",
       "year": 2022,
       "doi": "10.1002/essoar.10507074.1",
       "url": "https://doi.org/10.1002/essoar.10507074.1",
@@ -1937,7 +2261,7 @@
     {
       "key": "yang2019fluid",
       "type": "inproceedings",
-      "title": "Fluid displacement and trapping during two-phase steady-state flow in complex carbonate imaged by synchrotron x-ray microtomography",
+      "title": "Fluid displacement and trapping during two-phase steady-state flow in complex carbonate imaged by synchrotron X-ray microtomography",
       "authors": [
         {
           "name": "Yili Yang",

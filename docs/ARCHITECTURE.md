@@ -120,5 +120,5 @@ because the repo is public and peer review is confidential; the validator refuse
   section in CLAUDE.md; vanilla only.
 - *LLM invents a polished publication.* → render is pure over a verified `.bib`; tailoring is
   select-and-rephrase with a human-gated diff.
-- *PDF compiles on Overleaf, font-not-found in CI* (Deedy one-pager needs XeLaTeX + Lato/
-  Raleway). → use full-TeXLive action; pin it. The compiler is swappable because render is pure.
+- *PDF compiles on Overleaf, font-not-found in CI* (both CVs need XeLaTeX and the brand
+  fonts). → the fonts are files in the repo (`cv/onepage/fonts/`); use full-TeXLive action; pin it. The compiler is swappable because render is pure.

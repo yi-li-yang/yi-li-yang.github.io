@@ -3,6 +3,13 @@
 Phase D of the SSOT pipeline. A job posting goes in; a tailored one-pager and a cover letter
 come out, both assembled **only** from facts already in the data layer.
 
+## Where the PDFs live
+
+The sources of each application are committed under `applications/`; its PDFs are not, so the
+repository does not grow with every rebuild. `tailor-cv.yml` builds the PDFs and keeps them as a
+run artifact. When an application is submitted, a tag (`submitted/<slug>-YYYYMMDD`) makes CI build
+it once more and attach the PDFs to a GitHub release: that release is the record of what was sent.
+
 ```text
 applications/<status>/<slug>/          status is the DIRECTORY
   job.md         pasted posting, verbatim          (evidence; never edited to match the CV)
@@ -16,9 +23,9 @@ applications/<status>/<slug>/          status is the DIRECTORY
                    cv.tex  letter.tex  letter.txt
                    *.tex partials      .cls + fonts/ (copied in)
                           │
-                  push → tailor-cv.yml → compiles, then COMMITS BACK:
+                  push → tailor-cv.yml → compiles:
                           │
-                 applications/<status>/<slug>/cv.pdf  letter.pdf  letter.txt
+                 run artifact  (a tag submitted/<slug>-YYYYMMDD → a release with the PDFs)
 ```
 
 ## Lifecycle
@@ -35,65 +42,31 @@ No **command** ever takes a status. Everything resolves an application by **slug
 (`scripts/lib/applications.js`), so `npm run tailor -- <slug>` behaves identically wherever the
 application sits.
 
-**CI is the exception, and deliberately so.** A push rebuilds `drafting/` applications, scoped
-to what it actually changed:
+**CI is the exception, and deliberately so.** A push that changes an application, the data
+layer, the templates or the scripts rebuilds every `drafting/` application. `submitted/` and
+`closed/` never rebuild automatically: their record is the release made when they were
+submitted. A manual run (blank slug rebuilds every draft, an explicit slug reaches any
+application in any status) covers anything else.
 
-| What changed in the push | What CI builds |
-|---|---|
-| One drafting application's `job.md` / `manifest.json` / `letter.json` | That application, alone |
-| A shared **source** input — `data/`, `cv/`, `scripts/` | Every drafting application |
-| Derived output — `assets/`, `cv/*/generated/`, `data/publications.json` | Nothing |
-| Anything, for an application in `submitted/` or `closed/` | Nothing — those are frozen |
+## The documents of record are releases
 
-The second row is the single-sourcing working: fix a template and the fix has to reach the
-tailored CVs, or they quietly keep rendering the old way forever.
+CI builds the PDFs; nothing commits them. A push gives a run artifact for review. When you
+submit, tag the commit you built from:
 
-The third row is what stops that becoming a treadmill. CI commits its own output back into the
-repo, so counting those files as inputs would make every bot commit trigger another full
-rebuild on the next push — one whose only effect is a fresh date stamp on every PDF. Their real
-sources (`cv/publications.bib`, the templates) are still watched, so nothing is missed.
-
-The fourth row is the one that matters most: promoting an application **freezes its documents**,
-which is the point of promoting it. The committed PDF stops moving the moment it becomes the
-record of something you sent.
-
-To rebuild on purpose, run the workflow manually — blank slug rebuilds every draft, an explicit
-slug reaches any application in any status.
-
-## The documents live with the application
-
-CI compiles the PDFs and **commits them back into the application's own folder**:
-
-```text
-applications/drafting/goldman-sachs-applied-ai-researcher/
-  job.md  manifest.json  letter.json     ← SOURCE, yours
-  cv.pdf  letter.pdf  letter.txt         ← DERIVED, written by CI
+```bash
+git tag submitted/<slug>-$(date +%Y%m%d) && git push origin --tags
 ```
 
-So one folder is the complete record of one job: what was asked for, what you selected from your
-data in response, and the exact documents that went out.
+CI builds that application from that commit and attaches the PDFs to a release named after the
+tag. Upload those files to the employer, so the release and what they received are the same
+bytes. Then `npm run app:status -- <slug> submitted` moves the folder.
 
-It also means the documents **move with the application**. `npm run app:status -- <slug> submitted`
-is a `git mv` of the whole directory, so the PDFs travel with the posting and the manifest as one
-unit. Nothing has to be re-associated afterwards, and nothing can be left behind in the old status.
-
-The CV carries a `Last Updated` stamp in its top-right corner. Because a rebuild picks up whatever
-the data layer says at that moment, that stamp is what tells two builds of the same application
-apart — CI asserts it is present on every compile.
-
-This matters because a rebuild is **not** reproducible. Regenerate a year-old application and you
-get a similar but different document — the citation counts in `data/stats.json` have moved
-underneath it. The committed PDF is the only thing that records what an employer actually
-received. CI artifacts would have expired after 90 days.
-
-The trade-off accepted here is repo size: roughly 80 KB per application per rebuild, in git
-history forever. At a few dozen applications that is negligible; it is worth knowing anyway.
-
-**Do not hand-edit `cv.pdf`, `letter.pdf` or `letter.txt`** — they are derived, and the next CI
-run overwrites them. Change the manifest and let it rebuild.
+A rebuild is **not** reproducible — the citation counts in `data/stats.json` move underneath it,
+and the CV's `Last Updated` stamp changes — which is why the release, not a later rebuild, is the
+record. Releases do not expire; run artifacts do.
 
 The intermediate LaTeX in `build/` stays out of git — it is a compile context, reproducible from
-the manifest at any time. Only the inputs and the finished documents are committed.
+the manifest at any time.
 
 ---
 
@@ -127,6 +100,8 @@ So the design removes the opportunity rather than relying on vigilance:
 | `talk:<entryId>` | `data/talks.json` — e.g. `talk:esri-uc` (all its years, roles and invited flags) |
 | `mentor:<projectId>` | `data/mentorship.json` — a project and the people mentored on it |
 | `init:<id>` | `data/initiatives.json` |
+| `teach:<id>` | `data/teaching.json` — a course taught, with role, level, class size and dates (optional file; absent means no teaching entries) |
+| `find:<id>` | `data/findings.json`: a result of one paper in `cv/publications.bib` (a precision, an experiment count), with where it was read. A statement cites the figure instead of holding the only copy |
 | `profile.<key>` | `data/profile.json` — e.g. `profile.location` |
 | `stats.<dotted.path>` | `data/stats.json` — machine-written ingest figures |
 | `service.<key>` | `data/service.json` — NSF proposal reviews and proposals written: numbers no list stands behind |
@@ -199,6 +174,51 @@ There is no `sender` block. `scripts/tailor.js` builds the sender (name, email, 
 Renders to a LaTeX PDF **and** a plain-text twin. The `.txt` carries no provenance banner
 because it gets pasted into application forms verbatim.
 
+## The full academic CV: `"cv": "biosketch"`
+
+A faculty post asks for a full CV, not a one-pager. Set `"cv": "biosketch"` in the manifest and
+the application sends the canonical biosketch, rendered from the data on that commit and **never
+tailored**: no selection fields are read, and the tailoring lives in the statements instead.
+`tailor` copies `BIOSKETCH.tex`, `resume.cls` and the biosketch partials into
+`build/<slug>/biosketch/`, and CI compiles them with XeLaTeX + bibtex exactly as `build-cv.yml`
+compiles the site's copy. The default, `"cv": "onepage"`, is the tailored one-pager above.
+
+A faculty CV also lists teaching with dates, level and class size. That comes from
+`data/teaching.json`, which the biosketch prints as a Teaching section when it has entries:
+
+```jsonc
+{ "entries": [
+  { "id": "field-course", "role": "Demonstrator", "course": "...", "institution": "...",
+    "level": "Undergraduate", "students": 24, "dates": "Apr 2019" } ] }
+```
+
+## `statements/*.json`
+
+Academic applications ask for documents a cover letter cannot be: a research plan, a teaching
+statement, an equality, diversity and inclusion statement, key-paper summaries. Each one is a
+file in the application's `statements/` folder, checked like a letter and rendered once:
+
+```jsonc
+{
+  "title": "Research plan: the next 3 and 10 years",
+  "pageLimit": 3,                       // asserted from the compile log in CI
+  "sections": [
+    { "heading": "Vision",              // optional
+      "pub": "yang2023mappingb",         // optional: prints the full reference above the text
+      "maxWords": 100,                   // optional: verify fails past it
+      "paragraphs": [ { "src": ["exp:woodwell.b1"], "text": "...", "criterion": "optional note" } ] }
+  ]
+}
+```
+
+`tailor` writes `build/<slug>/<name>.tex` (XeLaTeX, Yili's visual system, A4) and a reviewer's copy
+`statements/<name>.md` beside the JSON, with a table of which source each paragraph was built
+from. CI builds `<name>.pdf` with the rest of the documents.
+
+A fact the record lacks is never typed into a statement to make it build. Put it in a
+`to-add.md` beside the manifest with its source, and let the owner add it to the data layer;
+until then verify stays red on the unresolved token.
+
 ## What rephrasing means
 
 Compress and reweight: drop detail, reorder for the audience, adopt the posting's vocabulary
@@ -243,23 +263,10 @@ npm run verify:app -- <slug>            # the report on its own, without renderi
 npm run verify:app -- <slug> --strict   # warnings become failures — what CI runs
 ```
 
-To get the PDF of record: commit and push. CI compiles it and commits it back into the application
-folder. For a layout check without that round trip, `npm run pdf -- <slug>` compiles the same
-`.tex` locally with Tectonic — but only into the gitignored `build/<slug>/`, never beside the
-manifest. A preview and the document an employer received must never be confusable.
-
-You do not have to watch for it. `npm run hooks` (once per clone) installs a `pre-push` hook
-that starts a background watcher; when CI finishes, it fast-forwards your branch and the PDFs
-appear on their own. It only ever fast-forwards, and only when the working tree is clean.
-
-```bash
-npm run pdfs        # foreground: prints each run's status, pulls when they finish
-tail -f .git/pdf-watch.log   # what the background watcher from the last push is doing
-gh run list --commit "$(git rev-parse HEAD)"   # raw, no waiting
-```
-
-`npm run pdfs` is also the answer when the hook was skipped (`git push --no-verify`) or when
-you pushed from a client that bypasses hooks.
+To get the PDFs, push and download the run's artifact; for
+the PDF of record, tag the submission (see above). For a layout check without that round trip,
+`npm run pdf -- <slug>` compiles the same `.tex` locally with Tectonic, only into the gitignored
+`build/<slug>/`.
 
 Verification is folded into `tailor`, so the firewall cannot be skipped by forgetting a step —
 only by choosing to (`--skip-verify`, which CI uses because it runs the strict check itself).
@@ -272,4 +279,8 @@ only by choosing to (`--skip-verify`, which CI uses because it runs the strict c
 - Never write to `data/**` or `cv/publications.bib` to make a claim true. A missing fact is
   reported to the owner, who decides whether to add it.
 - Tailoring never runs unattended: the human accepts per item before a PDF exists.
-- The biosketch is never tailored. It is the complete academic record, not a pitch.
+- The biosketch is never re-selected or reworded. It is the complete academic record, not a
+  pitch. The website CV is the general version; an application may add details to its own
+  copy only through `manifest.cvExtras` (names in `CV_EXTRAS`, `scripts/lib/applications.js`),
+  such as `"mentee-details"` for each mentee's role and where they went next. The facts stay
+  in `data/**` once; an extra only switches on printing them.
