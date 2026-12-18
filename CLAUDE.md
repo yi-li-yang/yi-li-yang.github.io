@@ -33,7 +33,7 @@ The real, implemented site is **vanilla**:
   template, run `npm run build` (or `npm run site`) before you preview,
 - `css/visual-preference/{fonts,tokens}.css` (Yili's visual system, copied
   at a stated version — never edit) + `css/variables.css` + `base.css` + `components.css`,
-- ES modules: `js/main.js` → `js/modules/{nav,links,contact,stats,flagships,thoughts,skills,tools,publications,play}.js`,
+- ES modules: `js/main.js` → `js/modules/{nav,links,contact,stats,flagships,thoughts,github-activity,skills,tools,publications,play}.js`,
   plus `card-row.js`, the sideways card row that `flagships`, `thoughts` and `publications` share,
   `flip.js`, which flips every number in the first time it scrolls into view,
   and `motion.js` with `motion-timeline.js`, which move each Featured image through a stack of
