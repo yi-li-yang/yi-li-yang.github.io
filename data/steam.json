@@ -173,7 +173,7 @@
           },
           "rarest": {
             "name": "Bug Squisher",
-            "percent": 18.9
+            "percent": 19
           },
           "cover": "assets/steam/788100.webp"
         },
@@ -297,8 +297,8 @@
             "total": 320
           },
           "rarest": {
-            "name": "Limited Edition",
-            "percent": 4.2
+            "name": "Padishah Efendim",
+            "percent": 2.2
           },
           "cover": "assets/steam/289070.webp"
         },
@@ -438,7 +438,7 @@
           },
           "rarest": {
             "name": "Peer-Reviewed",
-            "percent": 14.3
+            "percent": 14.4
           },
           "cover": "assets/steam/535930.webp"
         },
@@ -565,7 +565,7 @@
           },
           "rarest": {
             "name": "All Prosthetic Tools",
-            "percent": 31.1
+            "percent": 31.2
           },
           "cover": "assets/steam/814380.webp"
         },
@@ -768,7 +768,7 @@
           },
           "rarest": {
             "name": "Closest Friends",
-            "percent": 15.3
+            "percent": 15.4
           },
           "cover": "assets/steam/448510.webp"
         },
