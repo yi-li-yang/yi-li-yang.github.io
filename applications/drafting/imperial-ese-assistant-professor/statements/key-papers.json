@@ -13,7 +13,8 @@
     "Second writing pass 16 Dec 2026, on Yili's ask that the text show no trace of AI generation: the four closing lines no longer share one pattern. Facts unchanged.",
     "Blind-review pass 16 Dec 2026 (Yili's decisions of 18:08): the 2023 Remote Sensing of Environment paper (first author) replaces the unified climate AI preprint (last author), so three of the four are journal papers led by Yili; its facts (965 slumps, intersection over union 0.71, multi-region training) are those of the earlier committed summary of the same paper. Closing sales lines cut; the held-out precision (0.854) added to paper 1 from the preprint's abstract.",
     "17 Dec 2026, on Yili's note that papers 1 and 2 were one line of work (the 2023 paper was the pilot, the circumpolar preprint its scale-up): Yili chose to swap the 2023 Remote Sensing of Environment paper for the unified climate AI preprint (Poudel et al., Yili last author and PI), whose summary is the one committed in 9a84b4f without its closing line. Paper 1 now credits the 2023 pilot. Yili ruled out the 2022 micro-CT preprint.",
-    "17 Dec 2026: each figure from a paper is now cited as a find: token, held once in data/findings.json and checked there against the paper's abstract, so these statements no longer carry the only copy of a number."
+    "17 Dec 2026: each figure from a paper is now cited as a find: token, held once in data/findings.json and checked there against the paper's abstract, so these statements no longer carry the only copy of a number.",
+    "Fourth pass 21 Dec 2026, on Yili's ask to fine-tune with the updated write-like-myself skill (yi-li-yang/skills #29, 20 Dec): sentence shape only, read blind by a second agent first. Colons and semicolons that stood for 'because', 'so' or 'and' became joined sentences, inverted or clipped sentences were put in plain order, vague pronouns were named, 'does not add up' (reads as 'makes no sense') became 'does not come together', and AI is spelled out at first use. Facts, figures, sources and structure unchanged."
   ],
   "title": "Four key papers from the last five years",
   "pageLimit": 2,
@@ -24,7 +25,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "When permafrost thaws, hillsides can collapse into retrogressive thaw slumps, releasing carbon from frozen ground. Earlier maps covered only parts of the Arctic, because slumps are small and rare: under half a percent of satellite image tiles contain one. Building on my 2023 regional study, I led this work: 172 experiments showed that a simple, low-cost AI model matched far larger ones, and that more labelled examples helped most. We then scanned 41.6 million satellite image tiles and released the first open circumpolar map; on held-out regions, 85\\% of the slumps it reports are real.",
+          "text": "When permafrost thaws, hillsides can collapse and form retrogressive thaw slumps, which release carbon from the frozen ground. Earlier maps covered only parts of the Arctic, because slumps are small and rare: under half a percent of satellite image tiles contain one. I led this work, which built on my 2023 regional study. In 172 experiments, a simple, low-cost artificial intelligence (AI) model matched far larger ones, and more labelled examples helped most. We then scanned 41.6 million satellite image tiles and released the first open circumpolar map. On held-out regions, 85\\% of the slumps it reports are real.",
           "src": [
             "pub:yang2026circumpolarrts",
             "pub:yang2023mappingb",
@@ -45,7 +46,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant and mentored the first author, Sandeep Poudel, a PhD candidate intern; I am the last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It beat single-problem models for most targets, especially in the data-poor Amazon, where a standard river-flow score rose from 0.32 to 0.69.",
+          "text": "Environmental models are usually built one problem at a time and struggle where measurements are scarce. I led this project as Principal Investigator of its Funding for Climate Solutions grant, mentored the first author, Sandeep Poudel, a PhD candidate who was my intern, and am the last author. We trained one AI model on Arctic carbon exchange, North American rangelands, and river flow and fire in the Amazon. It outperformed single-problem models for most targets, especially in the data-poor Amazon, where the median Kling-Gupta efficiency for river flow rose from 0.32 to 0.69.",
           "src": [
             "pub:poudel2026unified",
             "exp:woodwell.o2",
@@ -63,7 +64,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the collaborative and scalable Arctic Retrogressive Thaw Slumps (ARTS) dataset and led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without one, and its data standards let any group add more. Models can now be trained and compared on the same data, and I would build similar open datasets for other fast-changing landforms.",
+          "text": "Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset to be collaborative and scalable, and I led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without a slump, and its data standards let any group add more. Models can now be trained and compared on the same data. I would build similar open datasets for other fast-changing landforms.",
           "src": [
             "pub:yang2025collaborative",
             "exp:woodwell.b2",
@@ -79,7 +80,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature becomes a hint for a general-purpose AI image model, the Segment Anything Model, which redraws it on new satellite images; experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method works with any similar model.",
+          "text": "Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature is used as a prompt for the Segment Anything Model, a general-purpose AI image model, which redraws the feature on new satellite images. Experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method works with any similar model.",
           "src": [
             "pub:yang2026keeping",
             "exp:woodwell.b4",
