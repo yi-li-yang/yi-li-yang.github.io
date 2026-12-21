@@ -30,12 +30,12 @@
           {
             "id": "o1",
             "label": "Project Lead",
-            "text": "Thaw slumps detection using deep learning and remote sensing"
+            "text": "Detecting thaw slumps with deep learning and remote sensing"
           },
           {
             "id": "o10",
             "label": "Project Lead",
-            "text": "Circumpolar thaw slump probability map, released open at the Arctic Data Center"
+            "text": "Circumpolar thaw slump probability map, openly available at the Arctic Data Center"
           },
           {
             "id": "o2",
@@ -45,37 +45,37 @@
           {
             "id": "o3",
             "label": "Collaboration",
-            "text": "Computer vision wild fire detection"
+            "text": "Burned-area mapping with computer vision"
           },
           {
             "id": "o4",
             "label": "Collaboration",
-            "text": "Machine learning wild fire prediction"
+            "text": "Wildfire prediction with machine learning"
           },
           {
             "id": "o5",
             "label": "Collaboration",
-            "text": "Carbon Flux time-series data imputation"
+            "text": "Gap-filling of carbon flux time series"
           },
           {
             "id": "o6",
             "label": "Collaboration",
-            "text": "Prediction of thaw slump initialisation"
+            "text": "Predicting thaw slump initiation"
           },
           {
             "id": "o7",
             "label": "Collaboration",
-            "text": "Satellite image segmentation with Location Embedding"
+            "text": "Satellite image segmentation with location embeddings"
           },
           {
             "id": "o8",
             "label": "Collaboration",
-            "text": "Permafrost thaw and Carbon Emission"
+            "text": "Permafrost thaw and carbon emissions"
           },
           {
             "id": "o9",
-            "label": "Workshops",
-            "text": "Annual Workshop for Machine Learning"
+            "label": "Teaching",
+            "text": "Machine learning workshop series for researchers"
           }
         ]
       },
@@ -85,7 +85,7 @@
         "bullets": [
           {
             "id": "b1",
-            "text": "Project lead of the pan-Arctic Retrogressive Thaw Slumps (RTS) mapping initiative, which uses deep learning on satellite imagery to detect and measure thaw slumps, landslides caused by thawing permafrost"
+            "text": "Lead of the pan-Arctic retrogressive thaw slump (RTS) mapping project, which uses deep learning on satellite imagery to detect and measure thaw slumps (landslides caused by thawing permafrost)"
           },
           {
             "id": "b2",
@@ -93,7 +93,7 @@
           },
           {
             "id": "b13",
-            "text": "Published the first circumpolar retrogressive thaw slump probability map and polygon inventory (Arctic Data Center of the US National Science Foundation (NSF), doi:10.18739/A26970107), produced by running a deep learning model on 41.6 million image tiles of 2025 PlanetScope imagery on Google Cloud Platform: 19,068 quality-controlled slump polygons covering 529.7 km$^2$, released as cloud-optimised rasters and open vectors"
+            "text": "Published the first circumpolar retrogressive thaw slump probability map and polygon inventory (Arctic Data Center of the US National Science Foundation, doi:10.18739/A26970107), produced by running a deep learning model on 41.6 million image tiles of 2025 PlanetScope imagery on Google Cloud Platform. It holds 19,068 quality-controlled slump polygons covering 529.7 km$^2$, and the data are released as cloud-optimised rasters and open vectors"
           },
           {
             "id": "b3",
@@ -105,35 +105,35 @@
           },
           {
             "id": "b5",
-            "text": "With the University of Connecticut: location embeddings to improve satellite image segmentation with vision foundation models"
+            "text": "Worked with the University of Connecticut on location embeddings to improve satellite image segmentation with vision foundation models"
           },
           {
             "id": "b6",
-            "text": "With Arizona State University (ASU): pan-Arctic statistics from large geospatial datasets"
+            "text": "Worked with Arizona State University (ASU) on pan-Arctic statistics from large geospatial datasets"
           },
           {
             "id": "b7",
-            "text": "With the University of Illinois Urbana-Champaign: faster Arctic-scale deep learning inference on Google Cloud Platform"
+            "text": "Worked with the University of Illinois Urbana-Champaign on faster Arctic-scale deep learning inference on Google Cloud Platform"
           },
           {
             "id": "b8",
-            "text": "With ASU: modelling where abrupt thaw starts, from remote sensing and deep neural networks"
+            "text": "Worked with ASU on predicting abrupt thaw initiation from remote sensing with deep neural networks"
           },
           {
             "id": "b9",
-            "text": "Two wildfire projects: deep learning to map burned areas on satellite imagery, and machine learning to predict wildfire from environmental variables"
+            "text": "Worked on two wildfire projects, one using deep learning to map burned areas on satellite imagery and one using machine learning to predict wildfire from environmental variables"
           },
           {
             "id": "b10",
-            "text": "Machine learning to fill gaps in carbon flux time series"
+            "text": "Used machine learning to fill gaps in carbon flux time series"
           },
           {
             "id": "b11",
-            "text": "Designed and led the machine learning workshop series for Woodwell researchers in 2022 and 2023, from image processing to time-series forecasting. The sessions built up step by step for researchers with very different backgrounds."
+            "text": "Designed and led the machine learning workshop series for Woodwell researchers in 2022 and 2023, covering everything from image processing to time-series forecasting, with each session building on the last for participants with very different backgrounds."
           },
           {
             "id": "b12",
-            "text": "Mentored interns and research assistants and wrote their training materials. Mentees presented their work at the American Geophysical Union (AGU) annual meeting."
+            "text": "Mentored interns and research assistants and wrote their training materials. Mentees presented their work at the American Geophysical Union Fall Meeting."
           },
           {
             "id": "b14",
@@ -171,7 +171,7 @@
         "bullets": [
           {
             "id": "b1",
-            "text": "Full-time fellowship in machine learning and artificial intelligence: training courses for professional data scientists and an industry placement on a client project."
+            "text": "Full-time fellowship in machine learning and artificial intelligence, with professional data science training and an industry placement on a client project."
           }
         ]
       }
@@ -189,7 +189,7 @@
         "bullets": [
           {
             "id": "o1",
-            "text": "Petrophysical calculation and simulation algorithm development"
+            "text": "Algorithms for petrophysical calculation and simulation"
           },
           {
             "id": "o2",
@@ -197,7 +197,7 @@
           },
           {
             "id": "o3",
-            "text": "Synchrotron X-ray micro-computed tomography (micro-CT) multiphase fluid experiments"
+            "text": "Multiphase flow experiments with synchrotron X-ray micro-computed tomography (micro-CT)"
           }
         ]
       },
@@ -207,15 +207,15 @@
         "bullets": [
           {
             "id": "b1",
-            "text": "Petrophysics and digital rock experiments, funded by Petrobras"
+            "text": "Petrophysics and digital rock experiments"
           },
           {
             "id": "b2",
-            "text": "Doctoral research on multiphase fluid flow in porous rock: deep learning segmentation of time-resolved X-ray micro-computed tomography (micro-CT) images, and computational methods to measure how fluids move through the pores"
+            "text": "Doctoral research on multiphase fluid flow in porous rock, using deep learning to segment time-resolved X-ray micro-computed tomography (micro-CT) images and computational methods to measure how fluids move through the pores"
           },
           {
             "id": "b3",
-            "text": "Took part in petrophysical experiments at the Diamond Light Source UK, the Advanced Photon Source Argonne National Laboratory, US and the Swiss Light Source Paul Scherrer Institute, Switzerland"
+            "text": "Took part in petrophysical experiments at Diamond Light Source (UK), the Advanced Photon Source at Argonne National Laboratory (US) and the Swiss Light Source at the Paul Scherrer Institute (Switzerland)"
           }
         ]
       }

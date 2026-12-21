@@ -42,7 +42,7 @@
     },
     {
       "id": "sam-digitisation",
-      "title": "Improving geospatial digitisation automatically with the Segment Anything Model",
+      "title": "Automating geospatial digitisation with the Segment Anything Model",
       "mentees": [
         { "name": "Arav Agarwal", "year": 2025 },
         { "name": "Milagros Becerra", "year": 2025 }

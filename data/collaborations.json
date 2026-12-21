@@ -24,8 +24,8 @@
   "industry": [
     {
       "id": "petrobras-edinburgh",
-      "partners": "PetroBras $\\times$ U of Edinburgh",
-      "text": "Understanding how oil and water flow in rocks",
+      "partners": "Petrobras $\\times$ University of Edinburgh",
+      "text": "Multiphase flow in porous rock",
       "logo": {
         "name": "Petrobras",
         "url": "https://www.petrobras.com.br",
@@ -37,7 +37,7 @@
     {
       "id": "google-woodwell",
       "partners": "Google $\\times$ Woodwell",
-      "text": "Understanding Permafrosts, AlphaEarth and Satellite Embedding",
+      "text": "Permafrost and AlphaEarth satellite embeddings",
       "role": "participant",
       "logo": {
         "name": "Google",
@@ -50,7 +50,7 @@
     {
       "id": "esri-woodwell",
       "partners": "Esri $\\times$ Woodwell",
-      "text": "Understanding Permafrosts and Indigenous Communities",
+      "text": "Permafrost and Indigenous communities",
       "role": "participant",
       "logo": {
         "name": "Esri",
@@ -63,7 +63,7 @@
     {
       "id": "microsoft-woodwell",
       "partners": "Microsoft $\\times$ Woodwell",
-      "text": "Planetary Computer, permafrost data \\& compute (early stage)",
+      "text": "Permafrost data and computing on Planetary Computer (early stage)",
       "role": "facilitator",
       "stage": "early"
     }
