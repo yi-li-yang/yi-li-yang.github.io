@@ -1,0 +1,197 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Faculty application. Imperial asks for a FULL CV, so the CV of record is the canonical",
+    "biosketch, rendered from the data on this commit (\"cv\" lists it first, so it",
+    "builds as cv.pdf). The one-pager is no longer built for this application: the advert",
+    "does not ask for one, a blind review read it as an industry résumé, and Yili agreed on",
+    "16 Dec 2026 to send the full CV only. Its overrides below are kept, unused, in case a",
+    "later application wants them.",
+    "",
+    "cvExtras adds to this CV only (not the website CV) each mentee's role and where they went",
+    "next, such as a high-school intern now at MIT: Yili's rule of 16 Dec 2026 is that the",
+    "website CV is the general version and each application's CV is its own tailored version.",
+    "",
+    "The tailoring lives in statements/: research plan, teaching statement, equality, diversity",
+    "and inclusion statement, and the four key papers. Each paragraph cites its source and is",
+    "checked by `npm run verify:app -- imperial-ese-assistant-professor`.",
+    "",
+    "The application form itself is filled in on Imperial's site by the applicant; where it asks",
+    "for something a statement already holds, it should name the statement, not repeat it."
+  ],
+  "meta": {
+    "company": "Imperial College London, Department of Earth Science and Engineering",
+    "role": "Assistant Professor (ref ENG04086)",
+    "source": "applications/drafting/imperial-ese-assistant-professor/job.md",
+    "date": "2026-12-16",
+    "note": "Closes 4 Jan 2027; interviews 5-23 Apr 2027. Grade applied for: Assistant Professor."
+  },
+  "cv": [
+    "biosketch"
+  ],
+  "cvExtras": ["mentee-details"],
+  "tagline": "ai-for-science",
+  "skills": [
+    {
+      "group": "domains",
+      "lines": [
+        [
+          "ai-for-science",
+          "earth-foundation-models"
+        ],
+        [
+          "remote-sensing",
+          "geosciences"
+        ],
+        [
+          "machine-learning",
+          "time-series-modelling"
+        ],
+        [
+          "image-segmentation",
+          "object-detection"
+        ],
+        [
+          "scientific-data-image-processing"
+        ]
+      ]
+    },
+    {
+      "group": "tech-stack",
+      "lines": [
+        [
+          "python",
+          "pytorch",
+          "scikit-learn"
+        ],
+        [
+          "gcp",
+          "google-earth-engine"
+        ]
+      ]
+    },
+    {
+      "group": "engineering",
+      "lines": [
+        [
+          "agentic-coding",
+          "docker",
+          "github-actions"
+        ]
+      ]
+    }
+  ],
+  "publications": [
+    "yang2026circumpolarrts",
+    "yang2023mappingb",
+    "yang2025collaborative",
+    "yang2026keeping"
+  ],
+  "awards": [
+    "fcs-2025",
+    "gcp-rts-2026"
+  ],
+  "collaborations": {
+    "industry": [],
+    "academic": []
+  },
+  "experience": [
+    {
+      "role": "AI Scientist -- Geospatial \\& Remote Sensing",
+      "onepage": {
+        "descript": "| Woodwell Climate Research Center",
+        "location": [
+          "Jan 2022 - Present | Falmouth, MA, USA"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:woodwell.b1",
+              "exp:woodwell.o1"
+            ],
+            "label": "Project Lead",
+            "text": "Pan-Arctic thaw slump detection with deep learning"
+          },
+          {
+            "src": [
+              "exp:woodwell.b13",
+              "exp:woodwell.o10"
+            ],
+            "label": "Open Science",
+            "text": "First circumpolar thaw slump map from a 41.6M-tile inference sweep, released at the Arctic Data Center"
+          },
+          {
+            "src": [
+              "exp:woodwell.o2",
+              "award:fcs-2025"
+            ],
+            "label": "Principal Investigator",
+            "text": "Funded multi-domain climate time-series prediction"
+          },
+          {
+            "src": [
+              "exp:woodwell.b2"
+            ],
+            "label": "Data",
+            "text": "Built the Arctic Retrogressive Thaw Slumps (ARTS) benchmark dataset for deep learning in environmental monitoring"
+          },
+          {
+            "src": [
+              "exp:woodwell.b4",
+              "exp:woodwell.b5"
+            ],
+            "label": "Foundation Models",
+            "text": "Zero-shot segmentation with the Segment Anything Model; location embeddings for vision foundation models"
+          },
+          {
+            "src": [
+              "exp:woodwell.b11",
+              "exp:woodwell.b12"
+            ],
+            "label": "Teaching",
+            "text": "Led machine learning workshops for researchers; mentored interns, whose work was presented at the American Geophysical Union meeting"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Data Science Fellow",
+      "onepage": {
+        "descript": "| Faculty.AI",
+        "location": [
+          "Sep 2021 - Dec 2021 | London, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:faculty.o1",
+              "exp:faculty.b1"
+            ],
+            "text": "Technical and commercial data-science training, then a client-project placement"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Doctoral Researcher",
+      "onepage": {
+        "descript": "|ICCR",
+        "location": [
+          "International Centre for Carbonate Reservoirs",
+          "Sep 2017 - Sep 2020 | Edinburgh, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:iccr.b1",
+              "exp:iccr.b2",
+              "exp:iccr.o2",
+              "exp:iccr.o3"
+            ],
+            "text": "PetroBras-funded PhD on multiphase flow in porous rock; deep-learning segmentation of synchrotron micro-computed tomography"
+          }
+        ]
+      }
+    }
+  ]
+}

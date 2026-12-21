@@ -1,0 +1,102 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Statement of teaching interests, 1 page maximum (job.md, Further Information). The guidance",
+    "asks it to name department courses the candidate could teach, or new ones; the programmes",
+    "named here are the ones job.md lists.",
+    "",
+    "Teaching facts cite data/teaching.json by `teach:`; class sizes there are the",
+    "candidate's own estimates.",
+    "",
+    "Rewritten 16 Dec 2026 on Yili's feedback: open on one concrete example (Sandeep Poudel), widen to how Yili sees learning and teaching, give the other teaching evidence, then say how Yili would run a class at Imperial, with AI as one part of that, not the frame.",
+    "The teaching philosophy is Yili's own, given on 16 Dec 2026: teach the way they learn, problem decomposition and first principles, learning how to learn over drills, no micromanagement, an end goal with the process owned by the student, hints but the breakthrough is theirs, sparking interest, personalised teaching, alternative assessment and AI as a lever.",
+    "The mentoring examples (Sandeep Poudel, Marly Bartkus, Ridhima Singh) are Yili's own account of 16 Dec 2026; roles and destinations are in data/mentorship.json.",
+    "Second writing pass 16 Dec 2026, on Yili's ask that the text show no trace of AI generation: removed summary lines that ended paragraphs, cut a repeated point (start from why a problem matters, now said once), and shortened lists of three. Facts unchanged.",
+    "Blind-review pass 16 Dec 2026 (Yili's decisions of 18:08): the assistant in the mistakes story is no longer named; the learning paragraph keeps Yili's ideas (first principles, learning how to learn, hints) in plainer words; one sentence on running the approach for a master's class of a hundred (a plan, not a claim); Cyber2A explained; the module title no longer borrows the advert's 'changing planet'.",
+    "17 Dec 2026, on Yili's note that the statement had lost ideas they gave on 16 Dec: restored, in their words, AI as a lever students should learn to use to the full rather than avoid; personal rather than one-size teaching; finding the way of learning that suits you; autonomy as the best place to learn, with the student calling for help when they need it; and helping students find why a problem is useful and fun, and enjoy the work.",
+    "Fourth pass 21 Dec 2026, on Yili's ask to fine-tune with the updated write-like-myself skill (yi-li-yang/skills #29, 20 Dec): sentence shape only, read blind by a second agent first. Colons and semicolons that stood for 'because', 'so' or 'and' became joined sentences, inverted or clipped sentences were put in plain order, vague pronouns were named, 'does not add up' (reads as 'makes no sense') became 'does not come together', and AI is spelled out at first use. Facts, figures, sources and structure unchanged.",
+    "Fifth pass 21 Dec 2026, after a blind review by an agent playing a demanding Imperial ESE head of department (final text only). Yili said he would look only at the final PR ('我只看最后的PR', 16:27Z), so the coordinator's plan was applied: performed sentences rewritten; 'receiving end' narrowed to deep learning; recall added to key paper 1; Theme A linked to the circumpolar finding that labels moved performance most (find:circumpolar-experiments); one name for the Poudel paper; Woodwell kept alongside the post per Yili's 16 Nov words ('woodwell允许同时做教职和woodwell的工作'); Theme C given AMCG and Data Learning as partners (both from job:research-groups; a planning choice for Yili to check); Cyber2A explained from data/initiatives.json. Kept as Yili's own views: the dog analogy, AI as a lever, AI-native, the agents paragraphs and the closing vision (hedged, not removed)."
+  ],
+  "title": "Statement of teaching interests",
+  "pageLimit": 1,
+  "sections": [
+    {
+      "paragraphs": [
+        {
+          "text": "My supervisee Sandeep Poudel, a PhD candidate, worked with me as an intern building one unified forecasting model for river discharge, wildfires and carbon fluxes across several ecosystems. Designing the model was a process of exploration, so I did not give him a fixed route. We met twice a week. Sandeep showed me where the work stood, and I asked about the parts I thought were worth exploring. When I had an idea, I offered it as an option he could improve or turn down. He took many of my ideas, turned down some, and in my view chose well. The work has been submitted to the journal Artificial Intelligence for the Earth Systems with Sandeep as first author.",
+          "src": [
+            "mentor:multi-domain-ts",
+            "pub:poudel2026unified"
+          ]
+        },
+        {
+          "text": "I teach this way because this is how I learn. I explore a problem freely and take it apart, reason from first principles, form my hypotheses about the system and learn through trial and error. Knowing how to learn matters more than solving exercises or memorising facts. That means asking a good question, judging whether an answer can be trusted and finding one's own way of learning. Because that way differs between students, I adapt my teaching to each one rather than follow one script. I do not micromanage. I set a clear end goal, leave the route to the student and step in when they ask. When someone is stuck, I give a hint or a new angle and let them finish.",
+          "src": [
+            "exp:woodwell.b11",
+            "exp:woodwell.b12"
+          ]
+        },
+        {
+          "text": "I have mentored 8 interns and assistants, from high-school students to PhD candidates. Ridhima Singh presented her vision transformer work as first author at the American Geophysical Union meeting while at high school; she is now an undergraduate at the Massachusetts Institute of Technology. Marly Bartkus co-authored two of our papers; I wrote her recommendation letter, and she is now a PhD student at the University of Alberta.",
+          "src": [
+            "derived.menteeCount",
+            "mentor:vit-rts",
+            "pub:singh2022mapping",
+            "pub:yang2026keeping",
+            "pub:yang2026circumpolar"
+          ]
+        },
+        {
+          "text": "I have also taught groups. As a PhD candidate I was a teaching assistant many times, including on the University of Edinburgh's undergraduate Geology field course for about 20 students, and I taught a short course on X-ray image processing in Python for Petróleo Brasileiro staff in Rio de Janeiro. At the Woodwell Climate Research Center I designed and led a machine learning workshop series for 15 to 20 researchers in 2022 and 2023, and with Arizona State University I co-hosted the Cyber2A Arctic Challenge on detecting permafrost thaw with AI.",
+          "src": [
+            "teach:edinburgh-cyprus-2019",
+            "teach:iccr-microct-2017",
+            "teach:woodwell-ml-workshops",
+            "exp:woodwell.b11",
+            "init:geoai-challenge"
+          ]
+        },
+        {
+          "text": "At Imperial I would start each session from a problem, often a real dataset close to the students' interests, so that they see what the method is for and enjoy the work. I would spend class time on their questions more than on slides. Artificial intelligence (AI) is the strongest lever my students will have, so I would not teach as if it did not exist. They would use AI tools openly, learn to get the most from them and record how they used them, but the reasoning would stay theirs. I would assess project work with a short oral defence or a log of the decisions the student made, because both show how they reasoned. For a master's class of a hundred, I would keep teaching personal by training teaching assistants to give hints rather than answers, and design exams in which using AI is part of the task. My aim is that students become AI-native in the science I teach.",
+          "src": [
+            "exp:woodwell.b11",
+            "exp:woodwell.b12",
+            "tagline:ai-for-science"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "What I could teach",
+      "paragraphs": [
+        {
+          "text": "\\textbf{Computational master's programmes.} From my first year I could teach or co-teach deep learning for imagery, geospatial data and remote sensing, and machine learning for time series, in Environmental Data Science and Machine Learning (EDSML), and supervise its independent research projects. The same material fits Applied Computational Science and Engineering, Geo-Energy with Machine Learning and Data Science, and Renewable Energy with AI and Data Science.",
+          "src": [
+            "job:teaching",
+            "exp:woodwell.b11",
+            "exp:woodwell.b3",
+            "exp:woodwell.o2"
+          ]
+        },
+        {
+          "text": "\\textbf{Undergraduate programmes.} For Geology and Geophysics and for Earth and Planetary Science, I could teach introductions to remote sensing and to Python for geoscience, and help with field teaching, where my training as a geologist began.",
+          "src": [
+            "job:teaching",
+            "edu:bsc",
+            "edu:msc",
+            "exp:woodwell.b1"
+          ]
+        },
+        {
+          "text": "\\textbf{A new module: GeoAI for Earth observation.} Students would take one problem from start to finish: build a labelled dataset, train a model with AI tools as assistants, validate it across regions, estimate its uncertainty and release an open map, on cases such as thaw slumps and burn scars.",
+          "src": [
+            "pub:yang2025collaborative",
+            "pub:yang2023mappingb",
+            "pub:potter2026burned",
+            "exp:woodwell.b13"
+          ]
+        }
+      ]
+    }
+  ]
+}
