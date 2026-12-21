@@ -24,7 +24,8 @@
     "Third pass 16 Dec 2026 after a blind review (a reviewer playing a demanding head of department), on Yili's decisions of 18:08: NERC's standard grant is now Pushing the Frontiers (checked on UKRI and Imperial's research office pages), the '8 proposals' number is gone, 41.6 million tiles (41,567,572 in data/flagships.json), 'since 2022' for the time at Woodwell, the partner universities named, two concrete questions with expected answers added, Theme 3 given named methods and the channel-ablation result, AI-sounding lines cut. Object precision 0.854 and recall 0.516 on held-out ecoregions, and the 21-channel ablation that kept only NDVI, are from the circumpolar preprint (pub:yang2026circumpolarrts): read in its manuscript repo yi-li-yang/RTSV2_METHODS (sections/00_abstract.tex, 04_results.tex Table testmetrics, supplementary.tex) on 16 Dec 2026.",
     "Rewritten 17 Dec 2026 after Yili said the plan read as something they had never thought (thread, 10:34), from an interview in their words (10:45 and 10:54): the whole plan should be ambitious with a high aim; the main goal is a class of AI methods that starts from Earth data, proven effective and thought of first, as U-Net started in biomedical image segmentation; the properties of Earth data that call for such methods (few labels, mixed sources, high heterogeneity, many scales, images combined with time series, complex physical models that are hard to control, AI that is hard to explain); then products others use; geoscience questions answered mainly by collaborators whom Yili helps; a mechanism that makes the whole community more efficient (shared datasets such as ARTS done, shared models and AI agents as future steps); agentic workflows and what they mean for research methods; beyond the Arctic, start from what AI can do and let collaborators bring problems; the Arctic stays a focus through the Woodwell collaboration. Kept from 16 Dec: Woodwell and US partners, international collaboration, US funding through joint proposals, the two slump questions (now tested with collaborators), and all checked figures. Pore-scale work and group left out on Yili's word (17 Dec).",
     "17 Dec 2026: each figure from a paper is now cited as a find: token, held once in data/findings.json and checked there against the paper's abstract, so these statements no longer carry the only copy of a number.",
-    "Fourth pass 21 Dec 2026, on Yili's ask to fine-tune with the updated write-like-myself skill (yi-li-yang/skills #29, 20 Dec): sentence shape only, read blind by a second agent first. Colons and semicolons that stood for 'because', 'so' or 'and' became joined sentences, inverted or clipped sentences were put in plain order, vague pronouns were named, 'does not add up' (reads as 'makes no sense') became 'does not come together', and AI is spelled out at first use. Facts, figures, sources and structure unchanged."
+    "Fourth pass 21 Dec 2026, on Yili's ask to fine-tune with the updated write-like-myself skill (yi-li-yang/skills #29, 20 Dec): sentence shape only, read blind by a second agent first. Colons and semicolons that stood for 'because', 'so' or 'and' became joined sentences, inverted or clipped sentences were put in plain order, vague pronouns were named, 'does not add up' (reads as 'makes no sense') became 'does not come together', and AI is spelled out at first use. Facts, figures, sources and structure unchanged.",
+    "Fifth pass 21 Dec 2026, after a blind review by an agent playing a demanding Imperial ESE head of department (final text only). Yili said he would look only at the final PR ('我只看最后的PR', 16:27Z), so the coordinator's plan was applied: performed sentences rewritten; 'receiving end' narrowed to deep learning; recall added to key paper 1; Theme A linked to the circumpolar finding that labels moved performance most (find:circumpolar-experiments); one name for the Poudel paper; Woodwell kept alongside the post per Yili's 16 Nov words ('woodwell允许同时做教职和woodwell的工作'); Theme C given AMCG and Data Learning as partners (both from job:research-groups; a planning choice for Yili to check); Cyber2A explained from data/initiatives.json. Kept as Yili's own views: the dog analogy, AI as a lever, AI-native, the agents paragraphs and the closing vision (hedged, not removed)."
   ],
   "title": "Research plan: the next 3 and 10 years",
   "pageLimit": 3,
@@ -33,7 +34,7 @@
       "heading": "Research vision",
       "paragraphs": [
         {
-          "text": "Many of the artificial intelligence (AI) methods that science now relies on were invented for one field and then spread. U-Net, a network first designed to segment biomedical images, became a standard tool for general image segmentation tasks. Earth science has mostly been on the receiving end. The AI used in geoscience and environmental science is usually a method that has already proved itself elsewhere, adopted years later and often in a simple form. Few basic methods start from Earth data, and I want to change that. My aim is to develop a class of AI methods that grows out of the problems of Earth data, proves itself, and is taken up beyond geoscience, as U-Net was taken up beyond medicine.",
+          "text": "Many of the artificial intelligence (AI) methods that science now relies on were invented for one field and then spread. U-Net, a network first designed to segment biomedical images, became a standard tool for general image segmentation tasks. In deep learning, Earth science has so far mostly been on the receiving end. The deep learning used in geoscience and environmental science is usually a method that has already proved itself elsewhere, adopted years later and often in a simple form, and few basic methods start from Earth data. My aim is to develop a class of AI methods that start from the problems of Earth data and are later taken up outside geoscience, as U-Net was taken up outside medicine.",
           "src": [
             "tagline:ai-for-science",
             "profile.researchScope",
@@ -41,7 +42,7 @@
           ]
         },
         {
-          "text": "Earth data are a good place to start, because they break the assumptions behind most AI. Labels are scarce, and most of the planet cannot be visited to check a map. Data come from satellites, field stations, sensors and process models, each with its own gaps, errors and resolution. The same process looks different from one region, season or instrument to the next. The processes that matter act at several scales at once, from one slope to a continent and from a day to decades, and they are recorded both as images and as time series. Physical models of these processes are complex and hard to control, and AI models of them are opaque and hard to explain. Commercial AI models built for images and text assume none of this. A method that handles these properties would be new, and it would be useful in ecology, environmental science, the geosciences and engineering, which share several of these problems.",
+          "text": "Earth data are a good place to start, because they break the assumptions behind most AI. Labels are scarce, and most of the planet cannot be visited to check a map. Data come from satellites, field stations, sensors and process models, each with its own gaps, errors and resolution. The same process looks different from one region, season or instrument to the next. The processes that matter act at several scales at once, from one slope to a continent and from a day to decades, and they are recorded both as images and as time series. Physical models of these processes are complex and hard to control, and AI models of them are opaque and hard to explain. Commercial AI models built for images and text assume plentiful labels, one kind of input and data that look alike from place to place. A method that handles these properties would be new, and it would be useful in ecology, environmental science, the geosciences and engineering, which share several of these problems.",
           "src": [
             "pub:yang2026circumpolarrts",
             "pub:poudel2026unified",
@@ -50,7 +51,7 @@
           ]
         },
         {
-          "text": "I would judge the plan by three results. The first is methods of this kind that others adopt, and the second is products and monitoring that other scientists use. The third is answers to questions about how the Earth responds to warming. I expect to reach most of those answers with collaborators who know the systems best, by building tools with them that they could not build alone. The department plans to grow in remote sensing and in AI, data science and machine learning, and already uses both across its five research themes, so the plan builds on work that is already there. Each theme below names the groups it would work with.",
+          "text": "I would count the plan a success if other groups adopt the methods, other scientists use the products and monitoring, and the work answers questions about how the Earth responds to warming. I expect to reach most of those answers with collaborators who know the systems best, by building tools with them that they could not build alone. Each theme below names the groups in the department it would work with.",
           "src": [
             "job:about-the-role",
             "job:research-groups",
@@ -63,7 +64,7 @@
       "heading": "Where I start from",
       "paragraphs": [
         {
-          "text": "My work so far has been in the Arctic, which is warming much faster than the global average and whose permafrost holds more carbon than the atmosphere. It is a hard test for both geoscience and AI, because it is vast, cloudy and mostly out of reach of fieldwork. Since 2022 my collaborators and I have gone from mapping abruptly thawing permafrost landscapes in a few regions to producing the first map of retrogressive thaw slumps across circumpolar permafrost. The models I trained and ran on 41.6 million satellite image tiles found 19,068 slumps, and we released the map openly at the Arctic Data Center of the US National Science Foundation (NSF). On held-out regions the map has an object precision of 0.85 and a recall of 0.52, so 85\\% of the slumps it reports are real and it finds about half of them. We chose that balance so that the map can be trusted. This work is part of the Permafrost Discovery Gateway and Permafrost Pathways, with partners at the University of Connecticut, Arizona State University and the University of Illinois Urbana-Champaign. We also showed that one AI model trained across Arctic carbon fluxes, rangelands, Amazon river basins and wildfire can outperform models built for each domain.",
+          "text": "My work so far has been in the Arctic, which is warming much faster than the global average and whose permafrost holds more carbon than the atmosphere. It is a hard test for both geoscience and AI, because it is vast, cloudy and mostly out of reach of fieldwork. Since 2022 my collaborators and I have gone from mapping abruptly thawing permafrost landscapes in a few regions to producing the first map of retrogressive thaw slumps across circumpolar permafrost. The models I trained and ran on 41.6 million satellite image tiles found 19,068 slumps, and we released the map openly at the Arctic Data Center of the US National Science Foundation (NSF). On held-out regions the map has an object precision of 0.85 and a recall of 0.52, so 85\\% of the slumps it reports are real and it finds about half of them. We set the threshold to favour precision, so that the slumps the map reports can be trusted. This work is part of the Permafrost Discovery Gateway and Permafrost Pathways, with partners at the University of Connecticut, Arizona State University and the University of Illinois Urbana-Champaign. We also showed that one AI model trained across Arctic carbon fluxes, rangelands, Amazon river basins and wildfire can outperform models built for each domain.",
           "src": [
             "exp:woodwell.b1",
             "exp:woodwell.b13",
@@ -89,7 +90,7 @@
           ]
         },
         {
-          "text": "Another lesson is that the field's data do not fit together. Many groups had mapped thaw slumps, each with its own small dataset in its own format, so no model could learn from all of them easily. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset, which joins 20 of these datasets under data standards that any group can add to, so that models can be trained and compared on the same data. It is a living dataset, so the number of datasets in it is still growing. The same is true across Earth science. Much of the data the field needs already exists and was collected with great effort, but it cannot easily be combined, so the work of many groups does not come together. Bringing it together is the second aim that runs through this plan.",
+          "text": "Another lesson is that the field's data do not fit together. Many groups had mapped thaw slumps, each with its own small dataset in its own format, so no model could learn from all of them easily. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset, which joins 20 of these datasets under data standards that any group can add to, so that models can be trained and compared on the same data. It is a living dataset, so the number of datasets in it is still growing. The same is true across Earth science. Much of the data the field needs already exists and was collected with great effort, but it cannot easily be combined, so the work of many groups does not come together. Bringing it together is the second aim of this plan, beside new methods.",
           "src": [
             "pub:yang2025collaborative",
             "exp:woodwell.b2",
@@ -102,7 +103,7 @@
       "heading": "The next three years",
       "paragraphs": [
         {
-          "text": "In my first three years I will build a group around three themes. Each addresses some of the properties of Earth data above, starts from work I already have running so that the group can publish early, and works with groups already in the department. Arctic permafrost will stay the main topic, because I will continue my collaboration with the Woodwell Climate Research Center. Beyond it, I will choose problems by asking where the new methods can do something that was not possible before, and I will invite colleagues to bring problems where data are the obstacle.",
+          "text": "In my first three years I will build a group around three themes. Each addresses some of the properties of Earth data above, starts from work I already have running so that the group can publish early, and works with groups already in the department. Arctic permafrost will stay the main topic, because my datasets are there and I will continue my collaboration with the Woodwell Climate Research Center alongside the post, as the Center allows. Beyond it, I will choose problems by asking where the new methods can do something that was not possible before, and I will invite colleagues to bring problems where data are the obstacle.",
           "src": [
             "exp:woodwell.b1",
             "exp:woodwell.o2",
@@ -110,7 +111,7 @@
           ]
         },
         {
-          "text": "\\textbf{Theme A. Learning from few labels.} AI should not need thousands of labels, just as a child does not need thousands of photos of dogs to know what a dog is. I will develop few-shot methods that stay reliable when the region, season or sensor changes. Existing tools make this possible. Foundation models adapted with location embeddings can take account of where an image was taken, outdated labels can be used as prompts to redraw features on new images, and active learning can send experts only the cases a model is unsure of. I will use them to turn the one-off circumpolar map into a yearly record of thaw slumps, and to estimate from elevation time series the volume and carbon that slumps lose, an approach my mentees have started to test. I will then apply them to other fast-changing disturbances that matter to science and society, such as wildfires, landslides and coastal erosion. Partners would be the Data Learning group, the department's researchers in planetary and terrestrial remote sensing, and the Landscapes and Basins group. Planned outputs are an open annual Arctic slump product and an application to the Pushing the Frontiers scheme of the Natural Environment Research Council (NERC).",
+          "text": "\\textbf{Theme A. Learning from few labels.} Our circumpolar experiments showed that labelled data improved performance more than any change of model, so the largest gains lie in methods that need fewer labels. AI should not need thousands of labels, just as a child does not need thousands of photos of dogs to know what a dog is. I will develop few-shot methods that stay reliable when the region, season or sensor changes. My starting points are three existing tools. Foundation models adapted with location embeddings can take account of where an image was taken, outdated labels can be used as prompts to redraw features on new images, and active learning can send experts only the cases a model is unsure of. I will use them to turn the one-off circumpolar map into a yearly record of thaw slumps, and to estimate from elevation time series the volume and carbon that slumps lose, an approach my mentees have started to test. I will then apply them to other fast-changing disturbances, such as wildfires, landslides and coastal erosion. Partners would be the Data Learning group, the department's researchers in planetary and terrestrial remote sensing, and the Landscapes and Basins group. Planned outputs are an open annual Arctic slump product and an application to the Pushing the Frontiers scheme of the Natural Environment Research Council (NERC).",
           "src": [
             "exp:woodwell.b4",
             "exp:woodwell.b5",
@@ -118,11 +119,13 @@
             "pub:potter2026burned",
             "exp:woodwell.b13",
             "mentor:rts-volume-dem",
-            "job:research-groups"
+            "job:research-groups",
+            "find:circumpolar-experiments",
+            "pub:yang2026circumpolarrts"
           ]
         },
         {
-          "text": "\\textbf{Theme B. One model across Earth data.} Building on our cross-domain model, and going further than Google DeepMind's AlphaEarth Foundations model, I will develop models that learn from satellite images and from time series recorded by flux towers, river gauges and field sensors together, despite their gaps, different instruments and different scales. The aim is a shared representation in which a model transfers what it learned in well-measured places to places with few measurements, and says when it is extrapolating. I will design these models so that other groups can connect their own data and train with ours, which is the next step after shared datasets. Partners would be the Scalable Scientific Machine Learning Lab and the Applied Modelling and Computation Group (AMCG).",
+          "text": "\\textbf{Theme B. One model across Earth data.} Building on our cross-domain model and on embedding models such as Google DeepMind's AlphaEarth Foundations, which summarise satellite data, I will develop models that also learn from time series recorded by flux towers, river gauges and field sensors, despite their gaps, different instruments and different scales. The aim is a shared representation in which a model transfers what it learned in well-measured places to places with few measurements, and says when it is extrapolating. I will design these models so that other groups can connect their own data and train with ours, which is the next step after shared datasets. Partners would be the Scalable Scientific Machine Learning Lab and the Applied Modelling and Computation Group (AMCG).",
           "src": [
             "pub:poudel2026unified",
             "award:fcs-2025",
@@ -132,7 +135,7 @@
           ]
         },
         {
-          "text": "\\textbf{Theme C. Explainable AI that works with physics.} An explanation from AI is only useful for discovery if it can be checked. I will test attribution methods, such as Shapley values and integrated gradients, against controlled experiments that change one input at a time, and with process models in which the answer is known. Even then, attribution is not causation, so the part of this theme I find most exciting is using AI to find causes, by combining attribution with hypothesis testing, and so to answer scientific questions.",
+          "text": "\\textbf{Theme C. Explainable AI that works with physics.} Before AI explanations can be used for discovery, they have to be checked, so I will test attribution methods, such as Shapley values and integrated gradients, against controlled experiments that change one input at a time, and with process models in which the answer is known. Even then, attribution is not causation. The part of this theme I find most exciting is the next step, which combines attribution with hypothesis testing so that AI helps identify causes and answer scientific questions. Partners would be the Applied Modelling and Computation Group, whose process models give known answers to test against, and the Data Learning group.",
           "src": [
             "pub:yang2026circumpolarrts",
             "pub:virkkala2026data",
@@ -184,7 +187,7 @@
           ]
         },
         {
-          "text": "I also want the scattered work of the field to come together. Shared datasets such as ARTS are the first step. The next is shared models that any group can connect its data to, so that each new dataset improves a model everyone uses. After that, AI agents could find datasets, bring them to a common form, join them and run the analysis, so that combining the work of many groups takes days instead of years. This is the most ambitious part of the plan, and each step makes the community more efficient even if the last is not reached.",
+          "text": "I also want the scattered work of the field to come together. Shared datasets such as ARTS are the first step. The next is shared models that any group can connect its data to, so that each new dataset improves a model everyone uses. After that, AI agents could find datasets, bring them to a common form, join them and run the analysis, so that combining the work of many groups becomes far faster than it is now. This is the most ambitious part of the plan, and each step makes the community more efficient even if the last is not reached.",
           "src": [
             "pub:yang2025collaborative",
             "pub:poudel2026unified",
@@ -192,14 +195,14 @@
           ]
         },
         {
-          "text": "Agentic AI workflows may also change how Earth science is done. AI agents that search archives, run analyses, propose hypotheses and flag surprising changes for a scientist to check could take over much of the routine work between a question and an answer. The geosciences are a good place to develop them, because open archives give agents material to work on and physical laws give a check on what they claim. I want my group to find out where such agents help research and where they mislead it.",
+          "text": "AI agents could also take over much of the routine work between a question and an answer, by searching archives, running analyses, proposing hypotheses and flagging surprising changes for a scientist to check. The geosciences are a good place to develop them, because open archives give agents material to work on and physical laws give a check on what they claim. I want my group to find out where such agents help research and where they mislead it.",
           "src": [
             "tagline:ai-for-science",
             "job:teaching"
           ]
         },
         {
-          "text": "Together these would make it possible to build AI that monitors fast-changing land across the planet as new images arrive, links each change to carbon and to hazards, and supports a rapid response after natural disasters. Through my work with Woodwell, the Arctic will remain one of the places where it is tested.",
+          "text": "In the long run, these steps could lead to AI that maps fast-changing land across the planet as new images arrive, links each change to carbon and to hazards, and helps responders after natural disasters. Through my work with Woodwell, the Arctic will remain one of the places where it is tested.",
           "src": [
             "exp:woodwell.b13",
             "pub:yang2026keeping",
@@ -213,7 +216,7 @@
       "heading": "Fit with the department",
       "paragraphs": [
         {
-          "text": "My plan contributes first to the Climate and Environment and the Earth Processes and Geohazards themes, and its methods can serve the other themes wherever data are the obstacle. Students on the Environmental Data Science and Machine Learning (EDSML) and the Applied Computational Science and Engineering master's programmes learn the tools these themes use, so their independent research projects could feed into the group.",
+          "text": "My plan contributes first to the Climate and Environment and the Earth Processes and Geohazards themes, and its methods can serve the other themes wherever data are the obstacle. Students on the Environmental Data Science and Machine Learning (EDSML) and the Applied Computational Science and Engineering master's programmes learn the tools these themes use, so they could take independent research projects in the group and work on real Earth data.",
           "src": [
             "job:about-the-role",
             "job:research-groups",

@@ -6,7 +6,7 @@
 
 Yili Yang, PhD
 
-Many groups are still underrepresented in Earth science and artificial intelligence (AI). Everyday decisions can help change that, such as how a class is taught, how a post is advertised, who can get the data and who is named on a paper. This statement describes the decisions of this kind that I have made so far and those I will make at Imperial.
+Many groups are still underrepresented in Earth science and artificial intelligence (AI). Everyday decisions about how a class is taught, how a post is advertised, who can get the data and who is named on a paper can help change that. Below I describe the ones I have made and those I will make at Imperial.
 
 ## Teaching
 
@@ -14,15 +14,15 @@ When I designed the machine learning workshop series at the Woodwell Climate Res
 
 ## Mentoring
 
-I have mentored 8 interns and research assistants, who came from different ethnic and educational backgrounds. I created training materials so that each of them started with the same basics. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.
+I have mentored 8 interns and research assistants, who came from different ethnic and educational backgrounds, so I created training materials that gave each of them the same basics to start from. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.
 
 ## Fair credit
 
-At the Woodwell Climate Research Center I served for a year on the Diversity, Equity, Inclusion and Justice (DEIJ) Committee, taking part in its discussions and communications, and helped draft the Center's authorship guideline, which sets out how to share credit fairly when publishing. In my own group, everyone who contributes to the work gets authorship, and a student who leads the work is first author. Sandeep Poudel, a PhD candidate who was my intern, is first author of our climate forecasting preprint, and Ridhima Singh was first author of a conference abstract while still at high school.
+At the Woodwell Climate Research Center I served for a year on the Diversity, Equity, Inclusion and Justice (DEIJ) Committee and helped draft the Center's authorship guideline, which sets out how to share credit fairly when publishing. In my own group, everyone who contributes to the work gets authorship, and a student who leads the work is first author. Sandeep Poudel, a PhD candidate who was my intern, is first author of our preprint on one forecasting model for rivers, wildfire and carbon, and Ridhima Singh was first author of a conference abstract while still at high school.
 
 ## Open data and tools
 
-I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute. The circumpolar thaw slump map is freely available from the US National Science Foundation (NSF) Arctic Data Center, and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, part of an NSF-funded training project on AI in Arctic science, which opened the permafrost thaw problem to participants outside our project.
+I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute. The circumpolar thaw slump map is freely available from the US National Science Foundation (NSF) Arctic Data Center, and the Permafrost Discovery Gateway, which our work is part of, makes Arctic geospatial products open to anyone. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, part of an NSF-funded training project on AI in Arctic science, which opened the permafrost thaw problem to participants outside our project.
 
 My thaw slump maps contribute to Permafrost Pathways, a project of the Woodwell Climate Research Center, the Arctic Initiative at Harvard Kennedy School and the Alaska Institute for Justice that links climate science with policy and environmental justice for people facing permafrost thaw.
 

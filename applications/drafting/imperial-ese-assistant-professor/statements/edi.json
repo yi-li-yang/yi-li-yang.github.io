@@ -11,7 +11,8 @@
     "Writing pass 16 Dec 2026 (write-like-myself): one idiom replaced with plain words.",
     "Second writing pass 16 Dec 2026, on Yili's ask that the text show no trace of AI generation: plainer opening, no closing summary lines. Facts unchanged.",
     "Blind-review pass 16 Dec 2026 (Yili's decisions of 18:08): stock opener and slogan headings replaced; Cyber2A explained; the Imperial section keeps the concrete commitments and adds one that can be checked each year (who applies for and completes projects); 'flexible working' and the outreach line cut as generic.",
-    "Fourth pass 21 Dec 2026, on Yili's ask to fine-tune with the updated write-like-myself skill (yi-li-yang/skills #29, 20 Dec): sentence shape only, read blind by a second agent first. Colons and semicolons that stood for 'because', 'so' or 'and' became joined sentences, inverted or clipped sentences were put in plain order, vague pronouns were named, 'does not add up' (reads as 'makes no sense') became 'does not come together', and AI is spelled out at first use. Facts, figures, sources and structure unchanged."
+    "Fourth pass 21 Dec 2026, on Yili's ask to fine-tune with the updated write-like-myself skill (yi-li-yang/skills #29, 20 Dec): sentence shape only, read blind by a second agent first. Colons and semicolons that stood for 'because', 'so' or 'and' became joined sentences, inverted or clipped sentences were put in plain order, vague pronouns were named, 'does not add up' (reads as 'makes no sense') became 'does not come together', and AI is spelled out at first use. Facts, figures, sources and structure unchanged.",
+    "Fifth pass 21 Dec 2026, after a blind review by an agent playing a demanding Imperial ESE head of department (final text only). Yili said he would look only at the final PR ('我只看最后的PR', 16:27Z), so the coordinator's plan was applied: performed sentences rewritten; 'receiving end' narrowed to deep learning; recall added to key paper 1; Theme A linked to the circumpolar finding that labels moved performance most (find:circumpolar-experiments); one name for the Poudel paper; Woodwell kept alongside the post per Yili's 16 Nov words ('woodwell允许同时做教职和woodwell的工作'); Theme C given AMCG and Data Learning as partners (both from job:research-groups; a planning choice for Yili to check); Cyber2A explained from data/initiatives.json. Kept as Yili's own views: the dog analogy, AI as a lever, AI-native, the agents paragraphs and the closing vision (hedged, not removed)."
   ],
   "title": "Statement on equality, diversity and inclusion",
   "pageLimit": 1,
@@ -19,7 +20,7 @@
     {
       "paragraphs": [
         {
-          "text": "Many groups are still underrepresented in Earth science and artificial intelligence (AI). Everyday decisions can help change that, such as how a class is taught, how a post is advertised, who can get the data and who is named on a paper. This statement describes the decisions of this kind that I have made so far and those I will make at Imperial.",
+          "text": "Many groups are still underrepresented in Earth science and artificial intelligence (AI). Everyday decisions about how a class is taught, how a post is advertised, who can get the data and who is named on a paper can help change that. Below I describe the ones I have made and those I will make at Imperial.",
           "src": [
             "job:about-the-role",
             "job:edi"
@@ -42,7 +43,7 @@
       "heading": "Mentoring",
       "paragraphs": [
         {
-          "text": "I have mentored 8 interns and research assistants, who came from different ethnic and educational backgrounds. I created training materials so that each of them started with the same basics. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.",
+          "text": "I have mentored 8 interns and research assistants, who came from different ethnic and educational backgrounds, so I created training materials that gave each of them the same basics to start from. Their work was presented at the American Geophysical Union annual meeting, and mentees are co-authors on our Arctic thaw slump dataset paper and our Segment Anything Model paper.",
           "src": [
             "derived.menteeCount",
             "exp:woodwell.b12",
@@ -58,7 +59,7 @@
       "heading": "Fair credit",
       "paragraphs": [
         {
-          "text": "At the Woodwell Climate Research Center I served for a year on the Diversity, Equity, Inclusion and Justice (DEIJ) Committee, taking part in its discussions and communications, and helped draft the Center's authorship guideline, which sets out how to share credit fairly when publishing. In my own group, everyone who contributes to the work gets authorship, and a student who leads the work is first author. Sandeep Poudel, a PhD candidate who was my intern, is first author of our climate forecasting preprint, and Ridhima Singh was first author of a conference abstract while still at high school.",
+          "text": "At the Woodwell Climate Research Center I served for a year on the Diversity, Equity, Inclusion and Justice (DEIJ) Committee and helped draft the Center's authorship guideline, which sets out how to share credit fairly when publishing. In my own group, everyone who contributes to the work gets authorship, and a student who leads the work is first author. Sandeep Poudel, a PhD candidate who was my intern, is first author of our preprint on one forecasting model for rivers, wildfire and carbon, and Ridhima Singh was first author of a conference abstract while still at high school.",
           "src": [
             "exp:woodwell.b14",
             "pub:poudel2026unified",
@@ -73,7 +74,7 @@
       "heading": "Open data and tools",
       "paragraphs": [
         {
-          "text": "I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute. The circumpolar thaw slump map is freely available from the US National Science Foundation (NSF) Arctic Data Center, and the Permafrost Discovery Gateway opens Arctic geospatial products to researchers, educators and the public. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, part of an NSF-funded training project on AI in Arctic science, which opened the permafrost thaw problem to participants outside our project.",
+          "text": "I release my datasets and maps openly, so that researchers without large budgets or their own labelled data can build on them. Our Arctic thaw slump dataset was designed with community data standards so that any group can contribute. The circumpolar thaw slump map is freely available from the US National Science Foundation (NSF) Arctic Data Center, and the Permafrost Discovery Gateway, which our work is part of, makes Arctic geospatial products open to anyone. With Arizona State University I co-hosted the Cyber2A Arctic Challenge, part of an NSF-funded training project on AI in Arctic science, which opened the permafrost thaw problem to participants outside our project.",
           "src": [
             "pub:yang2025collaborative",
             "exp:woodwell.b13",

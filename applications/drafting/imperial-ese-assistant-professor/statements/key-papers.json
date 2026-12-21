@@ -14,7 +14,8 @@
     "Blind-review pass 16 Dec 2026 (Yili's decisions of 18:08): the 2023 Remote Sensing of Environment paper (first author) replaces the unified climate AI preprint (last author), so three of the four are journal papers led by Yili; its facts (965 slumps, intersection over union 0.71, multi-region training) are those of the earlier committed summary of the same paper. Closing sales lines cut; the held-out precision (0.854) added to paper 1 from the preprint's abstract.",
     "17 Dec 2026, on Yili's note that papers 1 and 2 were one line of work (the 2023 paper was the pilot, the circumpolar preprint its scale-up): Yili chose to swap the 2023 Remote Sensing of Environment paper for the unified climate AI preprint (Poudel et al., Yili last author and PI), whose summary is the one committed in 9a84b4f without its closing line. Paper 1 now credits the 2023 pilot. Yili ruled out the 2022 micro-CT preprint.",
     "17 Dec 2026: each figure from a paper is now cited as a find: token, held once in data/findings.json and checked there against the paper's abstract, so these statements no longer carry the only copy of a number.",
-    "Fourth pass 21 Dec 2026, on Yili's ask to fine-tune with the updated write-like-myself skill (yi-li-yang/skills #29, 20 Dec): sentence shape only, read blind by a second agent first. Colons and semicolons that stood for 'because', 'so' or 'and' became joined sentences, inverted or clipped sentences were put in plain order, vague pronouns were named, 'does not add up' (reads as 'makes no sense') became 'does not come together', and AI is spelled out at first use. Facts, figures, sources and structure unchanged."
+    "Fourth pass 21 Dec 2026, on Yili's ask to fine-tune with the updated write-like-myself skill (yi-li-yang/skills #29, 20 Dec): sentence shape only, read blind by a second agent first. Colons and semicolons that stood for 'because', 'so' or 'and' became joined sentences, inverted or clipped sentences were put in plain order, vague pronouns were named, 'does not add up' (reads as 'makes no sense') became 'does not come together', and AI is spelled out at first use. Facts, figures, sources and structure unchanged.",
+    "Fifth pass 21 Dec 2026, after a blind review by an agent playing a demanding Imperial ESE head of department (final text only). Yili said he would look only at the final PR ('我只看最后的PR', 16:27Z), so the coordinator's plan was applied: performed sentences rewritten; 'receiving end' narrowed to deep learning; recall added to key paper 1; Theme A linked to the circumpolar finding that labels moved performance most (find:circumpolar-experiments); one name for the Poudel paper; Woodwell kept alongside the post per Yili's 16 Nov words ('woodwell允许同时做教职和woodwell的工作'); Theme C given AMCG and Data Learning as partners (both from job:research-groups; a planning choice for Yili to check); Cyber2A explained from data/initiatives.json. Kept as Yili's own views: the dog analogy, AI as a lever, AI-native, the agents paragraphs and the closing vision (hedged, not removed)."
   ],
   "title": "Four key papers from the last five years",
   "pageLimit": 2,
@@ -25,7 +26,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "When permafrost thaws, hillsides can collapse and form retrogressive thaw slumps, which release carbon from the frozen ground. Earlier maps covered only parts of the Arctic, because slumps are small and rare: under half a percent of satellite image tiles contain one. I led this work, which built on my 2023 regional study. In 172 experiments, a simple, low-cost artificial intelligence (AI) model matched far larger ones, and more labelled examples helped most. We then scanned 41.6 million satellite image tiles and released the first open circumpolar map. On held-out regions, 85\\% of the slumps it reports are real.",
+          "text": "When permafrost thaws, hillsides can collapse and form retrogressive thaw slumps, which release carbon. Earlier maps covered only parts of the Arctic, because slumps are small and rare, and under half a percent of satellite image tiles contain one. I led this work, building on my 2023 regional study. In 172 experiments, a simple, low-cost artificial intelligence (AI) model matched far larger ones, and more labels helped most. We then scanned 41.6 million image tiles and released the first open circumpolar map. On held-out regions, 85\\% of the slumps it reports are real, and it finds about half of them.",
           "src": [
             "pub:yang2026circumpolarrts",
             "pub:yang2023mappingb",
@@ -64,7 +65,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset to be collaborative and scalable, and I led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without a slump, and its data standards let any group add more. Models can now be trained and compared on the same data. I would build similar open datasets for other fast-changing landforms.",
+          "text": "Before this work, each team studying thaw slumps kept its own small set of mapped examples in its own format, so AI models could not learn from them all. I designed the Arctic Retrogressive Thaw Slumps (ARTS) dataset and led the paper as first author. It joins 20 datasets into one standardised collection of 23,529 mapped slumps and 20,434 examples without a slump, and its data standards let any group add more. Models can now be trained and compared on the same data.",
           "src": [
             "pub:yang2025collaborative",
             "exp:woodwell.b2",
@@ -80,7 +81,7 @@
       "maxWords": 100,
       "paragraphs": [
         {
-          "text": "Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature is used as a prompt for the Segment Anything Model, a general-purpose AI image model, which redraws the feature on new satellite images. Experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method works with any similar model.",
+          "text": "Maps of changing landscapes go out of date, and redrawing them by hand is slow. In this study, which I led as first author with my mentees, the old outline of each feature is used as a prompt for the Segment Anything Model, a general-purpose AI image model, which redraws the feature on new satellite images. Experts then check the results in an interactive tool. For thaw slumps, updates matched the quality of manual mapping at about twice the speed. The method can use other promptable segmentation models.",
           "src": [
             "pub:yang2026keeping",
             "exp:woodwell.b4",
