@@ -2,19 +2,19 @@
 //
 // scripts/preview-pdf.js — `npm run pdf -- <slug>`
 //
-// Compiles an application's tailored CV and cover letter LOCALLY with Tectonic, so you can
+// Compiles an application's tailored CV, cover letter and statements LOCALLY with Tectonic, so you can
 // look at the layout without a push-and-wait cycle. Roughly one second once Tectonic has
 // cached its package bundle.
 //
-// It writes ONLY into build/<slug>/, which is gitignored. It deliberately does NOT put a PDF
-// next to the manifest, because CI writes those and invariant 2 says no byte has two authors:
-// a locally-built cv.pdf sitting in applications/ would be indistinguishable from the one an
-// employer actually received, and the two would silently disagree about the date stamp.
+// It writes ONLY into build/<slug>/, which is gitignored. It never puts a PDF next to the
+// manifest: the document of record is the PDF that CI (tailor-cv.yml)
+// attaches to a release when an application is submitted, and a local build beside the
+// manifest could be confused with it.
 //
 // So: this is a preview. CI remains the only thing that produces a document of record.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './lib/data.js';
 import { requireApplication } from './lib/applications.js';
@@ -28,10 +28,13 @@ if (!slug) {
 requireApplication(slug, 'npm run pdf -- <slug>');
 
 const dir = join(ROOT, 'build', slug);
-if (!existsSync(join(dir, 'cv.tex'))) {
-  console.error(`no build/${slug}/cv.tex — run \`npm run tailor -- ${slug}\` first.`);
+const docsFile = join(dir, 'documents.json');
+if (!existsSync(docsFile)) {
+  console.error(`no build/${slug}/documents.json — run \`npm run tailor -- ${slug}\` first.`);
   process.exit(1);
 }
+// What tailor.js rendered: which CV, whether a letter, and each statement's page limit.
+const docs = JSON.parse(readFileSync(docsFile, 'utf8'));
 
 // Tectonic is a single binary and may well not be on PATH; say how to get it rather than
 // letting node throw ENOENT at someone who has never heard of it.
@@ -40,31 +43,52 @@ try {
 } catch {
   console.error('tectonic not found on PATH.');
   console.error('  Get the single binary from https://github.com/tectonic-typesetting/tectonic/releases');
-  console.error('  (CI installs the same version — see TECTONIC_VERSION in tailor-cv.yml.)');
+  console.error('  (CI installs the same version — see TECTONIC_VERSION in .github/workflows/tailor-cv.yml.)');
   process.exit(1);
 }
 
-for (const doc of ['cv.tex', 'letter.tex']) {
-  if (!existsSync(join(dir, doc))) continue; // letter.json is optional
-  execFileSync('tectonic', ['--keep-logs', doc], {
-    cwd: dir,
-    stdio: 'inherit',
-    windowsHide: true,
-  });
-}
+const compile = (doc) =>
+  execFileSync('tectonic', ['--keep-logs', doc], { cwd: dir, stdio: 'inherit', windowsHide: true });
 
-// The one-page rule is asserted in CI, but finding out here costs nothing and saves a round
-// trip. Read from the log rather than the PDF so no PDF tooling is needed.
-import { readFileSync } from 'node:fs';
-const log = join(dir, 'cv.log');
-if (existsSync(log)) {
+// Pages from the log rather than the PDF, so no PDF tooling is needed.
+const pagesOf = (name) => {
+  const log = join(dir, `${name}.log`);
+  if (!existsSync(log)) return null;
   const m = [...readFileSync(log, 'utf8').matchAll(/Output written on \S+ \((\d+) pages?,/g)].pop();
-  const pages = m ? Number(m[1]) : null;
+  return m ? Number(m[1]) : null;
+};
+
+let failed = false;
+
+const cvs = docs.cvs ?? [docs.cv];
+
+if (cvs.includes('onepage')) {
+  compile('cv.tex');
+  // The one-page rule is asserted in CI, but finding out here costs nothing and saves a round trip.
+  const pages = pagesOf('cv');
   if (pages && pages !== 1) {
     console.error(`\n  ${pages} pages — CI will reject this. Trim the manifest:`);
     console.error('    fewer experience bullets, fewer skill lines, fewer publications,');
     console.error('    or drop the academic collaborations block.');
-    process.exit(1);
+    failed = true;
+  } else {
+    console.log(`\n  one page ✓   build/${slug}/cv.pdf`);
   }
-  console.log(`\n  one page ✓   build/${slug}/cv.pdf`);
 }
+if (cvs.includes('biosketch')) {
+  // The full academic CV is XeLaTeX + bibtex through latexmk (see build-cv.yml).
+  console.log(`\n  full CV: compile build/${slug}/biosketch/BIOSKETCH.tex with XeLaTeX + bibtex`);
+  console.log("    (openin_any=a BIBINPUTS='.:..:'), or read the CI artifact.");
+}
+
+if (docs.letter) compile('letter.tex');
+
+for (const { name, pageLimit } of docs.statements ?? []) {
+  compile(`${name}.tex`);
+  const pages = pagesOf(name);
+  const over = pageLimit && pages > pageLimit;
+  console.log(`  ${over ? '✗' : '✓'} ${name}: ${pages ?? '?'} page(s)${pageLimit ? `, limit ${pageLimit}` : ''}`);
+  if (over) failed = true;
+}
+
+process.exit(failed ? 1 : 0);

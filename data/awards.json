@@ -29,10 +29,11 @@
       "title": "Funding for Climate Solutions",
       "location": "Funding for Climate Solutions, Woodwell Climate Research Center",
       "org": "Woodwell Climate Research Center",
+      "role": "Principal Investigator",
       "amount": { "value": 99749, "currency": "USD" },
       "period": "2025-2026",
       "project": "A Generic Climate AI Framework for Multi-domain Time Series Prediction",
-      "objectives": "This project will attempt to develop a generic climate AI framework that will unify and accelerate time-series inferences across Woodwell Climate Research Center's diverse research domains, from Arctic carbon fluxes to tropical forest dynamics."
+      "objectives": "One AI model for time-series prediction that can be shared across the Center's research areas, from Arctic carbon fluxes to tropical forest dynamics."
     },
     {
       "id": "gcp-rts-2026",
@@ -48,7 +49,7 @@
       },
       "period": "2026",
       "project": "Pan-Arctic Retrogressive Thaw Slump (RTS) Mapping",
-      "objectives": "Additional Google Cloud Platform credits from the Google.org partnership with the Permafrost Discovery Gateway, usable on all GCP services, including virtual machines and storage. The allocation is held by the pan-Arctic retrogressive thaw slump mapping project, which I lead, and I direct its use."
+      "objectives": "Additional Google Cloud Platform (GCP) credits from the Google.org partnership with the Permafrost Discovery Gateway, usable on all GCP services, including virtual machines and storage. The pan-Arctic retrogressive thaw slump mapping project, which I lead, holds the allocation, and I direct its use."
     }
   ]
 }

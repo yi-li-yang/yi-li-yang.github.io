@@ -142,6 +142,15 @@ export function loadData() {
     readJsonIfExists('data/collaborations.json') ?? { industry: [], academic: [] };
   const taglines = readJsonIfExists('data/taglines.json') ?? { default: null, options: [] };
 
+  // Courses taught, demonstrated or designed, each with its level, dates and class size, the
+  // record a faculty application asks for. Optional: without it the biosketch prints no
+  // Teaching section. Cited from an application as `teach:<id>`.
+  const teaching = readJsonIfExists('data/teaching.json') ?? { entries: [] };
+
+  // Results of papers (a precision, an experiment count), each tied to one .bib entry, so a
+  // statement cites a figure instead of typing it. Cited as `find:<id>`.
+  const findings = readJsonIfExists('data/findings.json') ?? { entries: [] };
+
   // The lists behind the derived counts, and the facts that used to be typed into the .tex
   // shells (docs/superpowers/specs/2026-11-27-cv-site-ssot-design.md). Required: a CV built
   // without them would print empty sections, so a missing file fails here, loudly.
@@ -173,6 +182,8 @@ export function loadData() {
     awards,
     collaborations,
     taglines,
+    teaching,
+    findings,
     education,
     mentorship,
     talks,
@@ -190,6 +201,7 @@ export function loadData() {
 // The checks every build runs on the hand-written lists, before LaTeX or the browser meets
 // them. Each failure names the file and the entry. Returns the data unchanged.
 export function validateData(data) {
+  validateFindings(data.findings, data.publications);
   validateMentorship(data.mentorship);
   validateTalks(data.talks);
   validateAwards(data.awards);
@@ -207,6 +219,20 @@ export function validateData(data) {
     assertNoBareSpecials(value, file);
   }
   return data;
+}
+
+// Each finding needs an id, text, a source, and a paper that is in cv/publications.bib.
+function validateFindings(findings, publications) {
+  if (!findings) return;
+  const keys = new Set((publications ?? []).map((p) => p.key));
+  const seen = new Set();
+  for (const f of findings.entries ?? []) {
+    const where = `data/findings.json "${f.id ?? '?'}"`;
+    if (!f.id || !f.text || !f.source) throw new Error(`${where}: needs id, text and source.`);
+    if (seen.has(f.id)) throw new Error(`${where}: id appears twice.`);
+    seen.add(f.id);
+    if (!keys.has(f.pub)) throw new Error(`${where}: pub "${f.pub}" is not in cv/publications.bib.`);
+  }
 }
 
 // The one publication order: undated (in preparation, submitted) first as current work, then

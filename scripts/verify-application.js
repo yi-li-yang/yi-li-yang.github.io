@@ -30,8 +30,9 @@ import {
   indexExperienceBullets,
   indexCollaborations,
 } from './lib/data.js';
-import { requireApplication } from './lib/applications.js';
+import { requireApplication, CV_KINDS, cvKinds, CV_EXTRAS, cvExtras } from './lib/applications.js';
 import { makeResolver, normaliseToken } from './lib/tokens.js';
+import { listStatements, wordCount } from './lib/statements.js';
 
 const args = process.argv.slice(2);
 // --strict promotes smell-test warnings to hard failures. Locally the warnings are advisory:
@@ -197,6 +198,58 @@ if (letterDoc) {
   paras.forEach((p, i) => {
     checkClaim({ text: p.text, src: p.src, label: `letter ¶${i + 1}` });
   });
+}
+
+// ── Statements: research plan, teaching, EDI, key papers ─────────────────────
+// The letter's firewall, plus the two limits a statement carries: words per section (checked
+// here, because a count is exact) and pages per document (checked by CI on the compiled PDF).
+let statements = [];
+try {
+  statements = listStatements(app.dir);
+} catch (e) {
+  errors.push(`statements: a file under ${app.rel}/statements/ does not parse — ${e.message}`);
+}
+for (const { file, doc } of statements) {
+  if (!doc.title) errors.push(`${file}: no "title".`);
+  if (!(doc.sections ?? []).length) errors.push(`${file}: no sections.`);
+  (doc.sections ?? []).forEach((s, i) => {
+    const where = `${file} §${i + 1}${s.heading ? ` "${s.heading}"` : ''}`;
+    if (s.pub && !pubByKey.has(s.pub)) {
+      errors.push(`${where}: pub "${s.pub}" is not in cv/publications.bib.`);
+    }
+    const paras = s.paragraphs ?? [];
+    if (!paras.length) errors.push(`${where}: no paragraphs.`);
+    paras.forEach((p, j) => checkClaim({ text: p.text, src: p.src, label: `${where} ¶${j + 1}` }));
+    if (s.maxWords) {
+      const words = paras.reduce((n, p) => n + wordCount(p.text), 0);
+      if (words > s.maxWords) {
+        errors.push(`${where}: ${words} words, over its limit of ${s.maxWords}.`);
+      }
+    }
+  });
+}
+
+{
+  const kinds = cvKinds(manifest);
+  if (!kinds.length) errors.push('manifest.cv is an empty list; name at least one CV.');
+  if (new Set(kinds).size !== kinds.length) errors.push('manifest.cv names the same CV twice.');
+  for (const k of kinds) {
+    if (!CV_KINDS.includes(k)) {
+      errors.push(`manifest.cv names "${k}"; each must be one of: ${CV_KINDS.join(', ')}.`);
+    }
+  }
+  const extras = cvExtras(manifest);
+  if (!Array.isArray(extras)) errors.push('manifest.cvExtras must be a list.');
+  else {
+    for (const x of extras) {
+      if (!(x in CV_EXTRAS)) {
+        errors.push(`manifest.cvExtras names "${x}"; each must be one of: ${Object.keys(CV_EXTRAS).join(', ')}.`);
+      }
+    }
+    if (extras.length && !kinds.includes('biosketch')) {
+      errors.push('manifest.cvExtras only changes the full CV, but manifest.cv does not send "biosketch".');
+    }
+  }
 }
 
 // ── Gap report ───────────────────────────────────────────────────────────────

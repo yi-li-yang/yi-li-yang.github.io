@@ -152,15 +152,15 @@ yi-li-yang.github.io/                 CURRENT (keep)
 │   ├── onepage/  ONE-PAGE.tex  deedy-resume-openfont.cls  fonts/  generated/
 │   ├── biosketch/ BIOSKETCH.tex  resume.cls  generated/
 │   └── publications.bib              SSOT for publications
-├── applications/                     ③ TAILORED — status IS the directory
-│   └── {drafting,submitted,closed}/<slug>/  job.md manifest.json letter.json
+├── applications/                     ③ TAILORED — sources only; their PDFs are gitignored
+│   └── {drafting,submitted,closed}/<slug>/  job.md manifest.json letter.json statements/
 ├── build/<slug>/                     tailored compile context. gitignored, self-contained
-│                                     (CI commits the resulting PDFs back into applications/)
+│                                     (PDFs: run artifacts; submitted ones as releases)
 ├── scripts/
 │   ├── lib/  data.js  render.js  applications.js
 │   ├── update-stats.js  bib-to-json.js  emit-metrics-tex.js  render-cv.js
 │   └── tailor.js  verify-application.js  apps.js  app-status.js  fetch-pdfs.js
-└── .github/workflows/  build-cv.yml  tailor-cv.yml  update-stats.yml  update-previews.yml
+└── .github/workflows/  build-cv.yml  update-stats.yml  update-previews.yml
 ```
 
 ---
@@ -197,7 +197,8 @@ The ingest arm ("fetch metrics") is **already done** — do not rebuild it.
   also prints a provenance report (each generated sentence beside its source), a smell test for
   unsourced numbers/proper nouns, and a **gap report** naming requirements the data cannot
   support. Front door: `/apply`. Commands: `npm run verify:app -- <slug>`, `npm run tailor --
-  <slug>`. CI: `.github/workflows/tailor-cv.yml` (matrix, `--strict` gate, one-page assertion).
+  <slug>`. `tailor-cv.yml` runs the `--strict` gate, compiles, and checks page limits. Since 16 Dec 2026 no
+  application PDF is committed: run artifacts for drafts, a release per submission tag.
   Reference: **`docs/APPLICATIONS.md`**.
 
 **Ownership is declared in each file's first line, not in a list here.** Every file opens with

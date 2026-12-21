@@ -71,7 +71,7 @@ export function talksView(talks) {
       const first = e.occurrences[0];
       return {
         ...e,
-        prefix: first.invited ? INVITED_PREFIX[first.role] : '',
+        prefix: first.role === 'interview' ? 'Interview: ' : first.invited ? INVITED_PREFIX[first.role] : '',
         placeText: e.place ? `, ${e.place}` : '',
         years: e.occurrences
           .map((o) => o.year)
@@ -81,7 +81,9 @@ export function talksView(talks) {
     });
 }
 
-export function canonicalJobs(data) {
+// `extras` (names from CV_EXTRAS in applications.js) switches on details that the website CV
+// leaves out. render-cv.js passes none; tailor.js passes the application's manifest.cvExtras.
+export function canonicalJobs(data, { extras = [] } = {}) {
   const { experience, skills, awards, collaborations, taglines, profile, education } = data;
   const bio = (name, src, context) => ({
     template: `biosketch-${name}.tex.njk`,
@@ -159,12 +161,21 @@ export function canonicalJobs(data) {
     bio('nocite', 'cv/publications.bib', {
       keys: sortPublications(data.publications).map((p) => p.key),
     }),
+    bio('ongoing', 'data/collaborations.json', {
+      manuscripts: data.collaborations?.manuscripts ?? [],
+    }),
     bio('funding', 'data/awards.json', { awards: awardsView(awards.awards) }),
     bio('initiatives', 'data/initiatives.json', { initiatives: data.initiatives.initiatives }),
+    bio('teaching', 'data/teaching.json', { entries: data.teaching?.entries ?? [] }),
     bio('mentorship', 'data/mentorship.json', {
       projects: data.mentorship.projects.map((p) => ({
         ...p,
-        mentees: p.mentees.map((m, i) => ({ ...m, end: i < p.mentees.length - 1 ? '\\\\' : '' })),
+        mentees: p.mentees.map((m, i) => ({
+          name: m.name,
+          year: m.year,
+          ...(extras.includes('mentee-details') ? { role: m.role, next: m.next } : {}),
+          end: i < p.mentees.length - 1 ? '\\\\' : '',
+        })),
       })),
     }),
     bio('services', 'data/talks.json + data/service.json + data/peer-reviews.json', {

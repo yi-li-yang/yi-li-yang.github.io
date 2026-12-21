@@ -1,0 +1,51 @@
+% SOURCE — you own this file. Edit freely, by hand or by agent.
+% Loads the three typefaces of Yili's visual system from the TTF files kept in this repo
+% (cv/onepage/fonts/, SIL Open Font License, see each family's OFL.txt), so a PDF looks the
+% same on every machine and in CI, where the fonts are not installed.
+%
+% Load this package instead of visual-preference.sty: it loads that style itself, then sets the
+% three type roles from the repo's files. fontspec resolves Path against the compile directory,
+% so this looks in the three places a compile runs from: fonts/ (cv/onepage and build/<slug>),
+% ../fonts/ (build/<slug>/biosketch) and ../onepage/fonts/ (cv/biosketch).
+%
+% When the files are found, visual-preference.sty is loaded with its installed-font check
+% switched off, so it takes its TeX Gyre fallbacks, which this package then replaces. The check
+% has to be off because TeX Live installs a Source Serif 4 whose bold cut is not named
+% "Source Serif 4 SemiBold": the check finds the family, and loading the bold cut then stops
+% the compile (CI, 16 Dec 2026). Under pdfLaTeX this only loads visual-preference.sty.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{vp-brand-fonts}[2026/12/16 brand fonts from the repo]
+\RequirePackage{iftex}
+\iftutex
+  \RequirePackage{fontspec}
+  \def\vp@fontdir{}
+  \IfFileExists{fonts/albert-sans/AlbertSans-Regular.ttf}{\def\vp@fontdir{fonts/}}{%
+    \IfFileExists{../fonts/albert-sans/AlbertSans-Regular.ttf}{\def\vp@fontdir{../fonts/}}{%
+      \IfFileExists{../onepage/fonts/albert-sans/AlbertSans-Regular.ttf}{\def\vp@fontdir{../onepage/fonts/}}{}}}
+  \ifx\vp@fontdir\@empty
+    \PackageWarningNoLine{vp-brand-fonts}{Brand fonts not found. The fonts chosen by visual-preference.sty stay}
+    \RequirePackage{visual-preference}
+  \else
+    \NewCommandCopy\vp@IfFontExistsTF\IfFontExistsTF
+    \RenewDocumentCommand\IfFontExistsTF{m m m}{#3}
+    \RequirePackage{visual-preference}
+    \RenewCommandCopy\IfFontExistsTF\vp@IfFontExistsTF
+    % Text: Albert Sans. Bold is the SemiBold cut (600), as visual-preference.sty sets it.
+    \setmainfont{AlbertSans}[Path=\vp@fontdir albert-sans/, Extension=.ttf,
+      UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]
+    \setsansfont{AlbertSans}[Path=\vp@fontdir albert-sans/, Extension=.ttf,
+      UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]
+    % The medium cut (500), for labels that need weight without bold.
+    \newfontfamily\vpmedium{AlbertSans-Medium}[Path=\vp@fontdir albert-sans/, Extension=.ttf]
+    % Headings: Source Serif 4.
+    \renewfontfamily\vpserif{SourceSerif4}[Path=\vp@fontdir source-serif-4/, Extension=.ttf,
+      UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]
+    % Numbers: IBM Plex Mono.
+    \setmonofont{IBMPlexMono}[Path=\vp@fontdir ibm-plex-mono/, Extension=.ttf,
+      UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-Italic]
+  \fi
+\else
+  \RequirePackage{visual-preference}
+\fi
+\providecommand{\vpmedium}{\relax}
+\endinput

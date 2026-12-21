@@ -14,7 +14,7 @@ const cite = (token) => resolve(normaliseToken(token));
 
 test('the new lists can be cited', () => {
   assert.match(cite('edu:bsc').text, /BSc in Geology/);
-  assert.match(cite('talk:esri-uc').text, /Esri UC Spatial Analytics Summit/);
+  assert.match(cite('talk:esri-uc').text, /Esri User Conference Spatial Analytics Summit/);
   assert.match(cite('mentor:multi-domain-ts').text, /Sandeep Poudel/);
   assert.match(cite('init:pdg').text, /Permafrost Discovery Gateway/);
   assert.match(cite('profile.email').text, /yyl\.eli@gmail\.com/);

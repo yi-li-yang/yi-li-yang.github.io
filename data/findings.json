@@ -1,0 +1,62 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Results of papers, as numbers a statement or letter may quote. A finding belongs to one",
+    "paper in cv/publications.bib (`pub`, checked by the build) and says where it was read",
+    "(`source`). Cited from an application as `find:<id>`, so a figure such as a precision or",
+    "an experiment count is held here once instead of being typed into each statement.",
+    "Write `text` as the paper states it; a statement may round it for a lay reader.",
+    "First entries checked on 17 Dec 2026 against each paper's abstract (arXiv, ESS Open",
+    "Archive, Scientific Data) or, where named, its manuscript repository."
+  ],
+  "entries": [
+    {
+      "id": "circumpolar-prevalence",
+      "pub": "yang2026circumpolarrts",
+      "text": "Retrogressive thaw slumps occupy only 0.1-0.5% of image tiles",
+      "source": "arXiv abstract"
+    },
+    {
+      "id": "circumpolar-experiments",
+      "pub": "yang2026circumpolarrts",
+      "text": "Tuned through 172 controlled experiments: a convolutional network matched every alternative tested (multimodal fusion, foundation-model encoders, masked-autoencoder pretraining) at far less compute; labelled data moved performance most, and a foundation model's advantage appeared only when labels were scarce",
+      "source": "arXiv abstract"
+    },
+    {
+      "id": "circumpolar-heldout",
+      "pub": "yang2026circumpolarrts",
+      "text": "On held-out ecoregions at real-world prevalence: object precision 0.854, object recall 0.516, F1 0.644, area under the precision-recall curve 0.812-0.855",
+      "source": "arXiv abstract (precision, F1, area under the curve); recall from the manuscript repository yi-li-yang/RTSV2_METHODS, 04_results.tex, Table testmetrics"
+    },
+    {
+      "id": "circumpolar-map",
+      "pub": "yang2026circumpolarrts",
+      "text": "Deployed wall-to-wall on 41.6 million PlanetScope tiles over 20.68 million square kilometres, the model produced 19,068 high-confidence detections",
+      "source": "arXiv abstract"
+    },
+    {
+      "id": "circumpolar-ablation",
+      "pub": "yang2026circumpolarrts",
+      "text": "A controlled ablation of 21 candidate input layers, from terrain to vegetation indices, kept only the normalised difference vegetation index (NDVI)",
+      "source": "manuscript repository yi-li-yang/RTSV2_METHODS, supplementary.tex"
+    },
+    {
+      "id": "unified-amazon",
+      "pub": "poudel2026unified",
+      "text": "At held-out sites the unified model outperformed domain-specific baselines for most targets; gains were largest in the data-scarce Amazon, where median Kling-Gupta efficiency for river discharge rose from 0.32 to 0.69",
+      "source": "ESS Open Archive abstract"
+    },
+    {
+      "id": "unified-domains",
+      "pub": "poudel2026unified",
+      "text": "One shared transformer encoder trained across circumpolar Arctic carbon exchange (gross primary productivity and ecosystem respiration), North American rangelands, and river discharge and fire in Amazon river basins",
+      "source": "ESS Open Archive abstract"
+    },
+    {
+      "id": "arts-size",
+      "pub": "yang2025collaborative",
+      "text": "The ARTS dataset holds 23,529 slump-present and 20,434 slump-absent digitisations from 20 standalone datasets, with a Data Curation Framework as a working standard",
+      "source": "Scientific Data abstract"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<# SOURCE — you own this file. Edit freely, by hand or by agent. #>
+<# Biosketch Teaching: each course taught, demonstrated or designed, from data/teaching.json,
+   with the level, class size and dates a faculty application asks for. The section heading is
+   printed here, not in BIOSKETCH.tex, so a record with no teaching entries prints nothing. #>
+<% if entries.length %>
+\begin{rSection}{Teaching}
+<% for t in entries %>
+\textbf{<< t.role >>}, << t.course >>, << t.institution >> \hfill \mbox{<< t.dates >>}
+\begin{indentpar}{0.5cm}
+<< t.level >><% if t.students %>; << t.students >> students<% endif %><% if t.note %>. << t.note >><% endif %>
+\end{indentpar}
+<% endfor %>
+\end{rSection}
+<% endif %>

@@ -1,6 +1,9 @@
 <# SOURCE — you own this file. Edit freely, by hand or by agent. #>
 <# Biosketch Participated Research Initiatives, from data/initiatives.json. #>
 <% for i in initiatives %>
-\textbf{<< i.title >>} << i.text >>
+\textbf{<< i.title >>}
+\begin{indentpar}{0.5cm}
+<< i.text >>
+\end{indentpar}
 
 <% endfor %>

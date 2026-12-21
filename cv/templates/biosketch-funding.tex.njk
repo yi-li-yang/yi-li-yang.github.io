@@ -3,12 +3,12 @@
    data/awards.json. Pending applications are not listed. An in-kind award says what it is held
    as, and an award with a `role` names it on its own line. #>
 <% for a in awards %>
-<< a.title >>: << a.project >>, << a.org >>, \$<< a.amountText >><< a.inKindText >>
-
-<% if a.role %>
-Role: << a.role >>
-
+\textbf{<< a.project >>} \hfill \mbox{<< a.period >>}
+\begin{indentpar}{0.5cm}
+<< a.title >>, << a.org >>, \$<< a.amountText >><< a.inKindText >>.\\
+<% if a.role %>Role: << a.role >>.\\
 <% endif %>
-Overall Objectives: << a.objectives >>
+Objectives: << a.objectives >>
+\end{indentpar}
 
 <% endfor %>
