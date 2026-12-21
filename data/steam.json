@@ -84,7 +84,7 @@
           },
           "rarest": {
             "name": "Sect Elder",
-            "percent": 66.1
+            "percent": 66
           },
           "cover": "assets/steam/1468810.webp"
         },
@@ -98,7 +98,7 @@
           },
           "rarest": {
             "name": "Blotting Out the Sky",
-            "percent": 81.2
+            "percent": 81.3
           },
           "cover": "assets/steam/4115450.webp"
         }
@@ -117,7 +117,7 @@
           },
           "rarest": {
             "name": "My Lucky Day",
-            "percent": 23.9
+            "percent": 23.8
           },
           "cover": "assets/steam/646570.webp"
         },
@@ -173,7 +173,7 @@
           },
           "rarest": {
             "name": "Bug Squisher",
-            "percent": 19
+            "percent": 18.9
           },
           "cover": "assets/steam/788100.webp"
         },
@@ -424,7 +424,7 @@
           },
           "rarest": {
             "name": "Self-reliant",
-            "percent": 61.1
+            "percent": 61
           },
           "cover": "assets/steam/736190.webp"
         },
@@ -565,7 +565,7 @@
           },
           "rarest": {
             "name": "All Prosthetic Tools",
-            "percent": 31.2
+            "percent": 31.1
           },
           "cover": "assets/steam/814380.webp"
         },
@@ -726,7 +726,7 @@
           },
           "rarest": {
             "name": "Let's call it a draw",
-            "percent": 25.5
+            "percent": 25.6
           },
           "cover": "assets/steam/553850.webp"
         },
@@ -768,7 +768,7 @@
           },
           "rarest": {
             "name": "Closest Friends",
-            "percent": 15.3
+            "percent": 15.2
           },
           "cover": "assets/steam/448510.webp"
         },

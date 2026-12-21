@@ -34,7 +34,7 @@ No colour, size or font is typed in the site's own CSS or JS: they use `var(--in
   tiles and uses the one `float` shadow.
 - One filled button per view (the hero's **View Resume**); every other action is underlined text.
 - The name ends with the lichen square, in the header and in the hero.
-- The language chart takes the group colours in order of size: Earth 6 for up to six languages,
+- The language chart (now small, on the right of the GitHub panel) takes the group colours in order of size: Earth 6 for up to six languages,
   Earth 8 for seven or eight, more folded into a neutral "Other".
 
 ## Judgement (not decided by the system)
@@ -96,7 +96,7 @@ Confirm these or add them to the system.
     ranks or scores a skill, because the data holds no level for one. A reader who asks for
     reduced motion sees the tree whole at once.
 14. **Numbers flip in.** Every number on the page (metrics, Featured figures, the GitHub
-    counts, language percentages, and the counts beside skill groups, project tracks and
+    counts and the calendar's total, language percentages, and the counts beside skill groups, project tracks and
     publication filters) flips into its value the first time it scrolls into view, in under a
     second (`js/modules/flip.js`). Only the digits move: separators, signs and units stay
     still, and each digit keeps the width of the one it lands on, so nothing next to a number
@@ -148,3 +148,12 @@ Confirm these or add them to the system.
     folded by Yili's choice: only the heading "Off the clock: I play" shows, with the same
     hairline + / – square as "How it was built", and the games load on the first opening. The
     nav item and any link to #play open it. Without JavaScript it shows unfolded.
+18. **GitHub activity** sits at the foot of Projects, the repositories' section, not under Tools
+    & Environments (Yili's choice). It shows four all-time readouts (repositories, commits, pull
+    requests, code reviews; no stars, by Yili's choice) and the last year's contribution
+    calendar, laid out as GitHub lays out its own (10px squares on a 13px step, rounded at 2px,
+    Mon/Wed/Fri and month labels, "Less … More" key), as Yili asked, but in the system's
+    colours, also as he asked: five steps from `rule` to `lichen`, mixed in oklab, cut at the
+    quartiles of the busy days. The rounded squares break "square corners" on purpose, so the
+    graph reads as GitHub's at once. The language donut is 120px in a narrow right column, the
+    legend one column. Only counts are shown, never a repository's name. `js/modules/github-activity.js`.

@@ -2,6 +2,7 @@
 import { initStats } from './modules/stats.js';
 import { initThoughts } from './modules/thoughts.js';
 import { initSkills } from './modules/skills.js';
+import { initGithubActivity } from './modules/github-activity.js';
 import { initTools } from './modules/tools.js';
 import { initPublications } from './modules/publications.js';
 import { initFlagships } from './modules/flagships.js';
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContact();
   initStats();
   initThoughts();
+  initGithubActivity();
   initSkills();
   initTools();
   initPublications();
