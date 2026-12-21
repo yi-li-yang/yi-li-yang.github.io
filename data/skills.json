@@ -107,7 +107,7 @@
           "items": [
             {
               "id": "time-series-modelling",
-              "label": "Time-series modelling"
+              "label": "Time-Series Modelling"
             }
           ]
         },
@@ -168,7 +168,7 @@
             },
             {
               "id": "scikit-learn",
-              "label": "Scikit-learn"
+              "label": "scikit-learn"
             }
           ]
         },
@@ -258,7 +258,7 @@
             },
             {
               "id": "vscode",
-              "label": "VScode"
+              "label": "VS Code"
             }
           ]
         }

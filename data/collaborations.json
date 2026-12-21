@@ -14,33 +14,56 @@
     "or initiated it) vs 'participant' (contributed to it, someone else convened it). It is not",
     "rendered anywhere; it exists so a cover letter claiming 'I facilitated X' has a source in",
     "the data instead of asserting it in prose. Omitted where the part played is not recorded.",
-    "`stage` similarly keeps an early partnership from being written up as a delivered result."
+    "`stage` similarly keeps an early partnership from being written up as a delivered result.",
+    "",
+    "`manuscripts` lists papers in progress with collaborators that have NO TITLE YET, so they stay",
+    "out of cv/publications.bib (which needs a title) and print in the biosketch under 'Ongoing",
+    "collaborations'. `topic` is Yili's description, not a title; `lead` is the person Yili named.",
+    "Move an entry into cv/publications.bib once the paper has a title, and delete it here."
   ],
   "industry": [
     {
       "id": "petrobras-edinburgh",
-      "partners": "PetroBras $\\times$ U of Edinburgh",
-      "text": "Understanding how oil and water flow in rocks",
-      "logo": { "name": "Petrobras", "url": "https://www.petrobras.com.br", "src": "assets/logos/petrobras.svg", "width": 216, "height": 43 }
+      "partners": "Petrobras $\\times$ University of Edinburgh",
+      "text": "Multiphase flow in porous rock",
+      "logo": {
+        "name": "Petrobras",
+        "url": "https://www.petrobras.com.br",
+        "src": "assets/logos/petrobras.svg",
+        "width": 216,
+        "height": 43
+      }
     },
     {
       "id": "google-woodwell",
       "partners": "Google $\\times$ Woodwell",
-      "text": "Understanding Permafrosts, AlphaEarth and Satellite Embedding",
+      "text": "Permafrost and AlphaEarth satellite embeddings",
       "role": "participant",
-      "logo": { "name": "Google", "url": "https://www.google.com", "src": "https://cdn.simpleicons.org/google", "width": 24, "height": 24 }
+      "logo": {
+        "name": "Google",
+        "url": "https://www.google.com",
+        "src": "https://cdn.simpleicons.org/google",
+        "width": 24,
+        "height": 24
+      }
     },
     {
       "id": "esri-woodwell",
       "partners": "Esri $\\times$ Woodwell",
-      "text": "Understanding Permafrosts and Indigenous Communities",
+      "text": "Permafrost and Indigenous communities",
       "role": "participant",
-      "logo": { "name": "Esri", "url": "https://www.esri.com", "src": "https://cdn.simpleicons.org/esri", "width": 24, "height": 24 }
+      "logo": {
+        "name": "Esri",
+        "url": "https://www.esri.com",
+        "src": "https://cdn.simpleicons.org/esri",
+        "width": 24,
+        "height": 24
+      }
     },
     {
       "id": "microsoft-woodwell",
       "partners": "Microsoft $\\times$ Woodwell",
-      "text": "Planetary Computer, permafrost data \\& compute (early stage)",
+      "text": "Permafrost data and computing on Planetary Computer (early stage)",
       "role": "facilitator",
       "stage": "early"
     }
@@ -80,5 +103,23 @@
         "label": "Harvard Kennedy School"
       }
     ]
+  ],
+  "manuscripts": [
+    {
+      "id": "chen-ice-wedge",
+      "topic": "Ice-wedge polygon data analysis",
+      "lead": "Xiao Chen",
+      "partner": "Arizona State University",
+      "via": "Permafrost Discovery Gateway",
+      "status": "Manuscript in preparation"
+    },
+    {
+      "id": "hsu-rts-initiation",
+      "topic": "Retrogressive thaw slump initiation prediction",
+      "lead": "Chia-Yu Hsu",
+      "partner": "Arizona State University",
+      "via": "Permafrost Discovery Gateway",
+      "status": "Manuscript in preparation"
+    }
   ]
 }

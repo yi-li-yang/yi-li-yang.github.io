@@ -14,7 +14,9 @@
 // The validators run inside loadData(), so a malformed list stops every build with a message
 // that names the entry, before LaTeX or the browser meets it.
 
-const ROLES = new Set(['talk', 'panel', 'participant']);
+// 'interview': a published (or forthcoming) interview about the work. Listed on the CV with an
+// "Interview:" prefix but left out of every count below: it is neither a talk nor a conference.
+const ROLES = new Set(['talk', 'panel', 'participant', 'interview']);
 
 // One person, however their name is spaced or capitalised.
 const personKey = (name) => String(name).trim().replace(/\s+/g, ' ').toLowerCase();
@@ -67,7 +69,7 @@ export function validateTalks(talks) {
 }
 
 export function talkCounts(talks) {
-  const all = (talks.entries ?? []).flatMap((e) => e.occurrences ?? []);
+  const all = (talks.entries ?? []).flatMap((e) => e.occurrences ?? []).filter((o) => o.role !== 'interview');
   const invitedTalksPanels = all.filter((o) => o.invited && (o.role === 'talk' || o.role === 'panel')).length;
   // "conferenceEvents", never "conferences": \conferences and pubCounts().conferences already
   // name the count of conference ABSTRACTS in the .bib, a different number.

@@ -33,9 +33,9 @@ on:
       - '.github/workflows/build-cv.yml'
   workflow_dispatch:
 
-# This workflow and tailor-cv.yml both trigger on `cv/**` and `data/**`, so one push starts
-# both and they race to commit to the same branch. This group only serialises Build CV against
-# itself; the cross-workflow race is handled by rebasing before the push, below.
+# This group serialises Build CV against itself. Another workflow (update-stats, update-
+# previews) can still commit to the same branch while this one runs; rebasing before the push,
+# below, handles that.
 concurrency:
   group: build-cv
   cancel-in-progress: false
@@ -59,9 +59,9 @@ jobs:
       - name: Generate derived artifacts
         run: npm run build
 
-      # One-pager: XeLaTeX + fontspec with the local Lato/Raleway fonts. Compile from the
-      # onepage directory so the class's relative `Path = fonts/...` and \input{generated/...}
-      # resolve.
+      # One-pager: XeLaTeX + fontspec with the brand fonts in cv/onepage/fonts/ (Yili's visual
+      # system, cv/visual-preference/). Compile from the onepage directory so the relative
+      # `Path = fonts/...` and \input{generated/...} resolve.
       - name: Compile one-pager (XeLaTeX)
         uses: xu-cheng/latex-action@v3
         with:
@@ -69,13 +69,15 @@ jobs:
           working_directory: cv/onepage
           latexmk_use_xelatex: true
 
-      # Biosketch: pdfLaTeX + bibtex. \bibliography{../publications} reaches the shared bib one
+      # Biosketch: XeLaTeX + bibtex, so it uses the same brand fonts (vp-brand-fonts.sty finds
+      # them at ../onepage/fonts/). \bibliography{../publications} reaches the shared bib one
       # level up, so allow bibtex to read the parent dir (openin_any) and add it to BIBINPUTS.
-      - name: Compile biosketch (pdfLaTeX + bibtex)
+      - name: Compile biosketch (XeLaTeX + bibtex)
         uses: xu-cheng/latex-action@v3
         with:
           root_file: BIOSKETCH.tex
           working_directory: cv/biosketch
+          latexmk_use_xelatex: true
         env:
           openin_any: a
           openout_any: a
@@ -113,8 +115,7 @@ jobs:
             echo "artifacts unchanged — nothing to commit"
           else
             git commit -m "build: regenerate CV + PDFs [automated] [skip ci]"
-            # Tailor CV runs off the same push and may have landed its own commit while this
-            # run compiled. Without this, our push is rejected and the PDFs are silently lost.
+            # Another workflow may have landed its own commit while this run compiled. Without this, our push is rejected and the PDFs are silently lost.
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

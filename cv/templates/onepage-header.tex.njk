@@ -1,6 +1,9 @@
 <# SOURCE — you own this file. Edit freely, by hand or by agent. #>
 <# One-pager title block: name, credentials and contact line, from data/profile.json. #>
-{\huge \textbf{<< profile.name | upper >>}, << profile.credentials >>}
+<# The name sits in the serif with the lichen stop after it (visual-preference.sty). #>
+{\vpserif\fontsize{24pt}{28pt}\selectfont\bfseries << profile.name >>\vpstop}\hspace{0.6em}{\color{vpmuted}\large << profile.credentials >>}
 
-\href{mailto:<< profile.email >>}{<< profile.email >>} |
-<< profile.phone >> | \faMapMarker << profile.location >>
+\vspace{1pt}
+{\color{vpmuted}\href{mailto:<< profile.email >>}{<< profile.email >>} \textbar{}
+<< profile.phone >> \textbar{} \faMapMarker\ << profile.location >>}
+\vprule

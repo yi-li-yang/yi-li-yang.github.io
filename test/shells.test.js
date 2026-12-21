@@ -62,9 +62,9 @@ test('one-pager education prints the end year of each degree', () => {
 
 test('one-pager header carries name, email, phone and city from the profile', () => {
   const tex = render('onepage/generated/header.tex');
-  assert.match(tex, /\\textbf\{YILI YANG\}, PhD/);
+  assert.match(tex, /\\bfseries Yili Yang\\vpstop\}.*\{\\color\{vpmuted\}\\large PhD\}/);
   assert.match(tex, /\\href\{mailto:yyl\.eli@gmail\.com\}\{yyl\.eli@gmail\.com\}/);
-  assert.match(tex, /\+44 7490334233 \| \\faMapMarker London, UK/);
+  assert.match(tex, /\+44 7490334233 \\textbar\{\} \\faMapMarker\\ London, UK/);
 });
 
 test('one-pager links are built from the profile ids', () => {
@@ -98,7 +98,9 @@ const credits = {
   amount: { value: 70000, currency: 'USD', inKind: 'Cloud credits' },
   period: '2026', project: 'The Project', objectives: 'Cloud use.',
 };
-const withCredits = { ...data, awards: { awards: [...data.awards.awards.filter((a) => !a.amount?.inKind), credits] } };
+// The cash award's role is dropped here so "only then" stays tested whatever data/awards.json says.
+const cashNoRole = data.awards.awards.filter((a) => !a.amount?.inKind).map(({ role, ...a }) => a);
+const withCredits = { ...data, awards: { awards: [...cashNoRole, credits] } };
 const renderWith = (d, suffix) => {
   const job = canonicalJobs(d).find((j) => j.out.endsWith(suffix));
   return env.render(job.template, job.context);
@@ -112,9 +114,9 @@ test('one-pager says an award is in-kind and names your role, and only then', ()
 
 test('biosketch funding says an award is in-kind and names your role, and only then', () => {
   const tex = renderWith(withCredits, 'biosketch/generated/funding.tex');
-  assert.match(tex, /Credit Grant: The Project, Funder, \\\$70,000 in Cloud credits\n\nRole: Collaborator\n\nOverall Objectives: Cloud use\./);
-  assert.equal((tex.match(/^Role:/gm) ?? []).length, 1, 'only the award with a role prints one');
-  assert.match(tex, /Woodwell Climate Research Center, \\\$99,749\n\nOverall Objectives: This project/);
+  assert.match(tex, /\\textbf\{The Project\} \\hfill \\mbox\{2026\}\n\\begin\{indentpar\}\{0\.5cm\}\nCredit Grant, Funder, \\\$70,000 in Cloud credits\.\\\\\nRole: Collaborator\.\\\\\nObjectives: Cloud use\./);
+  assert.equal((tex.match(/Role:/g) ?? []).length, 1, 'only the award with a role prints one');
+  assert.match(tex, /Woodwell Climate Research Center, \\\$99,749\.\\\\\nObjectives: One AI model/);
 });
 
 test('the real data lists the Google.org credits after the cash award, with the role', () => {
@@ -140,14 +142,15 @@ test('shared partials are rendered fresh into the build folder', () => {
 
 test('biosketch talks list marks invited events by role and prints every year', () => {
   const tex = render('biosketch/generated/services.tex');
-  assert.match(tex, /\\item Manuscripts review: \\peerreviews/);
-  assert.match(tex, /\\item Invited panel: Esri UC Spatial Analytics Summit, US \\hfill 2024/);
+  assert.match(tex, /\\item Journal manuscripts reviewed: \\peerreviews/);
+  assert.match(tex, /\\item Invited panel: Esri User Conference Spatial Analytics Summit, US \\hfill 2024/);
   assert.match(tex, /\\item Invited talk: Arctic Carbon Flux Upscaling Workshop, Sweden \\hfill 2024/);
   assert.match(tex, /\\item Invited: Tropical Forest Forever Facility/);
   assert.match(tex, /\\item Invited talk: Permafrost Discovery Gateway Webinar \\hfill 2022/);
-  assert.match(tex, /\\item European Geosciences Union General Assembly, EU \\hfill 2022, 2023, 2024/);
+  assert.match(tex, /\\item European Geosciences Union General Assembly, Europe \\hfill 2022, 2023, 2024/);
   assert.equal((tex.match(/\\item Invited/g) ?? []).length, 7);
-  assert.equal((tex.match(/\\item /g) ?? []).length, 2 + 15);
+  assert.match(tex, /\\item Interview: GIStory series, GISphere \(forthcoming\) \\hfill 2026/);
+  assert.equal((tex.match(/\\item /g) ?? []).length, 2 + 16);
 });
 
 test("biosketch talks list runs newest first by each event's latest year", () => {
@@ -169,11 +172,12 @@ test('biosketch funding prints the award amount and no pending applications', ()
   const tex = render('biosketch/generated/funding.tex');
   assert.ok(
     tex.includes(
-      'Funding for Climate Solutions: A Generic Climate AI Framework for Multi-domain Time Series ' +
-        'Prediction, Woodwell Climate Research Center, \\$99,749',
+      '\\textbf{A Generic Climate AI Framework for Multi-domain Time Series Prediction} \\hfill \\mbox{2025-2026}\n' +
+        '\\begin{indentpar}{0.5cm}\n' +
+        'Funding for Climate Solutions, Woodwell Climate Research Center, \\$99,749.\\\\\nRole: Principal Investigator.',
     ),
   );
-  assert.match(tex, /Overall Objectives: This project will attempt/);
+  assert.match(tex, /Objectives: One AI model for time-series prediction/);
   assert.doesNotMatch(tex, /Pending|Bezos/);
 });
 
@@ -188,25 +192,51 @@ test('biosketch mentorship names each person under each project', () => {
   const tex = render('biosketch/generated/mentorship.tex');
   assert.ok(
     tex.includes(
-      'Multi-domain Timeseries Forecasting\n\\begin{indentpar}{0.5cm}\n' +
+      '\\textbf{Multi-domain time-series forecasting}\n\\begin{indentpar}{0.5cm}\n' +
         'Sandeep Poudel \\hfill2026\\\\\nDogukan Teber \\hfill2025\n\\end{indentpar}',
     ),
   );
-  assert.equal((tex.match(/Marly Bartkus/g) ?? []).length, 2);
+  assert.ok(!tex.includes('high-school intern'), 'the website CV leaves mentee details out');
+  assert.equal((tex.match(/Marlena \(Marly\) Bartkus/g) ?? []).length, 2);
   assert.equal(new Set([...tex.matchAll(/^(.+?) \\hfill\d{4}/gm)].map((m) => m[1])).size, 8);
+});
+
+test('biosketch lists untitled manuscripts under Ongoing collaborations, not as publications', () => {
+  const tex = render('biosketch/generated/ongoing.tex');
+  assert.ok(tex.includes('\\begin{rSection}{Ongoing collaborations}'));
+  assert.ok(
+    tex.includes(
+      '\\textbf{Ice-wedge polygon data analysis} \\hfill \\mbox{Manuscript in preparation}\n' +
+        '\\begin{indentpar}{0.5cm}\nLed by Xiao Chen, with Arizona State University through the Permafrost Discovery Gateway.',
+    ),
+  );
+  assert.ok(tex.includes('Retrogressive thaw slump initiation prediction'));
 });
 
 test('biosketch header, scope and initiatives come from the data', () => {
   assert.ok(
     render('biosketch/generated/header.tex').includes(
-      '\\name{YILI YANG}\n\\address{+44 7490334233\\textbar\\textbar yyang@woodwellclimate.org' +
-        '\\textbar\\textbar ORCID 0000-0002-1791-3899}',
+      '\\name{Yili Yang}\n\\address{+44 7490334233\\vpsep{}yyang@woodwellclimate.org' +
+        '\\vpsep{}ORCID 0000-0002-1791-3899}',
     ),
   );
-  assert.match(render('biosketch/generated/scope.tex'), /^My research develops\/applies advanced AI/m);
+  assert.match(render('biosketch/generated/scope.tex'), /^I build artificial intelligence \(AI\) methods for Earth and climate science/m);
   assert.ok(
     render('biosketch/generated/initiatives.tex').includes(
-      '\\textbf{Permafrost Discovery Gateway} Funded by Google.org',
+      '\\textbf{Permafrost Discovery Gateway}\n\\begin{indentpar}{0.5cm}\nFunded by Google.org',
     ),
   );
+});
+
+test("an application's cvExtras adds mentee roles and destinations to its full CV only", () => {
+  const job = canonicalJobs(data, { extras: ['mentee-details'] }).find((j) =>
+    j.out.endsWith('biosketch/generated/mentorship.tex'),
+  );
+  const tex = env.render(job.template, job.context);
+  assert.ok(
+    tex.includes(
+      'Ridhima Singh, high-school intern; later undergraduate, Massachusetts Institute of Technology \\hfill2023',
+    ),
+  );
+  assert.ok(tex.includes('Sandeep Poudel, PhD candidate intern from Cornell University \\hfill2026'));
 });

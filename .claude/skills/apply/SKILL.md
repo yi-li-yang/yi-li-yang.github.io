@@ -8,6 +8,9 @@ description: Turn a pasted job description into a tailored one-page CV and cover
 Turn a job posting into `applications/drafting/<slug>/` — a tailored one-pager and a cover letter, both
 built by **selecting** facts that already exist in this repo.
 
+The application's sources are committed; its PDFs never are (`applications/**/*.pdf` is
+gitignored). Facts come only from this repository's `data/` and `cv/publications.bib`.
+
 ## The one rule
 
 **You never mint a fact.** Not a skill, not a metric, not a role, not a publication, not an
@@ -83,6 +86,16 @@ plainly in the letter rather than steering around it. A letter that quietly omit
 requirement reads as evasive; one that names it and pivots reads as honest. Never imply
 experience the data layer does not contain.
 
+### 5b. Academic posts: full CV and statements
+
+For a faculty post, set `"cv": "biosketch"` in the manifest (the full CV, never re-selected; `"cvExtras"` may add
+details the website CV leaves out, see `docs/APPLICATIONS.md`) and
+write each requested document as `statements/<name>.json` with its `pageLimit`; key papers get
+one section each with `pub` and `maxWords`. The schema is in `docs/APPLICATIONS.md`. Same rule
+as the letter: every paragraph carries `src`. A fact found outside the repo (a letter in Drive,
+an old course sheet) goes in `to-add.md` with its source for the user to add; never into
+`data/**`.
+
 ### 6. Verify — and do not proceed past red
 
 ```bash
@@ -115,9 +128,9 @@ Show the user:
 
 Then stop. **Never commit.** The user accepts or rejects per item.
 
-After they commit and push, CI compiles the documents and commits them back into the application's
-own folder as `cv.pdf`, `letter.pdf` and `letter.txt` — so one directory holds the posting, the
-selection made from it, and exactly what was sent. Those three are DERIVED: never hand-edit them.
+After they commit and push, CI (`tailor-cv.yml`) compiles the documents as a run artifact.
+Nothing commits a PDF. When they submit, a tag `submitted/<slug>-YYYYMMDD` makes CI attach the PDFs
+to a release, which is the record of what was sent (docs/APPLICATIONS.md).
 
 ## Do not
 

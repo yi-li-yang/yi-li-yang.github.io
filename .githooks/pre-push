@@ -1,7 +1,7 @@
 #!/bin/sh
 # SOURCE — you own this file. Edit freely, by hand or by agent.
 #
-# CI compiles the CVs and commits the PDFs back into applications/<status>/<slug>/. That
+# CI compiles the site's two CVs and commits the PDFs to assets/. That
 # happens minutes after the push, so without this the files exist on the remote and not on
 # your disk until you remember to pull.
 #

@@ -4,35 +4,45 @@
     "Mentorship projects and the people mentored on each. The Mentees count on both CVs and",
     "the site is the number of DISTINCT people here, so one person on two projects counts once.",
     "Spell each person the same way every time: the build fails if one name appears with",
-    "different case or spacing. Ids are cited from an application as `mentor:<project id>`."
+    "different case or spacing. Ids are cited from an application as `mentor:<project id>`.",
+    "",
+    "Optional per person: `role` (what they were while mentored) and `next` (where they went",
+    "afterwards). They print only in an application's full CV whose manifest lists",
+    "`\"cvExtras\": [\"mentee-details\"]`; the website CV leaves them out. Both are part of",
+    "what a `mentor:` citation proves. Roles, levels and destinations of Sandeep Poudel, Marly",
+    "Bartkus and Ridhima Singh are Yili's own words of 16 Dec 2026; each stayed about six",
+    "months. Marly Bartkus publishes as Marlena Bartkus. Sandeep Poudel was already a Cornell",
+    "PhD candidate, so Cornell is where they came from, not where they went. Ridhima Singh is now an MIT undergraduate (Yili, 16 Dec 2026).",
+    "`letter: true` means Yili wrote this person's recommendation letter for where they went next",
+    "(Marly Bartkus, Yili's words of 16 Dec 2026). It is cited, not printed."
   ],
   "projects": [
     {
       "id": "multi-domain-ts",
-      "title": "Multi-domain Timeseries Forecasting",
+      "title": "Multi-domain time-series forecasting",
       "mentees": [
-        { "name": "Sandeep Poudel", "year": 2026 },
+        { "name": "Sandeep Poudel", "year": 2026, "role": "PhD candidate intern from Cornell University" },
         { "name": "Dogukan Teber", "year": 2025 }
       ]
     },
     {
       "id": "labelling-workflow",
-      "title": "Satellite Image Labelling Workflow and Training Image Generation",
+      "title": "Satellite image labelling workflow and training image generation",
       "mentees": [
         { "name": "Robb Young", "year": 2025 },
-        { "name": "Marly Bartkus", "year": 2025 }
+        { "name": "Marlena (Marly) Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta", "letter": true }
       ]
     },
     {
       "id": "esri-label-curation",
-      "title": "Deep Learning label data curation for ESRI-Woodwell Collaboration",
+      "title": "Training data curation for deep learning in the Esri–Woodwell collaboration",
       "mentees": [
-        { "name": "Marly Bartkus", "year": 2025 }
+        { "name": "Marlena (Marly) Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta", "letter": true }
       ]
     },
     {
       "id": "sam-digitisation",
-      "title": "Automatic Improvement of Geospatial Digitisation using Segment Anything Model",
+      "title": "Automating geospatial digitisation with the Segment Anything Model",
       "mentees": [
         { "name": "Arav Agarwal", "year": 2025 },
         { "name": "Milagros Becerra", "year": 2025 }
@@ -40,16 +50,16 @@
     },
     {
       "id": "rts-volume-dem",
-      "title": "Estimation of the Volumetric Loss of Retrogressive Thaw Slumps using DEM",
+      "title": "Estimating the volume lost by retrogressive thaw slumps from digital elevation models (DEMs)",
       "mentees": [
         { "name": "Margo Moceyunas", "year": 2024 }
       ]
     },
     {
       "id": "vit-rts",
-      "title": "Using Vision-Transformer to segment Retrogressive Thaw Slumps on Remote Sensing Imagery",
+      "title": "Segmenting retrogressive thaw slumps in remote sensing imagery with vision transformers",
       "mentees": [
-        { "name": "Ridhima Singh", "year": 2023 }
+        { "name": "Ridhima Singh", "year": 2023, "role": "high-school intern", "next": "undergraduate, Massachusetts Institute of Technology" }
       ]
     }
   ]

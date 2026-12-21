@@ -52,10 +52,10 @@ jobs:
           fi
 
       # A push made with GITHUB_TOKEN never triggers another workflow, so the commit above
-      # does not start Build CV or Tailor CV the way a human push to data/ would, and the PDFs
-      # keep printing last month's citation, repo and commit counts. workflow_dispatch is the
-      # one event GITHUB_TOKEN may fire. Tailor CV with no slug rebuilds every drafting
-      # application; submitted/ stays frozen.
+      # does not start Build CV the way a human push to data/ would, and the PDFs keep
+      # printing last month's citation, repo and commit counts. workflow_dispatch is the one
+      # event GITHUB_TOKEN may fire. Tailor CV with no slug rebuilds every drafting
+      # application as an artifact; submitted/ stays frozen in its releases.
       - name: Rebuild the CVs from the new stats
         if: steps.commit.outputs.pushed == 'true'
         env:

@@ -4,8 +4,8 @@
    then data/talks.json, newest event first. An invited event carries its role as a prefix:
    "Invited talk:", "Invited panel:" or "Invited:" (attended, no talk). #>
 \begin{itemize}
-    \item Manuscripts review: \peerreviews
-    \item NSF Proposal review: \nsfreviews
+    \item Journal manuscripts reviewed: \peerreviews
+    \item NSF proposals reviewed: \nsfreviews
 <% for t in talks %>
     \item << t.prefix >><< t.name >><< t.placeText >> \hfill << t.years >>
 <% endfor %>

@@ -5,13 +5,19 @@
 // An application's STATUS is its directory: applications/{drafting,submitted,closed}/<slug>/.
 // The directory tree is the record — there is no index file to drift out of sync with it.
 //
+// The sources of an application (job.md, manifest.json, letter.json, statements/*.json) are
+// committed here; its PDFs are not. CI builds them as artifacts, and a submission tag
+// (submitted/<slug>-YYYYMMDD) attaches them to a release (.github/workflows/tailor-cv.yml).
+// APPLICATIONS_DIR can point the commands at an applications/ folder elsewhere; by default it
+// is this repository's own.
+//
 // That layout has exactly one hazard: an application's path changes when its status does. If
 // commands took paths, every status change would break muscle memory and half the docs. So no
 // command ever takes a status — they take a slug, and this module finds it. Promoting an
 // application from drafting to submitted changes nothing about how you build it.
 
 import { readdirSync, existsSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { ROOT } from './data.js';
 
 export const STATUSES = ['drafting', 'submitted', 'closed'];
@@ -24,7 +30,38 @@ export const STATUSES = ['drafting', 'submitted', 'closed'];
 // tailor-cv.yml. Local and CI scope differ on purpose; this constant is the local one.
 export const BUILDABLE = ['drafting', 'submitted'];
 
-const APPS = join(ROOT, 'applications');
+// Which CV an application sends, named by manifest.cv:
+//   onepage    (the default) a one-pager tailored from the manifest's selections
+//   biosketch  the full academic CV, cv/biosketch/BIOSKETCH.tex, rendered from the data.
+//              Never re-selected or reworded: a faculty post asks for the whole record. It
+//              may only add the details manifest.cvExtras switches on (CV_EXTRAS below).
+// manifest.cv may also be a list, such as ["biosketch", "onepage"]: the first is the CV of
+// record (cv.pdf); each other is built beside it as cv-<kind>.pdf.
+export const CV_KINDS = ['onepage', 'biosketch'];
+
+// Extra details an application's full CV may show beyond the website CV, named by
+// manifest.cvExtras. The website CV is the general version; an application's CV is a
+// tailored version, so a fact that suits one application can be shown there alone. The
+// facts themselves live once, in data/**; an extra only switches on printing them.
+export const CV_EXTRAS = {
+  'mentee-details': "each mentee's role and where they went next (data/mentorship.json role, next)",
+};
+export const cvExtras = (manifest) => manifest.cvExtras ?? [];
+export const cvKinds = (manifest) => {
+  const v = manifest.cv ?? 'onepage';
+  return Array.isArray(v) ? v : [v];
+};
+export const cvKind = (manifest) => cvKinds(manifest)[0];
+
+export const APPS = process.env.APPLICATIONS_DIR
+  ? resolve(process.env.APPLICATIONS_DIR)
+  : join(ROOT, 'applications');
+
+// Where an application lives, relative to ROOT and with forward slashes, because callers build
+// output paths from it (`${app.rel}/letter.md`) and pass them to writers that join them to ROOT.
+// When APPLICATIONS_DIR is outside ROOT this starts with `../`, which those joins handle.
+export const appRel = (status, slug) =>
+  relative(ROOT, join(APPS, status, slug)).split(sep).join('/');
 
 const slugsIn = (status) => {
   const dir = join(APPS, status);
@@ -54,8 +91,8 @@ export function findApplication(slug) {
   if (!hits.length) return null;
 
   const status = hits[0];
-  const rel = `applications/${status}/${slug}`;
-  return { slug, status, rel, dir: join(ROOT, rel) };
+  const rel = appRel(status, slug);
+  return { slug, status, rel, dir: join(APPS, status, slug) };
 }
 
 /** Every application, newest-status-first, with its manifest.meta for display. */
@@ -63,10 +100,11 @@ export function listApplications() {
   const out = [];
   for (const status of STATUSES) {
     for (const slug of slugsIn(status).sort()) {
-      const rel = `applications/${status}/${slug}`;
+      const rel = appRel(status, slug);
+      const dir = join(APPS, status, slug);
       let meta = {};
       try {
-        meta = JSON.parse(readFileSync(join(ROOT, rel, 'manifest.json'), 'utf8')).meta ?? {};
+        meta = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')).meta ?? {};
       } catch {
         // A manifest that won't parse is still an application worth listing — `npm run apps`
         // should show it as broken rather than pretend it isn't there.
@@ -76,13 +114,13 @@ export function listApplications() {
         slug,
         status,
         rel,
-        dir: join(ROOT, rel),
+        dir,
         meta,
-        hasLetter: existsSync(join(ROOT, rel, 'letter.json')),
-        // CI compiles these and commits them back here, so their presence answers "has this
-        // actually been built, or is it still just a manifest?" — the question you have when
-        // you are about to send something.
-        hasPdf: existsSync(join(ROOT, rel, 'cv.pdf')),
+        hasLetter: existsSync(join(dir, 'letter.json')),
+        // PDFs are no longer committed anywhere: CI builds them, and a submitted version is
+        // kept as a release of this repository. So this answers "is there a
+        // local build to look at?", from build/<slug>/.
+        hasPdf: existsSync(join(ROOT, 'build', slug, 'documents.json')),
       });
     }
   }

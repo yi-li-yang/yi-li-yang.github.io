@@ -1,0 +1,49 @@
+<# SOURCE — you own this file. Edit freely, by hand or by agent. #>
+<# One statement of an academic application (research plan, teaching statement, EDI statement,
+   key papers) — the WHOLE document, rendered once per applications/<…>/statements/<name>.json.
+
+   Styled with Yili's visual system, as the manual's "CV, letters and papers" surface: paper
+   ground, ink text, Source Serif 4 headings, Albert Sans text, IBM Plex Mono numbers, and the
+   light lichen only in the rule under the header and in the stop after the name.
+   visual-preference.sty (cv/visual-preference/, copied in by tailor.js) sets the colours and
+   loads the brand faces when the system has them, or its TeX Gyre fallbacks when it does not.
+   Compiled with XeLaTeX (Tectonic in CI). 11 pt on A4 with 2 cm margins; page limits are
+   checked by CI from the compile log.
+
+   Every paragraph is checked by scripts/verify-application.js before this renders. A section
+   with `pub` prints the full reference from cv/publications.bib above its paragraphs. #>
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[left=2cm,top=2cm,right=2cm,bottom=2cm]{geometry}
+\usepackage{vp-brand-fonts} % loads visual-preference.sty, then the brand fonts
+\usepackage{parskip}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=vpink,linkcolor=vpink]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\linespread{1.0}
+\pagestyle{plain}
+\titleformat{\section}{\vpserif\large\bfseries\color{vpink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.2em}
+
+\begin{document}
+
+{\vpserif\Large\bfseries << title >>}\hfill {\large << author >>\vpstop}
+\vspace{-0.2em}
+\vprule
+
+<% for s in sections %>
+<% if s.heading %>
+\section*{<< s.heading >>}
+<% endif %>
+<% if s.reference %>
+{\color{vpmuted}<< s.reference >>}
+
+<% endif %>
+<% for p in s.paragraphs %>
+<< p.text >>
+
+<% endfor %>
+<% endfor %>
+\end{document}
