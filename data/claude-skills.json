@@ -9,7 +9,7 @@
     {
       "name": "auto-note-taking",
       "owner": "yili-skills",
-      "description": "Use when the user wants the core of a piece of material taken in and kept as a note for later: a video, a podcast, an interview, a talk, an article or a thread, in any words and any language, including a link they watched only part of.",
+      "description": "Use when the user wants the core of a piece of material taken in and kept as a note for later: a video, a podcast, an interview, a talk, an article or a thread, including a link they watched only part of.",
       "url": "https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/auto-note-taking",
       "image": ""
     },

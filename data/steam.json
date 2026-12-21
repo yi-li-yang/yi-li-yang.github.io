@@ -354,7 +354,7 @@
           },
           "rarest": {
             "name": "Not enough space",
-            "percent": 11.6
+            "percent": 11.5
           },
           "cover": "assets/steam/780310.webp"
         },
@@ -565,7 +565,7 @@
           },
           "rarest": {
             "name": "All Prosthetic Tools",
-            "percent": 31.2
+            "percent": 31.1
           },
           "cover": "assets/steam/814380.webp"
         },
@@ -768,7 +768,7 @@
           },
           "rarest": {
             "name": "Closest Friends",
-            "percent": 15.3
+            "percent": 15.2
           },
           "cover": "assets/steam/448510.webp"
         },
@@ -913,7 +913,7 @@
           },
           "rarest": {
             "name": "The Post Guides the Present",
-            "percent": 18.1
+            "percent": 18
           },
           "cover": "assets/steam/1850570.webp"
         },
