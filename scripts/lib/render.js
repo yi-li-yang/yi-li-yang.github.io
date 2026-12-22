@@ -90,6 +90,17 @@ env.addFilter('skillline', (items) =>
   (items ?? []).map((i) => `\\mbox{${i.label}}`).join('\\discretionary{}{}{|}'),
 );
 
+// A DOI written in prose ("doi:10.18739/A26970107") is one unbreakable word to TeX, so a long
+// one runs past the right margin. Wrap each in \href{..}{\nolinkurl{..}}: xurl (loaded by the
+// template) lets it break at any character, and it becomes a link. Same treatment as
+// statements.js gives a publication's DOI. Data keeps the plain text, so the website is unchanged.
+env.addFilter('doilinks', (s) =>
+  String(s ?? '').replace(
+    /doi:(10\.\d{4,9}\/[^\s,;()]+)/g,
+    (_, d) => `\\href{https://doi.org/${d}}{\\nolinkurl{doi:${d}}}`,
+  ),
+);
+
 // Strip LaTeX back to readable plain text, for the cover letter's .txt and .md twins. The
 // function lives in scripts/lib/text.js, shared with the site's data/site.json.
 env.addFilter('untex', untex);

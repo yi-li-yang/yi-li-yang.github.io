@@ -4,7 +4,7 @@
 
 \begin{itemize}
 <% for b in job.biosketch.bullets %>
-    \item << b.text >>
+    \item << b.text | doilinks >>
 <% endfor %>
 \end{itemize}
 
