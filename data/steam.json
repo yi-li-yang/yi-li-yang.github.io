@@ -201,7 +201,7 @@
           },
           "rarest": {
             "name": "The Eagle Has Landed",
-            "percent": 39.1
+            "percent": 39
           },
           "cover": "assets/steam/1054490.webp"
         }
@@ -297,8 +297,8 @@
             "total": 320
           },
           "rarest": {
-            "name": "Padishah Efendim",
-            "percent": 2.2
+            "name": "Limited Edition",
+            "percent": 4.2
           },
           "cover": "assets/steam/289070.webp"
         },
@@ -354,7 +354,7 @@
           },
           "rarest": {
             "name": "Not enough space",
-            "percent": 11.5
+            "percent": 11.6
           },
           "cover": "assets/steam/780310.webp"
         },
@@ -565,7 +565,7 @@
           },
           "rarest": {
             "name": "All Prosthetic Tools",
-            "percent": 31.1
+            "percent": 31.2
           },
           "cover": "assets/steam/814380.webp"
         },
@@ -593,7 +593,7 @@
           },
           "rarest": {
             "name": "Arena Grande",
-            "percent": 22.3
+            "percent": 22.2
           },
           "cover": "assets/steam/1285190.webp"
         },
@@ -754,7 +754,7 @@
           },
           "rarest": {
             "name": "Force Triangulated",
-            "percent": 8
+            "percent": 7.9
           },
           "cover": "assets/steam/1426210.webp"
         },
@@ -768,7 +768,7 @@
           },
           "rarest": {
             "name": "Closest Friends",
-            "percent": 15.2
+            "percent": 15.1
           },
           "cover": "assets/steam/448510.webp"
         },
@@ -796,7 +796,7 @@
           },
           "rarest": {
             "name": "Where's My Honey?",
-            "percent": 41.4
+            "percent": 41.3
           },
           "cover": "assets/steam/105600.webp"
         },
