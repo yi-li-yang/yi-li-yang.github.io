@@ -28,7 +28,12 @@ Skip on the title alone, without reading further:
 
 ## Then judge what is left
 
-Any sector counts, finance and quant included, when the skill set fits. Ask five questions:
+Any sector counts when the skill set fits, finance included, except quantitative trading and
+research roles, which test on interview puzzles rather than this skill set. Industry roles in AI
+come first. University faculty posts are considered only when the post is exceptionally good:
+close to the research, at a strong department, with a real chance.
+
+Ask five questions:
 
 1. **Fit.** Does the work use the core skills: applied machine learning on large, messy,
    real-world data (images, time series, geospatial), end-to-end delivery, Python and PyTorch?
@@ -54,7 +59,7 @@ Then give one of three answers, with the one reason that decides it:
 
 ## What the email watch sends
 
-Every two days, one short brief. It names only the roles that are clearly worth applying for,
+Once a week, on Tuesday at 08:00 London time, one short brief. It names only the roles that are clearly worth applying for,
 with the one reason for each. "Maybe" roles are not reported. When nothing is clearly worth it,
 the brief says so in one line.
 
@@ -68,3 +73,7 @@ anything personal stay in the owner's private notes, never in this repo.
 Every posting that reaches `/apply` gets a folder, so the record stays complete: an application
 that was rejected moves to `closed/` with `npm run app:status -- <slug> closed`. The email watch
 reads `npm run apps` so it never recommends a role already applied to.
+
+After submitting, add `notes.md` to the application's folder: what carries over to the next
+application of that kind and what the process taught. Read the notes of a similar past
+application before starting a new one.

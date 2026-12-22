@@ -1,7 +1,7 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-21T17:10:46.973Z",
+  "generatedAt": "2026-12-22T15:07:55.578Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 21,
@@ -745,7 +745,7 @@
           "isOwner": true
         }
       ],
-      "venue": "Preprint, Earth and Space Science Open Archive",
+      "venue": "Preprint, Earth and Space Science Open Archive; submitted to Artificial Intelligence for the Earth Systems",
       "year": 2026,
       "doi": "10.22541/essoar.15012181/v1",
       "url": "https://doi.org/10.22541/essoar.15012181/v1",

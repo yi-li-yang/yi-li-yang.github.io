@@ -30,14 +30,14 @@
       "title": "Satellite image labelling workflow and training image generation",
       "mentees": [
         { "name": "Robb Young", "year": 2025 },
-        { "name": "Marlena (Marly) Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta", "letter": true }
+        { "name": "Marlena (Marly) Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "PhD student, University of Alberta", "letter": true }
       ]
     },
     {
       "id": "esri-label-curation",
       "title": "Training data curation for deep learning in the Esri–Woodwell collaboration",
       "mentees": [
-        { "name": "Marlena (Marly) Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "graduate student, University of Alberta", "letter": true }
+        { "name": "Marlena (Marly) Bartkus", "year": 2025, "role": "assistant, master's graduate", "next": "PhD student, University of Alberta", "letter": true }
       ]
     },
     {
