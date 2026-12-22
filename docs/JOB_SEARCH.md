@@ -68,3 +68,7 @@ anything personal stay in the owner's private notes, never in this repo.
 Every posting that reaches `/apply` gets a folder, so the record stays complete: an application
 that was rejected moves to `closed/` with `npm run app:status -- <slug> closed`. The email watch
 reads `npm run apps` so it never recommends a role already applied to.
+
+After submitting, add `notes.md` to the application's folder: what carries over to the next
+application of that kind and what the process taught. Read the notes of a similar past
+application before starting a new one.
