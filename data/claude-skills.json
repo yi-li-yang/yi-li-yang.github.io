@@ -21,13 +21,6 @@
       "image": ""
     },
     {
-      "name": "i-think-like-this",
-      "owner": "yili-skills",
-      "description": "How do I reason, and how do I judge what is true, including what I am told?",
-      "url": "https://github.com/yi-li-yang/skills/tree/HEAD/plugins/yili-skills/skills/i-think-like-this",
-      "image": ""
-    },
-    {
       "name": "interview-me-before-answer",
       "owner": "yili-skills",
       "description": "Who is asking, and how do they decide?",
