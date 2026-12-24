@@ -64,7 +64,7 @@
           },
           "rarest": {
             "name": "The Fairy Couple",
-            "percent": 15.6
+            "percent": 15.5
           },
           "cover": "assets/steam/1638220.webp"
         },
@@ -438,7 +438,7 @@
           },
           "rarest": {
             "name": "Peer-Reviewed",
-            "percent": 14.4
+            "percent": 14.2
           },
           "cover": "assets/steam/535930.webp"
         },
@@ -476,7 +476,7 @@
           },
           "rarest": {
             "name": "Gardener",
-            "percent": 4.8
+            "percent": 4.7
           },
           "cover": "assets/steam/868360.webp"
         },
@@ -913,7 +913,7 @@
           },
           "rarest": {
             "name": "The Post Guides the Present",
-            "percent": 18.1
+            "percent": 18
           },
           "cover": "assets/steam/1850570.webp"
         },
