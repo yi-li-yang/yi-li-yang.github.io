@@ -45,14 +45,14 @@
       "stats": [
         { "value": "19,068", "label": "high-confidence slumps mapped" },
         { "value": "41.6M", "label": "satellite tiles scanned" },
-        { "value": "0.94", "label": "PR-AUC, 3-seed ensemble" }
+        { "value": "0.81–0.86", "label": "PR-AUC on regions the model had never seen" }
       ],
       "story": [
         {
           "kicker": "Science",
           "title": "Referee-proof by design",
-          "body": "Leakage-free spatial splits, three-seed ensembles, object metrics corrected to the minimum mapping unit, and a full pre-launch audit. Benchmarked head-to-head against SAM2 and satellite foundation models up to 6.7B parameters: the purpose-built 30M-parameter UNet++ wins at a fraction of the compute.",
-          "foot": "PR-AUC — UNet++ 0.92 · ViT-L 0.92 · 7B frozen 0.76 · SAM2 0.56"
+          "body": "Leakage-free spatial splits, three-seed ensembles, object metrics corrected to the minimum mapping unit, and a full pre-launch audit. Benchmarked head-to-head against SAM2 and satellite foundation models up to 6.7B parameters: the purpose-built 30M-parameter UNet++ matched the best of them at a fraction of the compute.",
+          "foot": "Validation PR-AUC — UNet++ 0.92 · ViT-L 0.92 · SAM2 0.90 · 7B frozen 0.76"
         },
         {
           "kicker": "Engineering",

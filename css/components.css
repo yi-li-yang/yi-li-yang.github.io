@@ -1278,6 +1278,7 @@ a.gh-readout:hover .gh-readout-label {
 .flagship-stat dd {
   font-family: var(--font-mono);
   font-size: 25px;
+  white-space: nowrap; /* a range such as 0.81–0.86 stays on one line */
   font-weight: 400;
   line-height: 1.15;
   color: var(--ink);
