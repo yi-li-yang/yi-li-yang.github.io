@@ -1,0 +1,237 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Google DeepMind, Scientist Developer Relations. The screening line is seven years of educational",
+    "content. The honest claim is teaching, workshops and talks in seven calendar years since 2017,",
+    "beside the main job: 2017, 2018, 2019, 2021, 2022, 2023, 2024 (data/teaching.json, talks.json).",
+    "KNOWN GAPS, named in the letter: no developer relations post, no public tutorial, no life science."
+  ],
+  "meta": {
+    "company": "Google DeepMind",
+    "role": "Scientist Developer Relations",
+    "date": "2026-12-24",
+    "note": "London. Google Careers form not read. No closing date stated.",
+    "source": "applications/drafting/google-deepmind-scientist-developer-relations/job.md"
+  },
+  "skills": [
+    {
+      "group": "domains",
+      "lines": [
+        [
+          "ai-for-science"
+        ],
+        [
+          "earth-foundation-models"
+        ],
+        [
+          "geosciences",
+          "remote-sensing"
+        ],
+        [
+          "machine-learning"
+        ],
+        [
+          "image-segmentation"
+        ],
+        [
+          "object-detection"
+        ],
+        [
+          "time-series-modelling"
+        ]
+      ]
+    },
+    {
+      "group": "tech-stack",
+      "lines": [
+        [
+          "google-earth-engine",
+          "qgis"
+        ],
+        [
+          "gcp",
+          "arcgis-pro"
+        ],
+        [
+          "python",
+          "pytorch",
+          "scikit-learn"
+        ],
+        [
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        [
+          "google-colab"
+        ]
+      ]
+    },
+    {
+      "group": "engineering",
+      "lines": [
+        [
+          "git",
+          "docker",
+          "github-actions"
+        ],
+        [
+          "agentic-coding"
+        ]
+      ]
+    }
+  ],
+  "publications": [
+    "yang2026keeping",
+    "yang2025collaborative",
+    "yang2023mappingb"
+  ],
+  "awards": [
+    "fcs-2025"
+  ],
+  "collaborations": {
+    "industry": [],
+    "academic": []
+  },
+  "experience": [
+    {
+      "role": "AI Scientist -- Geospatial \\& Remote Sensing",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "Woodwell Climate Research Center",
+          "Jan 2022 - Present | Falmouth, MA, USA (remote, from London)"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "teach:woodwell-ml-workshops",
+              "exp:woodwell.b11",
+              "exp:woodwell.b12"
+            ],
+            "text": "Designed and led a machine learning workshop series for 15-20 researchers (2022, 2023); wrote training materials for interns"
+          },
+          {
+            "src": [
+              "talk:esri-uc",
+              "talk:cyber2a",
+              "talk:acfu-workshop",
+              "talk:rmets-webinar",
+              "talk:pdg-webinar"
+            ],
+            "text": "Gave five invited talks or panels: Esri User Conference and two research workshops (2024), and two webinars (2022)"
+          },
+          {
+            "src": [
+              "talk:egu"
+            ],
+            "text": "Spoke at the European Geosciences Union assembly (2023, 2024)"
+          },
+          {
+            "src": [
+              "collab:google-woodwell",
+              "talk:geo-for-good"
+            ],
+            "text": "Took part in Woodwell's collaboration with Google on AlphaEarth, and in Google's Geo for Good Summit in 2022, 2023 and 2025"
+          },
+          {
+            "src": [
+              "init:geoai-challenge"
+            ],
+            "text": "Co-hosted the Cyber2A Arctic Challenge, an AI challenge on detecting permafrost thaw, with Arizona State University"
+          },
+          {
+            "src": [
+              "exp:woodwell.b2",
+              "find:arts-size"
+            ],
+            "text": "Merged 20 datasets of thaw slumps (landslides in thawing permafrost) into one open dataset with a published data standard"
+          },
+          {
+            "src": [
+              "exp:woodwell.b4",
+              "repo:interactive-sam2",
+              "pub:yang2026keeping"
+            ],
+            "text": "Published an interactive tool that labels satellite images with the help of the Segment Anything Model"
+          },
+          {
+            "src": [
+              "exp:woodwell.b1",
+              "exp:woodwell.b13"
+            ],
+            "text": "Led the first circumpolar map of thaw slumps, from 41.6M satellite image tiles on Google Cloud; the data are open"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Open-source projects",
+      "onepage": {
+        "descript": "| github.com/yi-li-yang",
+        "location": [],
+        "bullets": [
+          {
+            "src": [
+              "repo:yi-li-yang.github.io",
+              "skill:agentic-coding"
+            ],
+            "text": "Built a document pipeline: a language model drafts from a store of facts, and the build fails if a cited fact does not exist"
+          },
+          {
+            "src": [
+              "flagship:atlas",
+              "flagship:atlas.data"
+            ],
+            "text": "Designed and built Livability Atlas, a live web map that scores London by the user's own priorities; new data go live only if quality checks pass"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Data Science Fellow",
+      "onepage": {
+        "descript": "| Faculty.ai",
+        "location": [
+          "Sep 2021 - Dec 2021 | London, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:faculty.o1",
+              "exp:faculty.b1",
+              "talk:faculty-demo-day"
+            ],
+            "text": "Full-time data science fellowship with a placement on a client project; gave a talk at the demo day"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Doctoral Researcher",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "International Centre for Carbonate Reservoirs",
+          "Sep 2017 - Sep 2020 | Edinburgh, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "teach:iccr-microct-2017",
+              "teach:edinburgh-cyprus-2019"
+            ],
+            "text": "Taught a Python image processing course to Petrobras staff (2017); assisted an undergraduate field course (2019)"
+          },
+          {
+            "src": [
+              "talk:agu",
+              "talk:interpore"
+            ],
+            "text": "Spoke at the American Geophysical Union Fall Meeting (2018) and the InterPore Annual Meeting (2019)"
+          }
+        ]
+      }
+    }
+  ]
+}

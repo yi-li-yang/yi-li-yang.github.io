@@ -1,0 +1,218 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "AI Security Institute, Pace of Progress, engineer track. The selection leans on a tested data",
+    "pipeline, one project led from the training data to the preprint, held-out evaluation and a live dashboard.",
+    "The cover letter and the three answers are for the applicant to write: the institute asks that",
+    "the statements be their own. No draft of them is kept here.",
+    "KNOWN GAPS: no measurement of AI capability (proposed in ../faculty-senior-data-scientist-ai-safety/to-add.md), no Bayesian or econometric models."
+  ],
+  "meta": {
+    "company": "AI Security Institute",
+    "role": "Research Engineer, Pace of Progress",
+    "date": "2026-12-24",
+    "note": "London, hybrid. Closes 17 January 2027, 11pm.",
+    "source": "applications/drafting/aisi-research-engineer-pace-of-progress/job.md"
+  },
+  "skills": [
+    {
+      "group": "domains",
+      "lines": [
+        [
+          "machine-learning"
+        ],
+        [
+          "time-series-modelling"
+        ],
+        [
+          "earth-foundation-models"
+        ],
+        [
+          "ai-for-science"
+        ],
+        [
+          "geospatial-info-science"
+        ]
+      ]
+    },
+    {
+      "group": "tech-stack",
+      "lines": [
+        [
+          "python",
+          "pytorch",
+          "scikit-learn"
+        ],
+        [
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        [
+          "gcp"
+        ]
+      ]
+    },
+    {
+      "group": "engineering",
+      "lines": [
+        [
+          "git",
+          "docker",
+          "github-actions"
+        ],
+        [
+          "agentic-coding"
+        ],
+        [
+          "claude-code-skills"
+        ]
+      ]
+    }
+  ],
+  "publications": [
+    "yang2026circumpolarrts",
+    "yang2025collaborative",
+    "li2024segment"
+  ],
+  "awards": [
+    "fcs-2025"
+  ],
+  "collaborations": {
+    "industry": [],
+    "academic": []
+  },
+  "experience": [
+    {
+      "role": "AI Scientist -- Geospatial \\& Remote Sensing",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "Woodwell Climate Research Center",
+          "Jan 2022 - Present | Falmouth, MA, USA (remote, from London)"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:woodwell.b1",
+              "exp:woodwell.b13",
+              "flagship:rts",
+              "pub:yang2026circumpolarrts"
+            ],
+            "text": "Led the first circumpolar map of thaw slumps (landslides in thawing permafrost) from the training data to the preprint, as first author"
+          },
+          {
+            "src": [
+              "find:circumpolar-experiments"
+            ],
+            "text": "Led 172 controlled experiments: more labels helped most, and foundation models were better only when labels were scarce"
+          },
+          {
+            "src": [
+              "find:circumpolar-heldout"
+            ],
+            "text": "Tested the final model in regions it had not seen, with slumps as rare as in nature: precision 0.85, but recall only 0.52"
+          },
+          {
+            "src": [
+              "pub:li2024segment"
+            ],
+            "text": "Co-authored a test of how well a foundation model, the Segment Anything Model, generalises to permafrost images"
+          },
+          {
+            "src": [
+              "exp:woodwell.b2",
+              "find:arts-size"
+            ],
+            "text": "Merged 20 separate datasets into one benchmark with a documented standard, published for others to use"
+          },
+          {
+            "src": [
+              "exp:woodwell.b13",
+              "flagship:rts",
+              "flagship:rts.engineering"
+            ],
+            "text": "Led a run over 41.6M image tiles on 32 cloud GPUs, with none lost or counted twice; the code runs in Docker and has 338 automated tests"
+          },
+          {
+            "src": [
+              "exp:woodwell.o2",
+              "award:fcs-2025",
+              "find:unified-domains",
+              "find:unified-amazon"
+            ],
+            "text": "Principal Investigator of a funded project on one time-series model for several domains; it beat single-domain models for most targets"
+          },
+          {
+            "src": [
+              "exp:woodwell.b11",
+              "exp:woodwell.b12",
+              "teach:woodwell-ml-workshops"
+            ],
+            "text": "Led machine learning workshops for 15-20 researchers with very different backgrounds; mentored interns"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Open-source projects",
+      "onepage": {
+        "descript": "| github.com/yi-li-yang",
+        "location": [],
+        "bullets": [
+          {
+            "src": [
+              "flagship:atlas",
+              "flagship:atlas.data"
+            ],
+            "text": "Designed and built Livability Atlas, a live web map that scores London by the user's own priorities; new data go live only if quality checks pass"
+          },
+          {
+            "src": [
+              "repo:yi-li-yang.github.io",
+              "skill:agentic-coding"
+            ],
+            "text": "Built a document pipeline: a language model drafts from a store of facts, and the build fails if a cited fact does not exist"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Data Science Fellow",
+      "onepage": {
+        "descript": "| Faculty.ai",
+        "location": [
+          "Sep 2021 - Dec 2021 | London, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:faculty.o1",
+              "exp:faculty.b1"
+            ],
+            "text": "Technical and commercial training as a data scientist, then a placement on a client project"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Doctoral Researcher",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "International Centre for Carbonate Reservoirs",
+          "Sep 2017 - Sep 2020 | Edinburgh, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:iccr.o1",
+              "exp:iccr.o2"
+            ],
+            "text": "Algorithms for petrophysical calculation and simulation; deep learning segmentation of rock images"
+          }
+        ]
+      }
+    }
+  ]
+}

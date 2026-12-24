@@ -1,0 +1,79 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "recipient": {
+    "name": "",
+    "title": "Hiring Team",
+    "company": "KoBold Metals",
+    "address": ""
+  },
+  "date": "24 December 2026",
+  "letter": {
+    "salutation": "Dear Hiring Team,",
+    "paragraphs": [
+      {
+        "criterion": "Intent; advanced degree; why this role",
+        "src": [
+          "job:role",
+          "edu:bsc",
+          "edu:msc",
+          "edu:phd",
+          "exp:iccr.b2",
+          "exp:woodwell.b1"
+        ],
+        "text": "I am applying for the Data Scientist role in the United Kingdom. I trained as a geologist and took a PhD in petrophysics, on fluid flow in porous rock, and since 2022 I have built machine learning that finds rare landforms over very large areas. Your exploration teams face a similar question below the surface: where to look, and how much to trust the prediction."
+      },
+      {
+        "criterion": "Predictive models, evaluated and interpreted; uncertainty; data curation",
+        "src": [
+          "exp:woodwell.b1",
+          "exp:woodwell.b2",
+          "exp:woodwell.b13",
+          "find:circumpolar-prevalence",
+          "find:circumpolar-experiments",
+          "find:circumpolar-heldout",
+          "find:arts-size"
+        ],
+        "text": "My main project maps thaw slumps, which are landslides caused by thawing permafrost. They occupy only 0.1 to 0.5\\% of the image tiles, and the outlines we could train on came from 20 separate datasets. I first joined those outlines into one open dataset. We then chose the model through 172 controlled experiments, which showed that more labelled data improved the results most. In regions that the model had not seen, its precision was 0.854 and its recall 0.516, counted slump by slump. This means that most of what it finds is real, but that it misses about half of the slumps. We released the probability map together with the polygons, so a user who cannot afford to miss a slump can lower the threshold and check more false alarms. An exploration team has the same choice to make when it decides where to look first."
+      },
+      {
+        "criterion": "Cloud computing; software engineering; varied physical systems",
+        "src": [
+          "exp:woodwell.b13",
+          "flagship:rts.engineering",
+          "award:fcs-2025",
+          "find:unified-domains",
+          "find:unified-amazon"
+        ],
+        "text": "The model ran over 41.6 million satellite image tiles on Google Cloud and produced the first circumpolar map of these slumps. The code runs in Docker, checks that no tile is lost, and has 338 automated tests. I am also the Principal Investigator of a funded project in which one model learns from carbon flux, river discharge and fire records together. It helped most in the Amazon, where data are scarce: compared with a model for that domain alone, the median skill score for river discharge rose from 0.32 to 0.69, where 1 would be a perfect match."
+      },
+      {
+        "criterion": "Gaps, stated openly",
+        "src": [
+          "job:required",
+          "exp:woodwell.b1",
+          "edu:phd"
+        ],
+        "text": "You should also know what is missing. Bayesian inference and geostatistics are not on my CV, and I have not worked on mineral exploration or geophysical inversion."
+      },
+      {
+        "criterion": "Collaboration with domain experts; communication",
+        "src": [
+          "edu:bsc",
+          "edu:msc",
+          "find:circumpolar-heldout",
+          "profile.researchScope",
+          "exp:woodwell.b11"
+        ],
+        "text": "What I would bring is a geologist's reading of the data and the habit of testing a model where it has not been trained. I also know how to work across disciplines: my projects join people from several of them, and I designed and led a machine learning workshop series for the researchers at Woodwell Climate Research Center in 2022 and 2023."
+      },
+      {
+        "criterion": "Closing",
+        "src": [
+          "none"
+        ],
+        "text": "Thank you for reading my application. I would be glad to discuss it with you."
+      }
+    ],
+    "closing": "Yours sincerely,"
+  }
+}

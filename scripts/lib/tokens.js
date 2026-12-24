@@ -84,6 +84,8 @@ export function makeResolver(data, { jobText = null } = {}) {
   const teachingById = new Map((data.teaching?.entries ?? []).map((t) => [t.id, t]));
   const findingById = new Map((data.findings?.entries ?? []).map((f) => [f.id, f]));
   const flagshipText = flagshipTexts(data);
+  // A repository featured on the website, by the last part of its address.
+  const repoByName = new Map((data.showRepo ?? []).filter((r) => r.url).map((r) => [r.url.split('/').pop(), r]));
   const derived = derivedFacts(data);
 
   return function resolveToken(token) {
@@ -153,6 +155,10 @@ export function makeResolver(data, { jobText = null } = {}) {
       case 'flagship': {
         const text = flagshipText.get(arg);
         return text ? { text, kind: 'featured project' } : null;
+      }
+      case 'repo': {
+        const r = repoByName.get(arg);
+        return r ? { text: `${r.description}${r.private ? ' (private repository)' : ''}`, kind: 'repository' } : null;
       }
       case 'job': {
         // Naming the company/role you are applying to is not a claim about yourself.

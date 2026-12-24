@@ -48,6 +48,12 @@ test('a featured project is cited by its summary or by one panel of its story', 
   assert.equal(cite('flagship:rts.nope'), null);
 });
 
+test('a featured repository is cited by the last part of its address', () => {
+  assert.match(cite('repo:interactive-sam2').text, /Segment Anything Model/);
+  assert.match(cite('repo:Bookkeeping-auto').text, /\(private repository\)$/);
+  assert.equal(cite('repo:nope'), null);
+});
+
 test('an unknown id in a new scheme does not resolve', () => {
   for (const t of ['edu:dphil', 'talk:nope', 'mentor:nope', 'init:nope', 'profile.nope', 'derived.nope']) {
     assert.equal(cite(t), null, t);
