@@ -13,7 +13,7 @@
       "id": "rts",
       "kicker": "Research · Woodwell Climate",
       "title": "Mapping thaw slumps across the Arctic",
-      "summary": "A deep-learning system that finds retrogressive thaw slumps, the most dramatic form of abrupt permafrost thaw, in satellite imagery. I led it from the training data to a 32-GPU sweep of the circumpolar Arctic and an open, citable map.",
+      "summary": "A deep-learning system that finds retrogressive thaw slumps, the most dramatic form of abrupt permafrost thaw, in satellite imagery. I led it from the training data to an eight-GPU sweep of the circumpolar Arctic and an open, citable map.",
       "image": {
         "src": "assets/showcase/rts-zoom/z03.webp",
         "credit": "Imagery: Google, NASA"
@@ -57,7 +57,7 @@
         {
           "kicker": "Engineering",
           "title": "Planetary-scale inference",
-          "body": "An atomic shard-claim queue on cloud storage drove a self-healing fleet of 32 L4 GPUs through 41,567,572 tiles with exactly-once reconciliation, so every tile is accounted for. Docker-reproducible end to end, with a 338-test suite guarding the pipeline.",
+          "body": "An atomic shard-claim queue on cloud storage drove a self-healing run on eight A100 GPUs through 41,567,572 tiles with exactly-once reconciliation, so every tile is accounted for. Docker-reproducible end to end, with a 338-test suite guarding the pipeline.",
           "foot": "2,079 shards · 0 tiles lost · 338 tests green"
         },
         {

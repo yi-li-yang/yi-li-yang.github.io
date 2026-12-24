@@ -132,7 +132,7 @@
               "flagship:rts",
               "flagship:rts.engineering"
             ],
-            "text": "Led a run over 41.6M image tiles on 32 cloud GPUs, with none lost or counted twice; the code runs in Docker and has 338 automated tests"
+            "text": "Led a run over 41.6M image tiles on 8 cloud GPUs, with none lost or counted twice; the code runs in Docker and has 338 automated tests"
           },
           {
             "src": [

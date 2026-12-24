@@ -10,7 +10,7 @@ My most complex project is not a language model project. I lead a system that fi
 
 In the Arctic project it is hard to tell whether a model is really good. Slumps occupy only 0.1 to 0.5% of the image tiles, so a model that finds nothing would still be right almost everywhere. The labels came from 20 separate datasets, which I joined into one. We then ran 172 controlled experiments with the training and test areas kept apart, and compared a small convolutional network with foundation models of up to 6.7 billion parameters. The small network matched or beat them at far less compute, except when there were few labels, and more labels helped more than anything else we tried.
 
-In regions that the final model had not seen, and with slumps as rare as they really are, its precision was 0.854 and its recall 0.516. Most of what it finds is real, but it misses about half of the slumps. We ran it over 41.6 million image tiles on 32 GPUs and released the map as open data.
+In regions that the final model had not seen, and with slumps as rare as they really are, its precision was 0.854 and its recall 0.516. Most of what it finds is real, but it misses about half of the slumps. We ran it over 41.6 million image tiles on 8 GPUs and released the map as open data.
 
 To test an agent on industrial work, I would agree with the experts what counts as a right answer before anyone labels it, collect the rare cases on purpose, keep them away from training, and report what the model misses beside what it gets right.
 
