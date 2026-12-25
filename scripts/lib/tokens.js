@@ -18,6 +18,7 @@ import {
 } from './data.js';
 import { derivedFacts } from './derive.js';
 import { educationView, awardsView } from './cv-jobs.js';
+import { fillLoose } from '../../js/modules/fill-tokens.js';
 
 // The award as the provenance report shows it beside a sentence: the title, the amount and what
 // it is held as, and your part if you were not the PI. A sentence that cites it cannot read
@@ -55,6 +56,18 @@ export const teachingLine = (t) =>
     .filter(Boolean)
     .join(' — ');
 
+// What the website says about a featured project: `<id>` is its summary, `<id>.<kicker>` one
+// panel of its story, such as `rts.engineering`. Numbers that another project owns are filled in.
+function flagshipTexts(data) {
+  const filled = (...parts) => fillLoose(parts.filter(Boolean).join(' '), { atlas: data.atlas ?? {} });
+  return new Map(
+    (data.flagships ?? []).flatMap((f) => [
+      [f.id, filled(f.summary)],
+      ...(f.story ?? []).map((s) => [`${f.id}.${s.kicker.toLowerCase()}`, filled(s.body, s.foot)]),
+    ]),
+  );
+}
+
 export function makeResolver(data, { jobText = null } = {}) {
   const skillById = indexSkills(data.skills);
   const bulletById = indexExperienceBullets(data.experience);
@@ -70,6 +83,9 @@ export function makeResolver(data, { jobText = null } = {}) {
   const initiativeById = new Map((data.initiatives.initiatives ?? []).map((i) => [i.id, i]));
   const teachingById = new Map((data.teaching?.entries ?? []).map((t) => [t.id, t]));
   const findingById = new Map((data.findings?.entries ?? []).map((f) => [f.id, f]));
+  const flagshipText = flagshipTexts(data);
+  // A repository featured on the website, by the last part of its address.
+  const repoByName = new Map((data.showRepo ?? []).filter((r) => r.url).map((r) => [r.url.split('/').pop(), r]));
   const derived = derivedFacts(data);
 
   return function resolveToken(token) {
@@ -135,6 +151,14 @@ export function makeResolver(data, { jobText = null } = {}) {
         if (!f) return null;
         const p = pubByKey.get(f.pub);
         return { text: `${f.text} (${p ? p.title : f.pub})`, kind: 'finding' };
+      }
+      case 'flagship': {
+        const text = flagshipText.get(arg);
+        return text ? { text, kind: 'featured project' } : null;
+      }
+      case 'repo': {
+        const r = repoByName.get(arg);
+        return r ? { text: `${r.description}${r.private ? ' (private repository)' : ''}`, kind: 'repository' } : null;
       }
       case 'job': {
         // Naming the company/role you are applying to is not a claim about yourself.

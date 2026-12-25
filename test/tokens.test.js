@@ -41,6 +41,19 @@ test('an award is cited with its amount, its form and the part you played', () =
   assert.doesNotMatch(fcs, /Collaborator|credits/);
 });
 
+test('a featured project is cited by its summary or by one panel of its story', () => {
+  assert.match(cite('flagship:rts').text, /thaw slumps/);
+  assert.match(cite('flagship:rts.engineering').text, /338-test suite/);
+  assert.doesNotMatch(cite('flagship:atlas.data').text, /[{}]/, 'its numbers are filled in');
+  assert.equal(cite('flagship:rts.nope'), null);
+});
+
+test('a featured repository is cited by the last part of its address', () => {
+  assert.match(cite('repo:interactive-sam2').text, /Segment Anything Model/);
+  assert.match(cite('repo:Bookkeeping-auto').text, /\(private repository\)$/);
+  assert.equal(cite('repo:nope'), null);
+});
+
 test('an unknown id in a new scheme does not resolve', () => {
   for (const t of ['edu:dphil', 'talk:nope', 'mentor:nope', 'init:nope', 'profile.nope', 'derived.nope']) {
     assert.equal(cite(t), null, t);

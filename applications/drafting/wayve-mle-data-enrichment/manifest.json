@@ -1,0 +1,196 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Wayve, Machine Learning Engineer, Data Enrichment. The form takes a CV only, so the CV alone",
+    "must show dataset building, rare classes, error analysis and batch inference in use.",
+    "KNOWN GAPS: no video, multi-camera or three-dimensional scene work; no driving; no SQL; the",
+    "output is a public dataset, not a live service."
+  ],
+  "meta": {
+    "company": "Wayve",
+    "role": "Machine Learning Engineer, Data Enrichment",
+    "date": "2026-12-24",
+    "note": "London, hybrid. CV only. No closing date stated.",
+    "source": "applications/drafting/wayve-mle-data-enrichment/job.md"
+  },
+  "skills": [
+    {
+      "group": "domains",
+      "lines": [
+        [
+          "machine-learning"
+        ],
+        [
+          "image-segmentation"
+        ],
+        [
+          "object-detection"
+        ],
+        [
+          "scientific-data-image-processing"
+        ],
+        [
+          "remote-sensing"
+        ],
+        [
+          "time-series-modelling"
+        ]
+      ]
+    },
+    {
+      "group": "tech-stack",
+      "lines": [
+        [
+          "python",
+          "pytorch",
+          "scikit-learn"
+        ],
+        [
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        [
+          "tensorflow"
+        ],
+        [
+          "gcp"
+        ],
+        [
+          "google-earth-engine"
+        ]
+      ]
+    },
+    {
+      "group": "engineering",
+      "lines": [
+        [
+          "git",
+          "docker",
+          "github-actions"
+        ]
+      ]
+    }
+  ],
+  "publications": [
+    "yang2026circumpolarrts",
+    "yang2026keeping",
+    "yang2025collaborative",
+    "li2024segment"
+  ],
+  "awards": [
+    "fcs-2025"
+  ],
+  "collaborations": {
+    "industry": [],
+    "academic": []
+  },
+  "experience": [
+    {
+      "role": "AI Scientist -- Geospatial \\& Remote Sensing",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "Woodwell Climate Research Center",
+          "Jan 2022 - Present | Falmouth, MA, USA (remote, from London)"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:woodwell.b1",
+              "init:pdg"
+            ],
+            "text": "Lead the computer vision that finds landslides in thawing permafrost from satellite images, for the public Permafrost Discovery Gateway"
+          },
+          {
+            "src": [
+              "exp:woodwell.b2",
+              "find:arts-size"
+            ],
+            "text": "Merged 20 datasets into one set for training and testing, under a published standard: 23,529 labels with a landslide, 20,434 without"
+          },
+          {
+            "src": [
+              "find:circumpolar-prevalence",
+              "find:circumpolar-heldout"
+            ],
+            "text": "In regions kept out of training, with landslides as rare as in nature (0.1-0.5\\% of image tiles), reached precision 0.85 and recall 0.52"
+          },
+          {
+            "src": [
+              "find:circumpolar-experiments"
+            ],
+            "text": "Led 172 controlled experiments: more labels helped most; a convolutional network matched foundation models at far less compute"
+          },
+          {
+            "src": [
+              "exp:woodwell.b13",
+              "flagship:rts",
+              "flagship:rts.engineering"
+            ],
+            "text": "Led a run over 41.6M image tiles on 8 A100 GPUs, with none lost or counted twice; the code runs in Docker and has 338 automated tests"
+          },
+          {
+            "src": [
+              "exp:woodwell.b4",
+              "repo:interactive-sam2",
+              "pub:yang2026keeping"
+            ],
+            "text": "Built and published an interactive tool that labels satellite images with the help of the Segment Anything Model (SAM)"
+          },
+          {
+            "src": [
+              "pub:li2024segment",
+              "exp:woodwell.b5"
+            ],
+            "text": "Co-authored a test of how well SAM generalises to permafrost images; worked on location embeddings for vision foundation models"
+          },
+          {
+            "src": [
+              "exp:woodwell.b11",
+              "exp:woodwell.b12"
+            ],
+            "text": "Led machine learning workshops for researchers and wrote training materials for interns and research assistants"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Data Science Fellow",
+      "onepage": {
+        "descript": "| Faculty.ai",
+        "location": [
+          "Sep 2021 - Dec 2021 | London, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:faculty.o1",
+              "exp:faculty.b1"
+            ],
+            "text": "Technical and commercial training as a data scientist, then a placement on a client project"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Doctoral Researcher",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "International Centre for Carbonate Reservoirs",
+          "Sep 2017 - Sep 2020 | Edinburgh, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:iccr.o1",
+              "exp:iccr.o2"
+            ],
+            "text": "Deep learning segmentation of rock images; algorithms for petrophysical calculation and simulation"
+          }
+        ]
+      }
+    }
+  ]
+}

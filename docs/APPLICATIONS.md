@@ -102,6 +102,8 @@ So the design removes the opportunity rather than relying on vigilance:
 | `init:<id>` | `data/initiatives.json` |
 | `teach:<id>` | `data/teaching.json` — a course taught, with role, level, class size and dates (optional file; absent means no teaching entries) |
 | `find:<id>` | `data/findings.json`: a result of one paper in `cv/publications.bib` (a precision, an experiment count), with where it was read. A statement cites the figure instead of holding the only copy |
+| `flagship:<id>`, `flagship:<id>.<kicker>` | `data/flagships.json`: what the site says about a featured project, its summary or one panel of its story, e.g. `flagship:rts.engineering` |
+| `repo:<name>` | `data/show_repo.json`: what the site says about a featured repository, by the last part of its address, e.g. `repo:interactive-sam2` |
 | `profile.<key>` | `data/profile.json` — e.g. `profile.location` |
 | `stats.<dotted.path>` | `data/stats.json` — machine-written ingest figures |
 | `service.<key>` | `data/service.json` — NSF proposal reviews and proposals written: numbers no list stands behind |

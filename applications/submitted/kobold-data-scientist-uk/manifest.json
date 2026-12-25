@@ -1,0 +1,199 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "KoBold Metals, Data Scientist, United Kingdom. The selection leans on rare targets, held-out",
+    "testing, data from several physical systems and the geology degrees.",
+    "KNOWN GAPS, named in the letter: Bayesian inference and geostatistics are not in the record;",
+    "no mineral exploration or geophysical inversion. The doctorate is described without its micro-CT part."
+  ],
+  "meta": {
+    "company": "KoBold Metals",
+    "role": "Data Scientist, United Kingdom",
+    "date": "2026-12-24",
+    "note": "Remote. No closing date stated.",
+    "source": "applications/drafting/kobold-data-scientist-uk/job.md"
+  },
+  "skills": [
+    {
+      "group": "domains",
+      "lines": [
+        [
+          "machine-learning"
+        ],
+        [
+          "geosciences",
+          "remote-sensing"
+        ],
+        [
+          "geospatial-info-science"
+        ],
+        [
+          "time-series-modelling"
+        ],
+        [
+          "image-segmentation"
+        ],
+        [
+          "object-detection"
+        ]
+      ]
+    },
+    {
+      "group": "tech-stack",
+      "lines": [
+        [
+          "python",
+          "pytorch",
+          "scikit-learn"
+        ],
+        [
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        [
+          "gcp"
+        ],
+        [
+          "google-earth-engine",
+          "qgis"
+        ],
+        [
+          "arcgis-pro"
+        ]
+      ]
+    },
+    {
+      "group": "engineering",
+      "lines": [
+        [
+          "git",
+          "docker",
+          "github-actions"
+        ]
+      ]
+    }
+  ],
+  "publications": [
+    "yang2026circumpolarrts",
+    "poudel2026unified",
+    "yang2025collaborative",
+    "yang2023mappingb"
+  ],
+  "awards": [
+    "fcs-2025"
+  ],
+  "collaborations": {
+    "industry": [],
+    "academic": []
+  },
+  "experience": [
+    {
+      "role": "AI Scientist -- Geospatial \\& Remote Sensing",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "Woodwell Climate Research Center",
+          "Jan 2022 - Present | Falmouth, MA, USA (remote, from London)"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:woodwell.b1",
+              "exp:woodwell.b13"
+            ],
+            "text": "Lead the mapping of thaw slumps (landslides in thawing permafrost) across the Arctic, from the training data to the first circumpolar map"
+          },
+          {
+            "src": [
+              "find:circumpolar-prevalence",
+              "find:circumpolar-heldout"
+            ],
+            "text": "Found these rare targets (0.1-0.5\\% of image tiles) with precision 0.85 and recall 0.52, slump by slump, in regions kept out of training"
+          },
+          {
+            "src": [
+              "find:circumpolar-experiments"
+            ],
+            "text": "Led 172 controlled experiments: more labels helped most, and large pretrained models were better only when labels were scarce"
+          },
+          {
+            "src": [
+              "find:circumpolar-ablation"
+            ],
+            "text": "Tested 21 candidate input layers in a controlled ablation, from terrain to vegetation indices; only one, a vegetation index, was kept"
+          },
+          {
+            "src": [
+              "exp:woodwell.b13",
+              "flagship:rts.engineering"
+            ],
+            "text": "Led a run over 41.6M image tiles on 32 GPUs in Google Cloud; the code runs in Docker and has 338 automated software tests"
+          },
+          {
+            "src": [
+              "exp:woodwell.b2",
+              "find:arts-size"
+            ],
+            "text": "Merged slump outlines from 20 datasets into one open dataset with a published curation standard"
+          },
+          {
+            "src": [
+              "exp:woodwell.o2",
+              "award:fcs-2025",
+              "find:unified-domains",
+              "find:unified-amazon"
+            ],
+            "text": "Principal Investigator of a funded project on one model for carbon flux, river discharge and fire, which gained most where data were scarce"
+          },
+          {
+            "src": [
+              "exp:woodwell.b11",
+              "exp:woodwell.b12"
+            ],
+            "text": "Led machine learning workshops for researchers; mentored interns and research assistants"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Data Science Fellow",
+      "onepage": {
+        "descript": "| Faculty.ai",
+        "location": [
+          "Sep 2021 - Dec 2021 | London, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:faculty.o1",
+              "exp:faculty.b1"
+            ],
+            "text": "Technical and commercial training as a data scientist, then a placement on a client project"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Doctoral Researcher",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "International Centre for Carbonate Reservoirs",
+          "Sep 2017 - Sep 2020 | Edinburgh, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:iccr.o1",
+              "exp:iccr.o2",
+              "exp:iccr.b2",
+              "collab:petrobras-edinburgh"
+            ],
+            "text": "Fluid flow in porous rock, in a partnership with Petrobras: deep learning segmentation of rock images, and petrophysical algorithms"
+          }
+        ]
+      }
+    }
+  ]
+}

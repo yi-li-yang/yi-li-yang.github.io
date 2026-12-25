@@ -13,7 +13,7 @@
       "id": "rts",
       "kicker": "Research · Woodwell Climate",
       "title": "Mapping thaw slumps across the Arctic",
-      "summary": "A deep-learning system that finds retrogressive thaw slumps, the most dramatic form of abrupt permafrost thaw, in satellite imagery. I led it from the training data to a 32-GPU sweep of the circumpolar Arctic and an open, citable map.",
+      "summary": "A deep-learning system that finds retrogressive thaw slumps, the most dramatic form of abrupt permafrost thaw, in satellite imagery. I led it from the training data to an eight-GPU sweep of the circumpolar Arctic and an open, citable map.",
       "image": {
         "src": "assets/showcase/rts-zoom/z03.webp",
         "credit": "Imagery: Google, NASA"
@@ -45,19 +45,19 @@
       "stats": [
         { "value": "19,068", "label": "high-confidence slumps mapped" },
         { "value": "41.6M", "label": "satellite tiles scanned" },
-        { "value": "0.94", "label": "PR-AUC, 3-seed ensemble" }
+        { "value": "0.81–0.86", "label": "PR-AUC on regions the model had never seen" }
       ],
       "story": [
         {
           "kicker": "Science",
           "title": "Referee-proof by design",
-          "body": "Leakage-free spatial splits, three-seed ensembles, object metrics corrected to the minimum mapping unit, and a full pre-launch audit. Benchmarked head-to-head against SAM2 and satellite foundation models up to 6.7B parameters: the purpose-built 30M-parameter UNet++ wins at a fraction of the compute.",
-          "foot": "PR-AUC — UNet++ 0.92 · ViT-L 0.92 · 7B frozen 0.76 · SAM2 0.56"
+          "body": "Leakage-free spatial splits, three-seed ensembles, object metrics corrected to the minimum mapping unit, and a full pre-launch audit. Benchmarked head-to-head against SAM2 and satellite foundation models up to 6.7B parameters: the purpose-built 30M-parameter UNet++ matched the best of them at a fraction of the compute.",
+          "foot": "Validation PR-AUC — UNet++ 0.92 · ViT-L 0.92 · SAM2 0.90 · 7B frozen 0.76"
         },
         {
           "kicker": "Engineering",
           "title": "Planetary-scale inference",
-          "body": "An atomic shard-claim queue on cloud storage drove a self-healing fleet of 32 L4 GPUs through 41,567,572 tiles with exactly-once reconciliation, so every tile is accounted for. Docker-reproducible end to end, with a 338-test suite guarding the pipeline.",
+          "body": "An atomic shard-claim queue on cloud storage drove a self-healing run on eight A100 GPUs through 41,567,572 tiles with exactly-once reconciliation, so every tile is accounted for. Docker-reproducible end to end, with a 338-test suite guarding the pipeline.",
           "foot": "2,079 shards · 0 tiles lost · 338 tests green"
         },
         {

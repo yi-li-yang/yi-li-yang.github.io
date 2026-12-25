@@ -36,7 +36,7 @@
 \usepackage[UKenglish]{isodate}
 \setlength{\TPHorizModule}{1mm}
 \setlength{\TPVertModule}{1mm}
-\newcommand{\lastupdated}{\begin{textblock}{60}(155,5)
+\newcommand{\lastupdated}{\begin{textblock}{60}(143.4,5)
 \raggedleft\color{vpmuted}\fontsize{7.5pt}{9pt}\selectfont
 Last updated \today
 \end{textblock}}

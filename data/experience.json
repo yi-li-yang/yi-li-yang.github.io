@@ -93,7 +93,7 @@
           },
           {
             "id": "b13",
-            "text": "Published the first circumpolar retrogressive thaw slump probability map and polygon inventory (Arctic Data Center of the US National Science Foundation, doi:10.18739/A26970107), produced by running a deep learning model on 41.6 million image tiles of 2025 PlanetScope imagery on Google Cloud Platform. It holds 19,068 quality-controlled slump polygons covering 529.7 km$^2$, and the data are released as cloud-optimised rasters and open vectors"
+            "text": "Published a circumpolar retrogressive thaw slump probability map and polygon inventory, from the largest continuous search of the circumpolar permafrost region so far (Arctic Data Center of the US National Science Foundation, doi:10.18739/A26970107), produced by running a deep learning model on 41.6 million image tiles of 2025 PlanetScope imagery on Google Cloud Platform. It holds 19,068 quality-controlled slump polygons covering 529.7 km$^2$, and the data are released as cloud-optimised rasters and open vectors"
           },
           {
             "id": "b3",

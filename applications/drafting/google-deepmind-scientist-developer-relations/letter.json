@@ -1,0 +1,85 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "The Google Careers form was not read, so whether it takes a letter is unknown. If it does not, the CV stands alone."
+  ],
+  "recipient": {
+    "name": "",
+    "title": "Hiring Team \\textbar{} Scientist Developer Relations",
+    "company": "Google DeepMind",
+    "address": ""
+  },
+  "date": "24 December 2026",
+  "letter": {
+    "salutation": "Dear Hiring Team,",
+    "paragraphs": [
+      {
+        "criterion": "Intent; PhD; community; the product",
+        "src": [
+          "job:role",
+          "job:company",
+          "job:about-the-role",
+          "edu:phd",
+          "exp:woodwell.b1"
+        ],
+        "text": "I am applying for the Scientist Developer Relations role in London. I am a geoscientist with a PhD in petrophysics, and at Woodwell Climate Research Center I build machine learning for satellite imagery. The scientific workbench that your team is building on Antigravity puts AlphaEarth beside a researcher's own data. Earth scientists are the community that I know best, and I would like to help them use it."
+      },
+      {
+        "criterion": "Leading in a scientific community; Python and Earth Engine; collaboration with Google",
+        "src": [
+          "exp:woodwell.b1",
+          "exp:woodwell.b2",
+          "exp:woodwell.b13",
+          "find:arts-size",
+          "init:geoai-challenge",
+          "skill:python",
+          "skill:google-earth-engine",
+          "collab:google-woodwell",
+          "talk:geo-for-good"
+        ],
+        "text": "My work already depends on bringing groups together. The outlines of known thaw slumps, which are landslides caused by thawing permafrost, were spread over 20 separate datasets. I joined them into one open dataset with a published standard, and built on it to lead a circumpolar map of these slumps, which ran on Google Cloud and is openly available. With a group at Arizona State University I co-hosted an AI challenge on detecting permafrost thaw. I work in Python and Google Earth Engine, I took part in Woodwell's collaboration with Google on AlphaEarth satellite embeddings, and I joined Google's Geo for Good Summit in 2022, 2023 and 2025."
+      },
+      {
+        "criterion": "Seven years of educational content, stated exactly",
+        "src": [
+          "teach:iccr-microct-2017",
+          "talk:agu",
+          "teach:edinburgh-cyprus-2019",
+          "talk:interpore",
+          "talk:faculty-demo-day",
+          "teach:woodwell-ml-workshops",
+          "exp:woodwell.b11",
+          "exp:woodwell.b12",
+          "talk:cyber2a",
+          "talk:acfu-workshop",
+          "talk:esri-uc"
+        ],
+        "text": "You ask for seven years of experience in making technical and scientific educational content. I have taught or given talks in seven different years since 2017. I taught a Python image processing course to Petrobras staff in 2017, spoke at the American Geophysical Union meeting in 2018, and in 2019 assisted an undergraduate field course and spoke at the InterPore meeting. I gave a talk at the Faculty fellowship demo day in 2021. In 2022 and 2023 I designed and led a machine learning workshop series for Woodwell's researchers, who came with very different backgrounds, and I wrote the training materials for our interns and research assistants. In 2024 I gave invited talks at two research workshops and sat on a panel at the Esri User Conference."
+      },
+      {
+        "criterion": "Agentic workflows",
+        "src": [
+          "skill:agentic-coding",
+          "repo:yi-li-yang.github.io"
+        ],
+        "text": "I also build with coding agents. In one of my open projects a language model drafts documents from a store of facts, and the build fails if a cited fact does not exist. Scientists may want a similar check on an agent that works with their data."
+      },
+      {
+        "criterion": "Gaps, stated openly",
+        "src": [
+          "job:minimum-qualifications",
+          "exp:woodwell.b1"
+        ],
+        "text": "I have not held a developer relations post or published a tutorial series, and my field is Earth science rather than the life sciences, so I would begin with the community that I know."
+      },
+      {
+        "criterion": "Closing",
+        "src": [
+          "none"
+        ],
+        "text": "Thank you for reading my application. I would be glad to discuss it with you."
+      }
+    ],
+    "closing": "Yours sincerely,"
+  }
+}
