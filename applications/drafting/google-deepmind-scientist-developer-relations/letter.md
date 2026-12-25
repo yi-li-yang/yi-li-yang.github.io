@@ -18,7 +18,7 @@ My work already depends on bringing groups together. The outlines of known thaw 
 
 You ask for seven years of experience in making technical and scientific educational content. I have taught or given talks in seven different years since 2017. I taught a Python image processing course to Petrobras staff in 2017, spoke at the American Geophysical Union meeting in 2018, and in 2019 assisted an undergraduate field course and spoke at the InterPore meeting. I gave a talk at the Faculty fellowship demo day in 2021. In 2022 I gave two invited webinar talks. In 2023 and 2024 I designed and led a machine learning workshop series for Woodwell's researchers, who came with very different backgrounds, and I wrote the training materials for our interns and research assistants. Also in 2024, I gave invited talks at two research workshops and sat on a panel at the Esri User Conference.
 
-I also build with coding agents. In one of my open projects a language model drafts documents from a store of facts, and the build fails if a cited fact does not exist. Scientists may want a similar check on an agent that works with their data.
+I also build with coding agents. One of my open projects is a tool that lets a language model draft documents only from a fixed list of facts, and rejects any draft that cites a fact not on the list. Scientists may want a similar check on an agent that works with their data.
 
 I have not held a developer relations post or published a tutorial series, and my field is Earth science rather than the life sciences, so I would begin with the community that I know.
 

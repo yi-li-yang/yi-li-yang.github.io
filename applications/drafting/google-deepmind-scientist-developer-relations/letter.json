@@ -64,7 +64,7 @@
           "skill:agentic-coding",
           "repo:yi-li-yang.github.io"
         ],
-        "text": "I also build with coding agents. In one of my open projects a language model drafts documents from a store of facts, and the build fails if a cited fact does not exist. Scientists may want a similar check on an agent that works with their data."
+        "text": "I also build with coding agents. One of my open projects is a tool that lets a language model draft documents only from a fixed list of facts, and rejects any draft that cites a fact not on the list. Scientists may want a similar check on an agent that works with their data."
       },
       {
         "criterion": "Gaps, stated openly",

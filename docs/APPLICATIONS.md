@@ -80,7 +80,9 @@ So the design removes the opportunity rather than relying on vigilance:
 
 - **Skills, publications, awards, collaborations and taglines are chosen by id.** Their wording
   lives in `data/` and is copied, never retyped. A tailored CV cannot misstate them.
-- **Experience bullets and letter paragraphs are the only prose**, and each must carry `src`
+  An award may put the end of its line (place, project) in words for this reader; its title,
+  amount, year and role are still copied, and the text must say so when the amount is credits.
+- **Experience bullets and letter paragraphs are the other prose**, and each must carry `src`
   naming what it came from. `scripts/verify-application.js` resolves every token and fails on a
   dangling one.
 - **Unsourced sentences get a smell test.** Numbers and unknown proper nouns in a `src: ["none"]`
@@ -131,10 +133,13 @@ cite the abstracts themselves with `pub:<bibkey>`.
   ],
 
   "publications": ["li2024segment", "..."],   // bib keys; 3-5 fits the page
-  "awards": ["fcs-2025"],
+  "awards": [
+    "fcs-2025",                               // id from data/awards.json
+    { "id": "gcp-rts-2026", "text": "..." }   // the same, with the end of the line in your words
+  ],
   "collaborations": { "industry": ["esri-woodwell"], "academic": ["uconn", "uiuc", "asu"] },
 
-  "experience": [                             // the ONLY place prose is allowed
+  "experience": [                             // prose, each bullet with its src
     {
       "role": "Data Scientist",
       "onepage": {

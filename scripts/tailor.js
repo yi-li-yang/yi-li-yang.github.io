@@ -27,6 +27,7 @@ import { loadData, indexSkills, indexCollaborations, ROOT } from './lib/data.js'
 import { requireApplication, letterContext, cvKinds, cvExtras } from './lib/applications.js';
 import { renderPartial, env } from './lib/render.js';
 import {
+  awardEntries,
   awardsView,
   sharedJobs,
   canonicalJobs,
@@ -116,7 +117,7 @@ const publications = (manifest.publications ?? []).map((key) =>
 );
 // Each with its own amount (awardsView), never the funding total.
 const awards = awardsView(
-  (manifest.awards ?? []).map((id) => must(awardById.get(id), `award:${id}`)),
+  awardEntries(manifest).map(({ id, text }) => ({ ...must(awardById.get(id), `award:${id}`), text })),
 );
 
 // Academic ids arrive flat and are chunked three per line, matching the canonical layout.

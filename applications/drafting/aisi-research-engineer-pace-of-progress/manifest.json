@@ -179,7 +179,7 @@
               "repo:yi-li-yang.github.io",
               "skill:agentic-coding"
             ],
-            "text": "Built a document pipeline: a language model drafts from a store of facts, and the build fails if a cited fact does not exist"
+            "text": "Built a tool that lets a language model draft documents only from a fixed list of facts, and rejects any draft that cites a fact not on the list"
           }
         ]
       }

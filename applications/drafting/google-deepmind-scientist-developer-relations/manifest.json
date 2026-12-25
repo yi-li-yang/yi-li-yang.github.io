@@ -87,7 +87,11 @@
     "yang2023mappingb"
   ],
   "awards": [
-    "fcs-2025"
+    "fcs-2025",
+    {
+      "id": "gcp-rts-2026",
+      "text": "Google Cloud credits for the Arctic thaw slump mapping project I lead"
+    }
   ],
   "collaborations": {
     "industry": [],
@@ -117,22 +121,17 @@
               "talk:cyber2a",
               "talk:acfu-workshop",
               "talk:rmets-webinar",
-              "talk:pdg-webinar"
-            ],
-            "text": "Gave five invited talks or panels: Esri User Conference and two research workshops (2024), and two webinars (2022)"
-          },
-          {
-            "src": [
+              "talk:pdg-webinar",
               "talk:egu"
             ],
-            "text": "Spoke at the European Geosciences Union assembly (2023, 2024)"
+            "text": "Gave five invited talks or panels (2022, 2024), one at the Esri User Conference; spoke at two European Geosciences Union assemblies"
           },
           {
             "src": [
               "find:circumpolar-alphaearth",
               "talk:geo-for-good"
             ],
-            "text": "Tested AlphaEarth satellite embeddings as inputs to the thaw slump model; took part in Google's Geo for Good Summit in 2022, 2023 and 2025"
+            "text": "Tested AlphaEarth satellite embeddings as inputs to the thaw slump model; took part in Google's Geo for Good Summit (2022, 2023, 2025)"
           },
           {
             "src": [
@@ -153,7 +152,7 @@
               "repo:interactive-sam2",
               "pub:yang2026keeping"
             ],
-            "text": "Published an interactive tool that labels satellite images with the help of the Segment Anything Model"
+            "text": "Published an interactive, AI-assisted tool for labelling satellite images"
           },
           {
             "src": [
@@ -176,7 +175,7 @@
               "repo:yi-li-yang.github.io",
               "skill:agentic-coding"
             ],
-            "text": "Built a document pipeline: a language model drafts from a store of facts, and the build fails if a cited fact does not exist"
+            "text": "Built a tool that lets a language model draft documents only from a fixed list of facts, and rejects any draft that cites a fact not on the list"
           },
           {
             "src": [
@@ -202,7 +201,7 @@
               "exp:faculty.b1",
               "talk:faculty-demo-day"
             ],
-            "text": "Full-time data science fellowship with a placement on a client project; gave a talk at the demo day"
+            "text": "Full-time fellowship with a client placement; gave a talk at the demo day"
           }
         ]
       }
