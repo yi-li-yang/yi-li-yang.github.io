@@ -12,7 +12,7 @@ Google DeepMind
 
 Dear Hiring Team,
 
-I am applying for the Scientist Developer Relations role in London. I am a geoscientist with a PhD from Edinburgh, and since 2022 I have built machine learning for satellite images at Woodwell Climate Research Center. Your team's workbench puts AlphaEarth beside a researcher's own data. I have not worked in developer relations before, but Earth scientists are the community I know best, and I would like to help them use it.
+I am applying for the Scientist Developer Relations role in London. I am a geoscientist with a PhD from Edinburgh, and since 2022 I have built machine learning for satellite images at Woodwell Climate Research Center. Your team's workbench puts AlphaEarth beside a researcher's own data. I have not worked in developer relations before, but Earth scientists are the community I know best, and I would like to help them use it. I have long thought that Google has good taste in research, and I like its attitude to basic science and its engineering culture.
 
 I co-wrote AI for Arctic Research, an open course taught to 20 Arctic researchers over a week in 2024, and I lectured in it. In 2023 and 2024 I designed and led a machine learning workshop series for 15 to 20 researchers at Woodwell. With a colleague I wrote two notebook tutorials for our dataset of thaw slumps, which are landslides caused by thawing permafrost, and in 2025 an article for Springer Nature's Research Communities about how we made it. In 2017 I taught a Python image processing course to Petrobras staff. I have mentored eight people, from a high-school intern to a PhD candidate.
 
