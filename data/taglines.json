@@ -35,6 +35,10 @@
       "text": "Research Engineer \\textbar{} Large-scale Python, Cloud ML Pipelines, Computer Vision"
     },
     {
+      "id": "research-projects",
+      "text": "Leads machine learning projects in science, from the proposal to the published result"
+    },
+    {
       "id": "where-models-fail",
       "text": "Machine learning scientist who tests where models fail and builds the data that shows it"
     }

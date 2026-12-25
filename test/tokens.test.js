@@ -37,7 +37,8 @@ test('an award is cited with its amount, its form and the part you played', () =
   assert.match(credits, /Collaborator/);
   assert.match(credits, /\$70,000 in Google Cloud Platform credits/);
   const fcs = cite('award:fcs-2025').text;
-  assert.match(fcs, /\$99,749$/);
+  // The amount ends there, with nothing about credits; how the project was run comes after it.
+  assert.match(fcs, /\$99,749; As lead PI/);
   assert.doesNotMatch(fcs, /Collaborator|credits/);
 });
 

@@ -1,0 +1,83 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Pasted as text into the Google Careers form. The reason for Google in the last paragraph is Yili's own, shortened from the Scientist Developer Relations letter.",
+    "GraphCast and GenCast: the proposal of the climate AI project names both as the advance it builds on."
+  ],
+  "recipient": {
+    "name": "",
+    "title": "Hiring Team \\textbar{} Technical Program Manager, AI for Science",
+    "company": "Google DeepMind",
+    "address": ""
+  },
+  "date": "25 December 2026",
+  "letter": {
+    "salutation": "Dear Hiring Team,",
+    "paragraphs": [
+      {
+        "criterion": "Intent; fit; the title gap",
+        "src": [
+          "job:role",
+          "job:company",
+          "edu:phd",
+          "exp:woodwell.b1",
+          "award:fcs-2025",
+          "job:responsibilities"
+        ],
+        "text": "I am applying for the Technical Program Manager role in AI for Science in London. I am a geoscientist with a PhD from Edinburgh, and since 2022 I have led two machine learning projects at Woodwell Climate Research Center, from the first plan to the published result. I have not held the title of program manager, but much of my work in both was the work you describe."
+      },
+      {
+        "criterion": "Turning an open question into a plan",
+        "src": [
+          "award:fcs-2025",
+          "exp:woodwell.o2",
+          "find:unified-domains",
+          "find:unified-amazon",
+          "pub:poudel2026unified",
+          "mentor:multi-domain-ts"
+        ],
+        "text": "One of them began with DeepMind's GraphCast and GenCast, which had shown that a learned model could forecast the weather as well as a physics-based one. I wanted to know whether a single model could serve several other fields of climate science. I wrote the proposal, which planned four phases over twelve months for a team of five, and Woodwell funded it. I met the team every two weeks. The data covered Arctic carbon, North American rangelands, and rivers and fire in the Amazon, mostly outside my own field, so the team included colleagues who knew them. A PhD candidate whom I mentored wrote the paper, now a preprint. The shared model beat models built for one field on most targets, most of all in the Amazon, where data are scarce."
+      },
+      {
+        "criterion": "Execution, technical judgement, resources",
+        "src": [
+          "exp:woodwell.b1",
+          "exp:woodwell.b13",
+          "exp:woodwell.b2",
+          "find:arts-size",
+          "repo:ARTS",
+          "find:circumpolar-gate",
+          "find:circumpolar-launch-audit",
+          "flagship:rts.engineering"
+        ],
+        "text": "The other project maps landslides caused by thawing permafrost across the Arctic. Its training data come from 20 separate datasets, which I merged under one published standard, and researchers in Ottawa, Zurich and Florida have since added theirs. Before the experiments began I wrote down how large a gain had to be before we would change the model. One new way of choosing training samples looked better in its first run, but when we repeated it one of the runs came out worse than before, so we dropped it, and from then on a change had to gain in all of three runs. Before the final run, over 41.6 million image tiles, we audited the whole pipeline. The audit found ten defects, at least six of which would have stopped the launch, and showed that the run would take days, not hours as planned. We fixed the defects, and the run finished without losing a tile."
+      },
+      {
+        "criterion": "Agents in scientific work",
+        "src": [
+          "job:responsibilities",
+          "repo:skills",
+          "skill:agentic-coding"
+        ],
+        "text": "Your programmes bring AI agents into scientific work. I have written an agent skill that researches a topic in depth before it answers, and I tested it blind on 24 questions, with the protocol fixed first. It beat the model alone but not the model with web search, and I published that result with the skill. I would want the same kind of test before a scientist has to rely on an agent."
+      },
+      {
+        "criterion": "Gap; why Google",
+        "src": [
+          "job:responsibilities",
+          "edu:phd",
+          "find:unified-domains"
+        ],
+        "text": "Earth science is the field I know, and I would have to learn biology, quantum chemistry and theorem proving from your researchers. I would like to do that at Google, because I have long liked its attitude to basic science and its engineering culture."
+      },
+      {
+        "criterion": "Closing",
+        "src": [
+          "none"
+        ],
+        "text": "Thank you for reading my application."
+      }
+    ],
+    "closing": "Yours sincerely,"
+  }
+}

@@ -47,6 +47,18 @@
       "source": "arXiv full text, sections 3.2 and 4.1"
     },
     {
+      "id": "circumpolar-gate",
+      "pub": "yang2026circumpolarrts",
+      "text": "Experiments ran in phases under a written acceptance rule. The size of gain needed was set before the first experiments (May 2026). A sampling curriculum that looked better in its first run (0.894 against 0.879 for its control) scored 0.901 and 0.859 when repeated, below the baseline in the last run, and was rejected as noise. From 21 June 2026 the rule also required a gain in every one of three repeat runs. Two changes below the margin were kept, as judgement calls recorded in the ledger",
+      "source": "public repository whrc/RTSmapping_v2, training/experiments.md section 1.4 and docs/experiment_ledger.md"
+    },
+    {
+      "id": "circumpolar-launch-audit",
+      "pub": "yang2026circumpolarrts",
+      "text": "A full audit before the pan-Arctic run (5 July 2026) found and fixed ten defects in the launch path, at least six of them hard blockers, and a benchmark corrected the expected run time from 12-29 hours to about 2-5 days",
+      "source": "public repository whrc/RTSmapping_v2, docs/inference_launch_audit.md"
+    },
+    {
       "id": "unified-amazon",
       "pub": "poudel2026unified",
       "text": "At held-out sites the unified model outperformed domain-specific baselines for most targets; gains were largest in the data-scarce Amazon, where median Kling-Gupta efficiency for river discharge rose from 0.32 to 0.69",
