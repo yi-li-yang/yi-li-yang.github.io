@@ -3,7 +3,7 @@
   "_comment": [
     "Repositories featured in the website's Projects atlas. Read by js/modules/thoughts.js.",
     "`group` is the track a repo is listed under. Tracks appear in the order they first occur, and repos in file order within their track, so keep each track's entries together.",
-    "An entry with `expand` (a path to a data file) is a placeholder: it keeps that track in this position, and its tiles come from the file. `Claude Code skills` expands from data/claude-skills.json, which scripts/fetch-skills.js writes from the skills repo, so do not list skills here.",
+    "An entry with `expand` (a path to a data file) is a placeholder: it keeps that track in this position, and its tiles come from the file. `Claude Code skills` expands from data/claude-skills.json, which scripts/fetch-skills.js writes from the skills repo, so do not list single skills here; the entry after it is the whole repository, which an application cites as `repo:skills`.",
     "`name` and `owner` are optional overrides; by default both are read from the repo URL.",
     "`image` is optional: leave it empty and the tile and the detail panel show the project's art instead (a skill's command, or contour lines drawn from the repo's name).",
     "`private: true` marks a repo that visitors cannot open: the detail panel shows a \"Private repository\" label instead of the GitHub button. The tile, image and description stay.",
@@ -38,6 +38,12 @@
     {
       "group": "Claude Code skills",
       "expand": "data/claude-skills.json"
+    },
+    {
+      "group": "Claude Code skills",
+      "description": "The Claude Code skills I use, with a blind test of one of them, updated-domain-expert: 24 questions, three conditions, and a protocol fixed before the results. The skill beat Claude alone and gave no gain over Claude with web search.",
+      "url": "https://github.com/yi-li-yang/skills",
+      "image": ""
     },
     {
       "group": "Tools & apps",

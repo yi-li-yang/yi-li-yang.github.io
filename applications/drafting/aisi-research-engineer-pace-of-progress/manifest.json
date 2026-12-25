@@ -5,7 +5,7 @@
     "pipeline, one project led from the training data to the preprint, held-out evaluation and a live dashboard.",
     "The cover letter and the three answers are for the applicant to write: the institute asks that",
     "the statements be their own. No draft of them is kept here.",
-    "KNOWN GAPS: no measurement of AI capability (proposed in ../faculty-senior-data-scientist-ai-safety/to-add.md), no Bayesian or econometric models."
+    "KNOWN GAPS: no measurement of AI capability beyond the blind test in repo:skills, no Bayesian or econometric models."
   ],
   "meta": {
     "company": "AI Security Institute",
@@ -14,6 +14,7 @@
     "note": "London, hybrid. Closes 17 January 2027, 11pm.",
     "source": "applications/drafting/aisi-research-engineer-pace-of-progress/job.md"
   },
+  "tagline": "where-models-fail",
   "skills": [
     {
       "group": "domains",
@@ -99,7 +100,7 @@
               "flagship:rts",
               "pub:yang2026circumpolarrts"
             ],
-            "text": "Led a circumpolar map of thaw slumps (landslides in thawing permafrost) from the training data to the preprint, as first author"
+            "text": "Led and built most of a system that maps thaw slumps (landslides in thawing permafrost) across the Arctic; first author of the preprint"
           },
           {
             "src": [
@@ -162,6 +163,12 @@
         "bullets": [
           {
             "src": [
+              "repo:skills"
+            ],
+            "text": "Ran a blind test of a Claude skill on 24 questions, with the protocol fixed before the results: it beat Claude alone but not Claude with web search"
+          },
+          {
+            "src": [
               "flagship:atlas",
               "flagship:atlas.data"
             ],
@@ -190,7 +197,7 @@
               "exp:faculty.o1",
               "exp:faculty.b1"
             ],
-            "text": "Technical and commercial training as a data scientist, then a placement on a client project"
+            "text": "Full-time data science training, then a client placement at Woodwell"
           }
         ]
       }
