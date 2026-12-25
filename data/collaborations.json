@@ -35,19 +35,6 @@
       }
     },
     {
-      "id": "google-woodwell",
-      "partners": "Google $\\times$ Woodwell",
-      "text": "Permafrost and AlphaEarth satellite embeddings",
-      "role": "participant",
-      "logo": {
-        "name": "Google",
-        "url": "https://www.google.com",
-        "src": "https://cdn.simpleicons.org/google",
-        "width": 24,
-        "height": 24
-      }
-    },
-    {
       "id": "esri-woodwell",
       "partners": "Esri $\\times$ Woodwell",
       "text": "Permafrost and Indigenous communities",

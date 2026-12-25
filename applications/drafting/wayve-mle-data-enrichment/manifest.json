@@ -114,7 +114,7 @@
               "find:circumpolar-prevalence",
               "find:circumpolar-heldout"
             ],
-            "text": "In regions kept out of training, with landslides as rare as in nature (0.1-0.5\\% of image tiles), reached precision 0.85 and recall 0.52"
+            "text": "Tested the final model in regions kept out of training: precision 0.85 and recall 0.52, counted landslide by landslide"
           },
           {
             "src": [
@@ -128,7 +128,7 @@
               "flagship:rts",
               "flagship:rts.engineering"
             ],
-            "text": "Led a run over 41.6M image tiles on 8 A100 GPUs, with none lost or counted twice; the code runs in Docker and has 338 automated tests"
+            "text": "Led a run over 41.6M image tiles on 8 A100 GPUs, with none lost or counted twice; the code runs in Docker and has 800+ automated tests"
           },
           {
             "src": [
@@ -160,7 +160,7 @@
       "onepage": {
         "descript": "| Faculty.ai",
         "location": [
-          "Sep 2021 - Dec 2021 | London, UK"
+          "Oct 2021 - Dec 2021 | London, UK"
         ],
         "bullets": [
           {

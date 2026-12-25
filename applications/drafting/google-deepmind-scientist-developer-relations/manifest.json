@@ -129,16 +129,16 @@
           },
           {
             "src": [
-              "collab:google-woodwell",
+              "find:circumpolar-alphaearth",
               "talk:geo-for-good"
             ],
-            "text": "Took part in Woodwell's collaboration with Google on AlphaEarth, and in Google's Geo for Good Summit in 2022, 2023 and 2025"
+            "text": "Tested AlphaEarth satellite embeddings as inputs to the thaw slump model; took part in Google's Geo for Good Summit in 2022, 2023 and 2025"
           },
           {
             "src": [
               "init:geoai-challenge"
             ],
-            "text": "Co-hosted the Cyber2A Arctic Challenge, an AI challenge on detecting permafrost thaw, with Arizona State University"
+            "text": "Co-hosted the 2026 GeoAI Arctic Challenge, an AI challenge on detecting permafrost thaw, with Arizona State University"
           },
           {
             "src": [
@@ -193,7 +193,7 @@
       "onepage": {
         "descript": "| Faculty.ai",
         "location": [
-          "Sep 2021 - Dec 2021 | London, UK"
+          "Oct 2021 - Dec 2021 | London, UK"
         ],
         "bullets": [
           {
