@@ -194,7 +194,7 @@
             "src": [
               "repo:Livability-Atlas"
             ],
-            "text": "Built \\href{https://yi-li-yang.github.io/Livability-Atlas/}{\\textbf{Livability Atlas}}, a web map that scores London by the user's own priorities; many of its changes came from friends who used it"
+            "text": "Built \\href{https://yi-li-yang.github.io/Livability-Atlas/}{\\textbf{Livability Atlas}}, a web map that scores London by the user's priorities; reworked its grocery score after a friend's feedback"
           },
           {
             "src": [

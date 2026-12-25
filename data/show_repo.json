@@ -47,7 +47,7 @@
     },
     {
       "group": "Tools & apps",
-      "description": "An open-source decision tool for one question: where should I live? It scores every part of London by your own weights and hard limits, in your browser, lights up the best areas on a map, and explains every score one layer at a time. Live for London. Many of its changes came from friends who used it and said what they thought.",
+      "description": "An open-source decision tool for one question: where should I live? It scores every part of London by your own weights and hard limits, in your browser, lights up the best areas on a map, and explains every score one layer at a time. Live for London. Many of its changes came from friends who used it. One found that the grocery score did not match their area, so it now counts the shops within a ten-minute walk and measures the walk to a full-size supermarket. Another did not know where to start, so a first visit opens with a short guide.",
       "url": "https://github.com/yi-li-yang/Livability-Atlas",
       "image": "assets/showcase/atlas-presets/student.webp",
       "preview": true

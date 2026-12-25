@@ -12,17 +12,17 @@ Google DeepMind
 
 Dear Hiring Team,
 
-I am applying for the Scientist Developer Relations role in London. I am a geoscientist with a PhD from the University of Edinburgh, and since 2022 I have built machine learning for satellite images at Woodwell Climate Research Center. The workbench that your team is building on Antigravity puts AlphaEarth beside a researcher's own data. Earth scientists are the community that I know best, and I would like to help them use it.
+I am applying for the Scientist Developer Relations role in London. I am a geoscientist with a PhD from Edinburgh, and since 2022 I have built machine learning for satellite images at Woodwell Climate Research Center. Your team's workbench puts AlphaEarth beside a researcher's own data. I have not worked in developer relations before, but Earth scientists are the community I know best, and I would like to help them use it.
 
-I co-wrote AI for Arctic Research, an open course that was taught to 20 Arctic researchers over a week in 2024, and I lectured in it. In 2023 and 2024 I designed and led a machine learning workshop series for 15 to 20 researchers at Woodwell, who came with very different backgrounds. With a colleague I wrote two public notebook tutorials for our dataset of thaw slumps, which are landslides caused by thawing permafrost, and in 2025 I wrote an article for Springer Nature's Research Communities about how we made it. In 2017 I taught a Python image processing course to Petrobras staff. I have also mentored eight people, from a high-school intern to a PhD candidate.
+I co-wrote AI for Arctic Research, an open course taught to 20 Arctic researchers over a week in 2024, and I lectured in it. In 2023 and 2024 I designed and led a machine learning workshop series for 15 to 20 researchers at Woodwell. With a colleague I wrote two notebook tutorials for our dataset of thaw slumps, which are landslides caused by thawing permafrost, and in 2025 an article for Springer Nature's Research Communities about how we made it. In 2017 I taught a Python image processing course to Petrobras staff. I have mentored eight people, from a high-school intern to a PhD candidate.
 
-That dataset joins what used to be 20 separate ones under a published standard. Since its first release it has taken in data from the University of Ottawa, ETH Zurich and the University of Florida, and it has been downloaded more than 400 times. This year I also worked with Arizona State University to host an AI challenge on detecting permafrost thaw.
+That dataset joins what used to be 20 separate ones under a published standard. It has since taken in data from the University of Ottawa, ETH Zurich and the University of Florida, and has been downloaded more than 400 times. This year I worked with Arizona State University to host an AI challenge on detecting permafrost thaw.
 
-My main project maps thaw slumps across the whole Arctic, with Google Earth Engine and Google Cloud, partly on credits from Google.org. I tested AlphaEarth's satellite embeddings as inputs to the model. In our preprint, of which I am the first author, they helped, but a simple vegetation index helped more.
+My main project maps thaw slumps across the Arctic, with Google Earth Engine and Google Cloud, partly on credits from Google.org. I tested AlphaEarth's embeddings as inputs to the model. In our preprint (I am first author) they helped, but a simple vegetation index helped more.
 
-Outside work I built Livability Atlas, a web map that scores London by what each user cares about. Many of its changes came from friends who used it and told me what they thought. I also wrote a skill that makes an AI agent research a topic in depth before it answers, and ran a blind test of it on 24 questions, with the protocol fixed before I saw any results. It beat the model alone but not the model with web search, and I published that with the skill.
+Outside work I built Livability Atlas, a web map that scores London by what each user cares about. A friend who tried it told me that their area scored high for groceries although it had only one small shop. The score had measured the walk to the nearest shop of any size. I changed it to count the shops within a ten-minute walk and to measure the walk to a full-size supermarket. Another friend did not know where to start, so a first visit now opens with a short guide.
 
-I have not worked in developer relations before, and my field is Earth science rather than the life sciences.
+I also wrote a skill that makes an AI agent research a topic in depth before it answers, and ran a blind test of it on 24 questions, with the protocol fixed first. It beat the model alone but not the model with web search, and I published that with the skill.
 
 Thank you for reading my application.
 
@@ -44,8 +44,8 @@ file was written; a paragraph cannot cite something that does not exist.
 | 2 | Educational content | `teach:cyber2a-course`, `talk:cyber2a`, `teach:woodwell-ml-workshops`, `exp:woodwell.b11`, `repo:ARTS`, `pub:yang2025puzzle`, `teach:iccr-microct-2017`, `derived.menteeCount`, `mentor:vit-rts`, `mentor:multi-domain-ts` |
 | 3 | Leading in a scientific community | `exp:woodwell.b2`, `find:arts-size`, `repo:ARTS`, `init:geoai-challenge` |
 | 4 | Use of Google's science models; compute grants | `exp:woodwell.b1`, `exp:woodwell.b13`, `award:gcp-rts-2026`, `skill:google-earth-engine`, `find:circumpolar-alphaearth`, `pub:yang2026circumpolarrts` |
-| 5 | Feedback from users; agentic tools and evaluation | `repo:Livability-Atlas`, `repo:skills`, `skill:agentic-coding` |
-| 6 | Gaps, stated openly | `job:minimum-qualifications`, `exp:woodwell.b1` |
+| 5 | Feedback from users | `repo:Livability-Atlas` |
+| 6 | Agentic tools and evaluation | `repo:skills`, `skill:agentic-coding` |
 | 7 | Closing | `none` |
 
 `none` marks connective prose that asserts no fact about the applicant.
