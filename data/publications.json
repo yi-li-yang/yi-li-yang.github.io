@@ -1,12 +1,12 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-25T14:34:02.813Z",
+  "generatedAt": "2026-12-25T17:27:19.464Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 21,
     "datasets": 2,
-    "total": 43
+    "total": 44
   },
   "publications": [
     {
@@ -998,6 +998,22 @@
       "year": 2025,
       "doi": "10.1109/JSTARS.2025.3564310",
       "url": "https://doi.org/10.1109/JSTARS.2025.3564310",
+      "dataset": false
+    },
+    {
+      "key": "yang2025puzzle",
+      "type": "misc",
+      "title": "Putting together the puzzle of Arctic thaw slumps",
+      "authors": [
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        }
+      ],
+      "venue": "Article, Springer Nature Research Communities",
+      "year": 2025,
+      "doi": "",
+      "url": "",
       "dataset": false
     },
     {

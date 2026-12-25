@@ -19,7 +19,7 @@
     },
     {
       "group": "Earth & climate research",
-      "description": "Arctic Retrogressive Thaw Slumps Data Set",
+      "description": "The Arctic Retrogressive Thaw Slumps (ARTS) data set, with two public notebook tutorials written with Heidi Rodenhizer: how to format and add new data, and how to split the data for machine learning without leakage between training and test. Since its first release it has taken in data from the University of Ottawa, ETH Zurich and the University of Florida, and by December 2026 it had been downloaded more than 400 times (Arctic Data Center and Zenodo).",
       "url": "https://github.com/whrc/ARTS",
       "image": "assets/projects/ARTS.webp"
     },
@@ -41,13 +41,13 @@
     },
     {
       "group": "Claude Code skills",
-      "description": "The Claude Code skills I use, with a blind test of one of them, updated-domain-expert: 24 questions, three conditions, and a protocol fixed before the results. The skill beat Claude alone and gave no gain over Claude with web search.",
+      "description": "The Claude Code skills I use, with a blind test of one of them, updated-domain-expert, which researches a topic in depth before it answers: 24 questions, three conditions, and a protocol fixed before the results. The skill beat Claude alone and gave no gain over Claude with web search.",
       "url": "https://github.com/yi-li-yang/skills",
       "image": ""
     },
     {
       "group": "Tools & apps",
-      "description": "An open-source decision tool for one question: where should I live? It scores every part of London by your own weights and hard limits, in your browser, lights up the best areas on a map, and explains every score one layer at a time. Live for London.",
+      "description": "An open-source decision tool for one question: where should I live? It scores every part of London by your own weights and hard limits, in your browser, lights up the best areas on a map, and explains every score one layer at a time. Live for London. Many of its changes came from friends who used it and said what they thought.",
       "url": "https://github.com/yi-li-yang/Livability-Atlas",
       "image": "assets/showcase/atlas-presets/student.webp",
       "preview": true

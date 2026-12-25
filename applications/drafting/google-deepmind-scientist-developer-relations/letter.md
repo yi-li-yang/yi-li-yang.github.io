@@ -5,24 +5,26 @@
 **Yili Yang, PhD**
 yyl.eli@gmail.com | +44 7490334233 | London, UK
 
-24 December 2026
+25 December 2026
 
 Hiring Team | Scientist Developer Relations
 Google DeepMind
 
 Dear Hiring Team,
 
-I am applying for the Scientist Developer Relations role in London. I am a geoscientist with a PhD in petrophysics, and at Woodwell Climate Research Center I build machine learning for satellite imagery. The scientific workbench that your team is building on Antigravity puts AlphaEarth beside a researcher's own data. Earth scientists are the community that I know best, and I would like to help them use it.
+I am applying for the Scientist Developer Relations role in London. I am a geoscientist with a PhD from the University of Edinburgh, and since 2022 I have built machine learning for satellite images at Woodwell Climate Research Center. The workbench that your team is building on Antigravity puts AlphaEarth beside a researcher's own data. Earth scientists are the community that I know best, and I would like to help them use it.
 
-My work already depends on bringing groups together. The outlines of known thaw slumps, which are landslides caused by thawing permafrost, were spread over 20 separate datasets. I joined them into one open dataset with a published standard, and built on it to lead a circumpolar map of these slumps, which ran on Google Cloud and is openly available. I worked with a group at Arizona State University to host an AI challenge on detecting permafrost thaw. I work in Python and Google Earth Engine, I tested AlphaEarth satellite embeddings as inputs to the thaw slump model, and I joined Google's Geo for Good Summit in 2022, 2023 and 2025.
+I co-wrote AI for Arctic Research, an open course that was taught to 20 Arctic researchers over a week in 2024, and I lectured in it. In 2023 and 2024 I designed and led a machine learning workshop series for 15 to 20 researchers at Woodwell, who came with very different backgrounds. With a colleague I wrote two public notebook tutorials for our dataset of thaw slumps, which are landslides caused by thawing permafrost, and in 2025 I wrote an article for Springer Nature's Research Communities about how we made it. In 2017 I taught a Python image processing course to Petrobras staff. I have also mentored eight people, from a high-school intern to a PhD candidate.
 
-You ask for seven years of experience in making technical and scientific educational content. I have taught or given talks in seven different years since 2017. I taught a Python image processing course to Petrobras staff in 2017, spoke at the American Geophysical Union meeting in 2018, and in 2019 assisted an undergraduate field course and spoke at the InterPore meeting. I gave a talk at the Faculty fellowship demo day in 2021. In 2022 I gave two invited webinar talks. In 2023 and 2024 I designed and led a machine learning workshop series for Woodwell's researchers, who came with very different backgrounds, and I wrote the training materials for our interns and research assistants. Also in 2024, I gave invited talks at two research workshops and sat on a panel at the Esri User Conference.
+That dataset joins what used to be 20 separate ones under a published standard. Since its first release it has taken in data from the University of Ottawa, ETH Zurich and the University of Florida, and it has been downloaded more than 400 times. This year I also worked with Arizona State University to host an AI challenge on detecting permafrost thaw.
 
-I also build with coding agents. One of my open projects is a tool that lets a language model draft documents only from a fixed list of facts, and rejects any draft that cites a fact not on the list. Scientists may want a similar check on an agent that works with their data.
+My main project maps thaw slumps across the whole Arctic, with Google Earth Engine and Google Cloud, partly on credits from Google.org. I tested AlphaEarth's satellite embeddings as inputs to the model. In our preprint, of which I am the first author, they helped, but a simple vegetation index helped more.
 
-I have not held a developer relations post or published a tutorial series, and my field is Earth science rather than the life sciences, so I would begin with the community that I know.
+Outside work I built Livability Atlas, a web map that scores London by what each user cares about. Many of its changes came from friends who used it and told me what they thought. I also wrote a skill that makes an AI agent research a topic in depth before it answers, and ran a blind test of it on 24 questions, with the protocol fixed before I saw any results. It beat the model alone but not the model with web search, and I published that with the skill.
 
-Thank you for reading my application. I would be glad to discuss it with you.
+I have not worked in developer relations before, and my field is Earth science rather than the life sciences.
+
+Thank you for reading my application.
 
 Yours sincerely,
 
@@ -38,11 +40,12 @@ file was written; a paragraph cannot cite something that does not exist.
 
 | ¶ | Addresses | Built from |
 |---|---|---|
-| 1 | Intent; PhD; community; the product | `job:role`, `job:company`, `job:about-the-role`, `edu:phd`, `exp:woodwell.b1` |
-| 2 | Leading in a scientific community; Python and Earth Engine; use of Google's tools | `exp:woodwell.b1`, `exp:woodwell.b2`, `exp:woodwell.b13`, `find:arts-size`, `init:geoai-challenge`, `skill:python`, `skill:google-earth-engine`, `find:circumpolar-alphaearth`, `talk:geo-for-good` |
-| 3 | Seven years of educational content, stated exactly | `teach:iccr-microct-2017`, `talk:agu`, `teach:edinburgh-cyprus-2019`, `talk:interpore`, `talk:faculty-demo-day`, `teach:woodwell-ml-workshops`, `exp:woodwell.b11`, `exp:woodwell.b12`, `talk:pdg-webinar`, `talk:rmets-webinar`, `talk:cyber2a`, `talk:acfu-workshop`, `talk:esri-uc` |
-| 4 | Agentic workflows | `skill:agentic-coding`, `repo:yi-li-yang.github.io` |
-| 5 | Gaps, stated openly | `job:minimum-qualifications`, `exp:woodwell.b1` |
-| 6 | Closing | `none` |
+| 1 | Intent; PhD; fit | `job:role`, `job:company`, `job:about-the-role`, `edu:phd`, `exp:woodwell.b1`, `skill:google-earth-engine`, `skill:gcp`, `teach:woodwell-ml-workshops`, `teach:cyber2a-course` |
+| 2 | Educational content | `teach:cyber2a-course`, `talk:cyber2a`, `teach:woodwell-ml-workshops`, `exp:woodwell.b11`, `repo:ARTS`, `pub:yang2025puzzle`, `teach:iccr-microct-2017`, `derived.menteeCount`, `mentor:vit-rts`, `mentor:multi-domain-ts` |
+| 3 | Leading in a scientific community | `exp:woodwell.b2`, `find:arts-size`, `repo:ARTS`, `init:geoai-challenge` |
+| 4 | Use of Google's science models; compute grants | `exp:woodwell.b1`, `exp:woodwell.b13`, `award:gcp-rts-2026`, `skill:google-earth-engine`, `find:circumpolar-alphaearth`, `pub:yang2026circumpolarrts` |
+| 5 | Feedback from users; agentic tools and evaluation | `repo:Livability-Atlas`, `repo:skills`, `skill:agentic-coding` |
+| 6 | Gaps, stated openly | `job:minimum-qualifications`, `exp:woodwell.b1` |
+| 7 | Closing | `none` |
 
 `none` marks connective prose that asserts no fact about the applicant.
