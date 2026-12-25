@@ -33,6 +33,10 @@
     {
       "id": "research-engineer",
       "text": "Research Engineer \\textbar{} Large-scale Python, Cloud ML Pipelines, Computer Vision"
+    },
+    {
+      "id": "where-models-fail",
+      "text": "Machine learning scientist who tests where models fail and builds the data that shows it"
     }
   ]
 }

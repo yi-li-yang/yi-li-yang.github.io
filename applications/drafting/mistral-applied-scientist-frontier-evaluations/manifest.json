@@ -3,8 +3,8 @@
   "_comment": [
     "Mistral AI, Applied Scientist, Frontier Evaluations. The selection leans on evaluation, datasets",
     "built with experts, and tools built with coding agents.",
-    "KNOWN GAPS: no training or serving of a language model; the evaluation of Claude in the public",
-    "skills repository is not in the data layer yet (proposed in ../faculty-senior-data-scientist-ai-safety/to-add.md)."
+    "KNOWN GAPS: no training or serving of a language model. The evaluation of Claude is a",
+    "blind test of one skill (repo:skills), not a benchmark."
   ],
   "meta": {
     "company": "Mistral AI",
@@ -13,6 +13,7 @@
     "note": "London, hybrid. No closing date stated.",
     "source": "applications/drafting/mistral-applied-scientist-frontier-evaluations/job.md"
   },
+  "tagline": "where-models-fail",
   "skills": [
     {
       "group": "domains",
@@ -99,7 +100,7 @@
               "exp:woodwell.b1",
               "exp:woodwell.b13"
             ],
-            "text": "Lead the mapping of landslides in thawing permafrost from satellite images, from the training data to a circumpolar map"
+            "text": "Lead and main developer of a system that maps landslides in thawing permafrost across the Arctic, from training data to finished map"
           },
           {
             "src": [
@@ -126,7 +127,7 @@
               "exp:woodwell.b2",
               "find:arts-size"
             ],
-            "text": "Merged 20 datasets into one benchmark for training and testing models, with a published curation standard"
+            "text": "Merged 20 datasets into one benchmark for training and testing models"
           },
           {
             "src": [
@@ -157,7 +158,7 @@
               "exp:woodwell.b12",
               "teach:woodwell-ml-workshops"
             ],
-            "text": "Led machine learning workshops for 15-20 researchers with very different backgrounds; mentored interns"
+            "text": "Led machine learning workshops for 15-20 researchers; mentored interns"
           }
         ]
       }
@@ -170,6 +171,12 @@
         "bullets": [
           {
             "src": [
+              "repo:skills"
+            ],
+            "text": "Ran a blind test of a Claude skill on 24 questions, with the protocol fixed before the results: it beat Claude alone but not Claude with web search"
+          },
+          {
+            "src": [
               "repo:yi-li-yang.github.io",
               "skill:agentic-coding"
             ],
@@ -180,7 +187,7 @@
               "flagship:atlas",
               "flagship:atlas.data"
             ],
-            "text": "Designed and built Livability Atlas, a live web map that scores London by the user's own priorities; new data go live only if quality checks pass"
+            "text": "Built Livability Atlas, a live map that scores London by your priorities"
           }
         ]
       }
@@ -198,7 +205,7 @@
               "exp:faculty.o1",
               "exp:faculty.b1"
             ],
-            "text": "Technical and commercial training as a data scientist, then a placement on a client project"
+            "text": "Full-time data science training, then a client placement at Woodwell"
           }
         ]
       }

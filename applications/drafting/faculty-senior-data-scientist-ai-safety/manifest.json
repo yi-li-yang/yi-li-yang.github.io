@@ -3,7 +3,7 @@
   "_comment": [
     "Faculty, Senior Data Scientist, AI safety. The selection leans on experiment design, held-out",
     "evaluation, a data standard, project leadership and the Faculty fellowship of 2021.",
-    "KNOWN GAPS: no published evaluation of a language model (see to-add.md), no Inspect AI, and no",
+    "KNOWN GAPS: no paper on evaluating a language model (only the blind test in repo:skills), no Inspect AI, and no",
     "client work since the fellowship placement."
   ],
   "meta": {
@@ -13,6 +13,7 @@
     "note": "London, hybrid. CV only. No closing date stated.",
     "source": "applications/drafting/faculty-senior-data-scientist-ai-safety/job.md"
   },
+  "tagline": "where-models-fail",
   "skills": [
     {
       "group": "domains",
@@ -102,7 +103,7 @@
               "exp:woodwell.b1",
               "exp:woodwell.b13"
             ],
-            "text": "Lead the mapping of landslides in thawing permafrost from satellite images, from the training data to a circumpolar map"
+            "text": "Lead and main developer of a system that maps landslides in thawing permafrost across the Arctic, from training data to finished map"
           },
           {
             "src": [
@@ -157,16 +158,11 @@
           },
           {
             "src": [
-              "exp:woodwell.b12"
-            ],
-            "text": "Mentored interns and research assistants; mentees presented their work at the American Geophysical Union Fall Meeting"
-          },
-          {
-            "src": [
               "exp:woodwell.b11",
+              "exp:woodwell.b12",
               "teach:woodwell-ml-workshops"
             ],
-            "text": "Designed and led machine learning workshops for 15-20 researchers with very different backgrounds"
+            "text": "Designed and led machine learning workshops for 15-20 researchers; mentored interns and research assistants"
           }
         ]
       }
@@ -184,7 +180,7 @@
               "exp:faculty.o1",
               "exp:faculty.b1"
             ],
-            "text": "Full-time fellowship: professional data science training, then a placement on a client project"
+            "text": "Full-time data science training, then a client placement at Woodwell"
           }
         ]
       }
@@ -195,6 +191,12 @@
         "descript": "| github.com/yi-li-yang",
         "location": [],
         "bullets": [
+          {
+            "src": [
+              "repo:skills"
+            ],
+            "text": "Ran a blind test of a Claude skill on 24 questions, with the protocol fixed before the results: it beat Claude alone but not Claude with web search"
+          },
           {
             "src": [
               "repo:yi-li-yang.github.io",
