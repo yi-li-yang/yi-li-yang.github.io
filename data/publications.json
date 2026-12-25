@@ -1,7 +1,7 @@
 {
   "_edit": "DERIVED — written by scripts/bib-to-json.js (npm run bib). Never edit; the next build reverts you. Edit cv/publications.bib instead.",
   "generatedBy": "scripts/bib-to-json.js",
-  "generatedAt": "2026-12-25T00:45:07.474Z",
+  "generatedAt": "2026-12-25T14:34:02.813Z",
   "counts": {
     "journalPapers": 10,
     "conferences": 21,
@@ -963,7 +963,7 @@
     {
       "key": "li2025multiscale",
       "type": "article",
-      "title": "A multi-scale vision transformer-based multimodal GeoAI model for mapping Arctic permafrost thaw",
+      "title": "A multiscale vision transformer-based multimodal GeoAI model for mapping Arctic permafrost thaw",
       "authors": [
         {
           "name": "Wenwen Li",
@@ -1677,9 +1677,44 @@
           "isOwner": false
         },
         {
-          "name": "et al.",
-          "isOwner": false,
-          "etAl": true
+          "name": "Eric Levenson",
+          "isOwner": false
+        },
+        {
+          "name": "Sarah W Cooley",
+          "isOwner": false
+        },
+        {
+          "name": "Jacqueline K Y Hung",
+          "isOwner": false
+        },
+        {
+          "name": "Greg Fiske",
+          "isOwner": false
+        },
+        {
+          "name": "Stefano Potter",
+          "isOwner": false
+        },
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Charles E Miller",
+          "isOwner": false
+        },
+        {
+          "name": "Susan M Natali",
+          "isOwner": false
+        },
+        {
+          "name": "Thomas A Douglas",
+          "isOwner": false
+        },
+        {
+          "name": "Ethan D Kyzivat",
+          "isOwner": false
         }
       ],
       "venue": "Geophysical Research Letters",
@@ -2087,34 +2122,6 @@
       "dataset": false
     },
     {
-      "key": "yang2022fast",
-      "type": "misc",
-      "title": "Fast segmentation of 4D microtomography volumes from core-flooding experiments in porous rock using convolutional neural network",
-      "authors": [
-        {
-          "name": "Yili Yang",
-          "isOwner": true
-        },
-        {
-          "name": "Sohan Seth",
-          "isOwner": false
-        },
-        {
-          "name": "Ian B Butler",
-          "isOwner": false
-        },
-        {
-          "name": "Florian Fusseis",
-          "isOwner": false
-        }
-      ],
-      "venue": "Preprint, Earth and Space Science Open Archive",
-      "year": 2022,
-      "doi": "10.1002/essoar.10507074.1",
-      "url": "https://doi.org/10.1002/essoar.10507074.1",
-      "dataset": false
-    },
-    {
       "key": "singh2022mapping",
       "type": "inproceedings",
       "title": "Mapping retrogressive thaw sumps (RTS) using transformer-based neural networks",
@@ -2168,6 +2175,34 @@
       "year": 2022,
       "doi": "",
       "url": "https://agu.confex.com/agu/fm22/meetingapp.cgi/Paper/1159514",
+      "dataset": false
+    },
+    {
+      "key": "yang2022fast",
+      "type": "misc",
+      "title": "Fast segmentation of 4D microtomography volumes from core-flooding experiments in porous rock using convolutional neural network",
+      "authors": [
+        {
+          "name": "Yili Yang",
+          "isOwner": true
+        },
+        {
+          "name": "Sohan Seth",
+          "isOwner": false
+        },
+        {
+          "name": "Ian B Butler",
+          "isOwner": false
+        },
+        {
+          "name": "Florian Fusseis",
+          "isOwner": false
+        }
+      ],
+      "venue": "Preprint, Earth and Space Science Open Archive",
+      "year": 2021,
+      "doi": "10.1002/essoar.10507074.1",
+      "url": "https://doi.org/10.1002/essoar.10507074.1",
       "dataset": false
     },
     {
