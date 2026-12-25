@@ -41,7 +41,7 @@ test('site.json logo walls: education first, then jobs; partners with a logo onl
     site.logoWalls.experience.map((l) => l.name),
     ['University of Edinburgh', 'Faculty.ai', 'Woodwell Climate Research Center'],
   );
-  assert.deepEqual(site.logoWalls.collaborations.map((l) => l.name), ['Petrobras', 'Google', 'Esri']);
+  assert.deepEqual(site.logoWalls.collaborations.map((l) => l.name), ['Petrobras', 'Esri']);
   assert.deepEqual(site.logoWalls.experience[0], {
     name: 'University of Edinburgh',
     url: 'https://www.ed.ac.uk',

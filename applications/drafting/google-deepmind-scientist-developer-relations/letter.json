@@ -25,7 +25,7 @@
         "text": "I am applying for the Scientist Developer Relations role in London. I am a geoscientist with a PhD in petrophysics, and at Woodwell Climate Research Center I build machine learning for satellite imagery. The scientific workbench that your team is building on Antigravity puts AlphaEarth beside a researcher's own data. Earth scientists are the community that I know best, and I would like to help them use it."
       },
       {
-        "criterion": "Leading in a scientific community; Python and Earth Engine; collaboration with Google",
+        "criterion": "Leading in a scientific community; Python and Earth Engine; use of Google's tools",
         "src": [
           "exp:woodwell.b1",
           "exp:woodwell.b2",
@@ -34,10 +34,10 @@
           "init:geoai-challenge",
           "skill:python",
           "skill:google-earth-engine",
-          "collab:google-woodwell",
+          "find:circumpolar-alphaearth",
           "talk:geo-for-good"
         ],
-        "text": "My work already depends on bringing groups together. The outlines of known thaw slumps, which are landslides caused by thawing permafrost, were spread over 20 separate datasets. I joined them into one open dataset with a published standard, and built on it to lead a circumpolar map of these slumps, which ran on Google Cloud and is openly available. With a group at Arizona State University I co-hosted an AI challenge on detecting permafrost thaw. I work in Python and Google Earth Engine, I took part in Woodwell's collaboration with Google on AlphaEarth satellite embeddings, and I joined Google's Geo for Good Summit in 2022, 2023 and 2025."
+        "text": "My work already depends on bringing groups together. The outlines of known thaw slumps, which are landslides caused by thawing permafrost, were spread over 20 separate datasets. I joined them into one open dataset with a published standard, and built on it to lead a circumpolar map of these slumps, which ran on Google Cloud and is openly available. I worked with a group at Arizona State University to host an AI challenge on detecting permafrost thaw. I work in Python and Google Earth Engine, I tested AlphaEarth satellite embeddings as inputs to the thaw slump model, and I joined Google's Geo for Good Summit in 2022, 2023 and 2025."
       },
       {
         "criterion": "Seven years of educational content, stated exactly",
@@ -50,11 +50,13 @@
           "teach:woodwell-ml-workshops",
           "exp:woodwell.b11",
           "exp:woodwell.b12",
+          "talk:pdg-webinar",
+          "talk:rmets-webinar",
           "talk:cyber2a",
           "talk:acfu-workshop",
           "talk:esri-uc"
         ],
-        "text": "You ask for seven years of experience in making technical and scientific educational content. I have taught or given talks in seven different years since 2017. I taught a Python image processing course to Petrobras staff in 2017, spoke at the American Geophysical Union meeting in 2018, and in 2019 assisted an undergraduate field course and spoke at the InterPore meeting. I gave a talk at the Faculty fellowship demo day in 2021. In 2022 and 2023 I designed and led a machine learning workshop series for Woodwell's researchers, who came with very different backgrounds, and I wrote the training materials for our interns and research assistants. In 2024 I gave invited talks at two research workshops and sat on a panel at the Esri User Conference."
+        "text": "You ask for seven years of experience in making technical and scientific educational content. I have taught or given talks in seven different years since 2017. I taught a Python image processing course to Petrobras staff in 2017, spoke at the American Geophysical Union meeting in 2018, and in 2019 assisted an undergraduate field course and spoke at the InterPore meeting. I gave a talk at the Faculty fellowship demo day in 2021. In 2022 I gave two invited webinar talks. In 2023 and 2024 I designed and led a machine learning workshop series for Woodwell's researchers, who came with very different backgrounds, and I wrote the training materials for our interns and research assistants. Also in 2024, I gave invited talks at two research workshops and sat on a panel at the Esri User Conference."
       },
       {
         "criterion": "Agentic workflows",

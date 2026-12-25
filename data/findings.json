@@ -25,7 +25,7 @@
     {
       "id": "circumpolar-heldout",
       "pub": "yang2026circumpolarrts",
-      "text": "On held-out ecoregions at real-world prevalence: object precision 0.854, object recall 0.516, F1 0.644, area under the precision-recall curve 0.812-0.855",
+      "text": "On held-out ecoregions: object precision 0.854, object recall 0.516 and F1 0.644 on the test split (107 of 2,157 tiles hold a slump, about 5%); area under the precision-recall curve 0.812-0.855 with the slump tiles scaled to real-world prevalence (0.1-0.5%)",
       "source": "arXiv abstract (precision, F1, area under the curve); recall from the manuscript repository yi-li-yang/RTSV2_METHODS, 04_results.tex, Table testmetrics"
     },
     {
@@ -39,6 +39,12 @@
       "pub": "yang2026circumpolarrts",
       "text": "A controlled ablation of 21 candidate input layers, from terrain to vegetation indices, kept only the normalised difference vegetation index (NDVI)",
       "source": "manuscript repository yi-li-yang/RTSV2_METHODS, supplementary.tex"
+    },
+    {
+      "id": "circumpolar-alphaearth",
+      "pub": "yang2026circumpolarrts",
+      "text": "AlphaEarth satellite embeddings (the Google Satellite Embedding dataset) were tested as input layers of the thaw slump model, as three principal components and as the similarity to a slump prototype: each helped when added alone to the visible bands, and none improved on the normalised difference vegetation index (NDVI)",
+      "source": "arXiv full text, sections 3.2 and 4.1"
     },
     {
       "id": "unified-amazon",

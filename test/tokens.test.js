@@ -43,7 +43,7 @@ test('an award is cited with its amount, its form and the part you played', () =
 
 test('a featured project is cited by its summary or by one panel of its story', () => {
   assert.match(cite('flagship:rts').text, /thaw slumps/);
-  assert.match(cite('flagship:rts.engineering').text, /338-test suite/);
+  assert.match(cite('flagship:rts.engineering').text, /800 automated tests/);
   assert.doesNotMatch(cite('flagship:atlas.data').text, /[{}]/, 'its numbers are filled in');
   assert.equal(cite('flagship:rts.nope'), null);
 });

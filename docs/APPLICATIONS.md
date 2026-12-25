@@ -132,7 +132,7 @@ cite the abstracts themselves with `pub:<bibkey>`.
 
   "publications": ["li2024segment", "..."],   // bib keys; 3-5 fits the page
   "awards": ["fcs-2025"],
-  "collaborations": { "industry": ["google-woodwell"], "academic": ["uconn", "uiuc", "asu"] },
+  "collaborations": { "industry": ["esri-woodwell"], "academic": ["uconn", "uiuc", "asu"] },
 
   "experience": [                             // the ONLY place prose is allowed
     {

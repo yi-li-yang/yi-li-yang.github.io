@@ -100,7 +100,7 @@
         "descript": "",
         "location": [
           "Woodwell Climate Research Center",
-          "Jan 2022 - Present | Falmouth, MA, USA (remote, from London)"
+          "Jan 2022 - Present | Falmouth, MA, USA (remote, from the UK)"
         ],
         "bullets": [
           {
@@ -109,7 +109,7 @@
               "exp:woodwell.b11",
               "exp:woodwell.b12"
             ],
-            "text": "Designed and led a machine learning workshop series for 15-20 researchers (2022, 2023); wrote training materials for interns"
+            "text": "Designed and led a machine learning workshop series for 15-20 researchers (2023, 2024); wrote training materials for interns"
           },
           {
             "src": [
@@ -129,16 +129,16 @@
           },
           {
             "src": [
-              "collab:google-woodwell",
+              "find:circumpolar-alphaearth",
               "talk:geo-for-good"
             ],
-            "text": "Took part in Woodwell's collaboration with Google on AlphaEarth, and in Google's Geo for Good Summit in 2022, 2023 and 2025"
+            "text": "Tested AlphaEarth satellite embeddings as inputs to the thaw slump model; took part in Google's Geo for Good Summit in 2022, 2023 and 2025"
           },
           {
             "src": [
               "init:geoai-challenge"
             ],
-            "text": "Co-hosted the Cyber2A Arctic Challenge, an AI challenge on detecting permafrost thaw, with Arizona State University"
+            "text": "Worked with Arizona State University to host the 2026 GeoAI Arctic Challenge, an AI challenge on detecting permafrost thaw"
           },
           {
             "src": [
@@ -193,7 +193,7 @@
       "onepage": {
         "descript": "| Faculty.ai",
         "location": [
-          "Sep 2021 - Dec 2021 | London, UK"
+          "Oct 2021 - Dec 2021 | London, UK"
         ],
         "bullets": [
           {
@@ -213,7 +213,7 @@
         "descript": "",
         "location": [
           "International Centre for Carbonate Reservoirs",
-          "Sep 2017 - Sep 2020 | Edinburgh, UK"
+          "Oct 2016 - Mar 2020 | Edinburgh, UK"
         ],
         "bullets": [
           {

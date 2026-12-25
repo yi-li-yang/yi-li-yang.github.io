@@ -90,7 +90,7 @@
         "descript": "",
         "location": [
           "Woodwell Climate Research Center",
-          "Jan 2022 - Present | Falmouth, MA, USA (remote, from London)"
+          "Jan 2022 - Present | Falmouth, MA, USA (remote, from the UK)"
         ],
         "bullets": [
           {
@@ -112,7 +112,7 @@
             "src": [
               "find:circumpolar-heldout"
             ],
-            "text": "Tested the final model in regions it had not seen, with slumps as rare as in nature: precision 0.85, but recall only 0.52"
+            "text": "Tested the final model in regions it had not seen: precision 0.85, but recall only 0.52"
           },
           {
             "src": [
@@ -133,7 +133,7 @@
               "flagship:rts",
               "flagship:rts.engineering"
             ],
-            "text": "Led a run over 41.6M image tiles on 8 A100 GPUs, with none lost or counted twice; the code runs in Docker and has 338 automated tests"
+            "text": "Led a run over 41.6M image tiles on 8 A100 GPUs, with none lost or counted twice; the code runs in Docker and has 800+ automated tests"
           },
           {
             "src": [
@@ -189,7 +189,7 @@
       "onepage": {
         "descript": "| Faculty.ai",
         "location": [
-          "Sep 2021 - Dec 2021 | London, UK"
+          "Oct 2021 - Dec 2021 | London, UK"
         ],
         "bullets": [
           {
@@ -208,7 +208,7 @@
         "descript": "",
         "location": [
           "International Centre for Carbonate Reservoirs",
-          "Sep 2017 - Sep 2020 | Edinburgh, UK"
+          "Oct 2016 - Mar 2020 | Edinburgh, UK"
         ],
         "bullets": [
           {

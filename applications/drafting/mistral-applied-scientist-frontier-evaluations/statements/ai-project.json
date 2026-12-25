@@ -34,7 +34,7 @@
             "flagship:rts.engineering",
             "exp:woodwell.b13"
           ],
-          "text": "In regions that the final model had not seen, and with slumps as rare as they really are, its precision was 0.854 and its recall 0.516. Most of what it finds is real, but it misses about half of the slumps. We ran it over 41.6 million image tiles on 8 A100 GPUs and released the map as open data."
+          "text": "In regions that the final model had not seen, its precision was 0.854 and its recall 0.516. Most of what it finds is real, but it misses about half of the slumps. We ran it over 41.6 million image tiles on 8 A100 GPUs and released the map as open data."
         },
         {
           "src": [

@@ -80,7 +80,7 @@
         ]
       },
       "biosketch": {
-        "heading": "AI Scientist -- Geospatial \\& Remote Sensing, Woodwell Climate Research Center, Falmouth, MA, USA (remote, from London)",
+        "heading": "AI Scientist -- Geospatial \\& Remote Sensing, Woodwell Climate Research Center, Falmouth, MA, USA (remote, from the UK)",
         "dates": "Jan 2022 - present",
         "bullets": [
           {
@@ -93,7 +93,7 @@
           },
           {
             "id": "b13",
-            "text": "Published a circumpolar retrogressive thaw slump probability map and polygon inventory, from the largest continuous search of the circumpolar permafrost region so far (Arctic Data Center of the US National Science Foundation, doi:10.18739/A26970107), produced by running a deep learning model on 41.6 million image tiles of 2025 PlanetScope imagery on Google Cloud Platform. It holds 19,068 quality-controlled slump polygons covering 529.7 km$^2$, and the data are released as cloud-optimised rasters and open vectors"
+            "text": "Published a circumpolar retrogressive thaw slump probability map and polygon inventory, from the largest continuous search of the circumpolar permafrost region so far (Arctic Data Center of the US National Science Foundation, doi:10.18739/A26970107), produced by running a deep learning model on 41.6 million image tiles of 2025 PlanetScope imagery on Google Cloud Platform. It holds 19,068 high-confidence slump polygons covering 529.7 km$^2$, and the data are released as cloud-optimised rasters and open vectors"
           },
           {
             "id": "b3",
@@ -129,7 +129,7 @@
           },
           {
             "id": "b11",
-            "text": "Designed and led the machine learning workshop series for Woodwell researchers in 2022 and 2023, covering everything from image processing to time-series forecasting, with each session building on the last for participants with very different backgrounds."
+            "text": "Designed and led the machine learning workshop series for Woodwell researchers in 2023 and 2024, covering everything from image processing to time-series forecasting, with each session building on the last for participants with very different backgrounds."
           },
           {
             "id": "b12",
@@ -156,7 +156,7 @@
       "onepage": {
         "descript": "| Faculty.ai",
         "location": [
-          "Sep 2021 - Dec 2021 | London, UK"
+          "Oct 2021 - Dec 2021 | London, UK"
         ],
         "bullets": [
           {
@@ -167,7 +167,7 @@
       },
       "biosketch": {
         "heading": "Data Science Fellow, Faculty.ai, London, UK",
-        "dates": "Sep 2021 - Dec 2021",
+        "dates": "Oct 2021 - Dec 2021",
         "bullets": [
           {
             "id": "b1",
@@ -184,7 +184,7 @@
         "descript": "|ICCR",
         "location": [
           "International Centre for Carbonate Reservoirs",
-          "Sep 2017 - Sep 2020 | Edinburgh, UK"
+          "Oct 2016 - Mar 2020 | Edinburgh, UK"
         ],
         "bullets": [
           {
@@ -203,7 +203,7 @@
       },
       "biosketch": {
         "heading": "Doctoral researcher on a Petrobras-funded project, International Centre for Carbonate Reservoirs, Edinburgh, UK",
-        "dates": "Sep 2017 - Sep 2020",
+        "dates": "Oct 2016 - Mar 2020",
         "bullets": [
           {
             "id": "b1",

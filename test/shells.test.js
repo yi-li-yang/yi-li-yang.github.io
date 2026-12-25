@@ -121,7 +121,7 @@ test('biosketch funding says an award is in-kind and names your role, and only t
 
 test('the real data lists the Google.org credits after the cash award, with the role', () => {
   const tex = render('onepage/generated/awards.tex');
-  assert.ok(tex.indexOf('Funding for Climate Solutions') < tex.indexOf('Google.org Cloud Credits'));
+  assert.ok(tex.indexOf('Fund for Climate Solutions') < tex.indexOf('Google.org Cloud Credits'));
   assert.ok(tex.includes('\\$70,000 in Google Cloud Platform credits | 2026 | Collaborator |'));
   assert.match(render('biosketch/generated/funding.tex'), /Role: Collaborator/);
 });
@@ -174,7 +174,7 @@ test('biosketch funding prints the award amount and no pending applications', ()
     tex.includes(
       '\\textbf{A Generic Climate AI Framework for Multi-domain Time Series Prediction} \\hfill \\mbox{2025-2026}\n' +
         '\\begin{indentpar}{0.5cm}\n' +
-        'Funding for Climate Solutions, Woodwell Climate Research Center, \\$99,749.\\\\\nRole: Principal Investigator.',
+        'Fund for Climate Solutions, Woodwell Climate Research Center, \\$99,749.\\\\\nRole: Principal Investigator.',
     ),
   );
   assert.match(tex, /Objectives: One AI model for time-series prediction/);
