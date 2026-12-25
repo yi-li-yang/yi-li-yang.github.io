@@ -37,7 +37,7 @@
           "find:circumpolar-alphaearth",
           "talk:geo-for-good"
         ],
-        "text": "My work already depends on bringing groups together. The outlines of known thaw slumps, which are landslides caused by thawing permafrost, were spread over 20 separate datasets. I joined them into one open dataset with a published standard, and built on it to lead a circumpolar map of these slumps, which ran on Google Cloud and is openly available. With a group at Arizona State University I co-hosted an AI challenge on detecting permafrost thaw. I work in Python and Google Earth Engine, I tested AlphaEarth satellite embeddings as inputs to the thaw slump model, and I joined Google's Geo for Good Summit in 2022, 2023 and 2025."
+        "text": "My work already depends on bringing groups together. The outlines of known thaw slumps, which are landslides caused by thawing permafrost, were spread over 20 separate datasets. I joined them into one open dataset with a published standard, and built on it to lead a circumpolar map of these slumps, which ran on Google Cloud and is openly available. I worked with a group at Arizona State University to host an AI challenge on detecting permafrost thaw. I work in Python and Google Earth Engine, I tested AlphaEarth satellite embeddings as inputs to the thaw slump model, and I joined Google's Geo for Good Summit in 2022, 2023 and 2025."
       },
       {
         "criterion": "Seven years of educational content, stated exactly",
