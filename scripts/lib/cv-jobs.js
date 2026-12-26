@@ -40,9 +40,17 @@ export function awardsView(awards) {
   return (awards ?? []).map((a) => ({
     ...a,
     amountText: (a.amount?.value ?? 0).toLocaleString('en-US'),
-    inKindText: a.amount?.inKind ? ` in ${a.amount.inKind}` : '',
+    inKindText: a.amount?.inKind && !a.text ? ` in ${a.amount.inKind}` : '',
   }));
 }
+
+// The awards an application names in its manifest. An entry is an award id, or
+// `{ "id": ..., "text": ... }` to put the last part of the line in words for that reader. The
+// title, amount, year and role still come from data/awards.json; `text` replaces the place, what
+// the money is held as and the project, so verify-application.js requires it to say when an
+// amount is not cash.
+export const awardEntries = (manifest) =>
+  (manifest.awards ?? []).map((e) => (typeof e === 'string' ? { id: e } : e));
 
 // The one-pager's partials, split by who renders them in a tailored build (scripts/tailor.js):
 // TAILORED blocks are chosen per application from its manifest; SHARED blocks are the same for

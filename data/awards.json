@@ -18,6 +18,9 @@
     "  `amount.inKindShort` the same in a few words ('GCP credits'), for the site's funding card.",
     "  `role`               your part when you are not the awardee, e.g. 'Collaborator'. Both CVs",
     "                       print it. Leave it out when you are the PI.",
+    "`delivery` says how the project was planned and run, for applications that ask about leading",
+    "work. It prints on neither CV and shows in what an `award:` citation proves. Source of",
+    "fcs-2025: the submitted proposal and Yili's work calendar, read on 25 Dec 2026.",
     "An application that says 'cash' or 'as PI' cites `derived.fundingCash` or the award itself,",
     "never `derived.fundingTotal`.",
     "",
@@ -33,7 +36,8 @@
       "amount": { "value": 99749, "currency": "USD" },
       "period": "2025-2026",
       "project": "A Generic Climate AI Framework for Multi-domain Time Series Prediction",
-      "objectives": "One AI model for time-series prediction that can be shared across the Center's research areas, from Arctic carbon fluxes to tropical forest dynamics."
+      "objectives": "One AI model for time-series prediction that can be shared across the Center's research areas, from Arctic carbon fluxes to tropical forest dynamics.",
+      "delivery": "As lead PI, Yili wrote the proposal (1 May 2025 to 1 May 2026): a 12-month plan in four phases (framework design and data preparation; model development tested on a single domain; cross-domain integration and validation; analysis, publication and future funding), with a budget for the five people it paid, Yili included. It named Google's GraphCast and GenCast as the advance it built on. He supervised the project and organised the team's meeting every two weeks from May 2025"
     },
     {
       "id": "gcp-rts-2026",

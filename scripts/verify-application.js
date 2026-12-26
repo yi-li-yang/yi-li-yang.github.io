@@ -32,6 +32,7 @@ import {
 } from './lib/data.js';
 import { requireApplication, CV_KINDS, cvKinds, CV_EXTRAS, cvExtras } from './lib/applications.js';
 import { makeResolver, normaliseToken } from './lib/tokens.js';
+import { awardEntries } from './lib/cv-jobs.js';
 import { listStatements, wordCount } from './lib/statements.js';
 
 const args = process.argv.slice(2);
@@ -170,7 +171,7 @@ if (manifest.tagline && !taglineById.has(manifest.tagline)) {
   errors.push(`tagline: "${manifest.tagline}" is not in data/taglines.json.`);
 }
 checkIds(manifest.publications, 'pub:', pubByKey, 'publications');
-checkIds(manifest.awards, 'award:', awardById, 'awards');
+checkIds(awardEntries(manifest).map((e) => e.id), 'award:', awardById, 'awards');
 checkIds(manifest.collaborations?.industry, 'collab:', collabById, 'collaborations.industry');
 checkIds(manifest.collaborations?.academic, 'collab:', collabById, 'collaborations.academic');
 for (const g of manifest.skills ?? []) {
@@ -188,6 +189,16 @@ for (const job of manifest.experience ?? []) {
       src: b.src,
       label: `experience[${job.role ?? '?'}] "${(b.label ? b.label + ': ' : '') + b.text.slice(0, 48)}…"`,
     });
+  }
+}
+
+// ── Awards: chosen by id, but an entry may put the last part of its line in its own words ──
+for (const { id, text } of awardEntries(manifest)) {
+  if (!text) continue;
+  checkClaim({ text, src: `award:${id}`, label: `awards "${id}"` });
+  const heldAs = awardById.get(id)?.amount?.inKind?.split(' ').pop();
+  if (heldAs && !text.includes(heldAs)) {
+    errors.push(`awards "${id}": the amount is not cash, so the text must say "${heldAs}".`);
   }
 }
 

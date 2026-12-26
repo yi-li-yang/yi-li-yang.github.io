@@ -39,5 +39,5 @@ captured: 2026-12-23
 
 ## How to apply
 
-- Google Careers, after signing in with a Google account. The form itself was not read.
+- Google Careers, after signing in with a Google account. The form takes the CV as a file and the letter as pasted text.
 - No closing date is stated.

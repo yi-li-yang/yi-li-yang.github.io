@@ -2,15 +2,15 @@
   "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
   "_comment": [
     "Google DeepMind, Scientist Developer Relations. The screening line is seven years of educational",
-    "content. The honest claim is teaching, workshops and talks in seven calendar years since 2017,",
-    "beside the main job: 2017, 2018, 2019, 2021, 2022, 2023, 2024 (data/teaching.json, talks.json).",
-    "KNOWN GAPS, named in the letter: no developer relations post, no public tutorial, no life science."
+    "content. The honest claim is teaching, workshops, talks, tutorials and articles in eight calendar years since 2017,",
+    "beside the main job: 2017, 2018, 2019, 2021, 2022, 2023, 2024 (teaching.json, talks.json) and 2025 (pub:yang2025puzzle).",
+    "KNOWN GAPS, named in the letter: no developer relations post, no life science."
   ],
   "meta": {
     "company": "Google DeepMind",
     "role": "Scientist Developer Relations",
-    "date": "2026-12-24",
-    "note": "London. Google Careers form not read. No closing date stated.",
+    "date": "2026-12-25",
+    "note": "London. No closing date stated (page read 25 December 2026). Referral being asked for first.",
     "source": "applications/drafting/google-deepmind-scientist-developer-relations/job.md"
   },
   "skills": [
@@ -82,12 +82,19 @@
     }
   ],
   "publications": [
-    "yang2026keeping",
+    "yang2026circumpolarrts",
     "yang2025collaborative",
     "yang2023mappingb"
   ],
   "awards": [
-    "fcs-2025"
+    {
+      "id": "fcs-2025",
+      "text": "AI for climate time series"
+    },
+    {
+      "id": "gcp-rts-2026",
+      "text": "Google Cloud credits for the Arctic thaw slump mapping project I lead"
+    }
   ],
   "collaborations": {
     "industry": [],
@@ -105,6 +112,13 @@
         "bullets": [
           {
             "src": [
+              "teach:cyber2a-course",
+              "talk:cyber2a"
+            ],
+            "text": "Co-wrote \\href{https://cyber2a.github.io/cyber2a-course/}{\\textbf{AI for Arctic Research}}, an open one-week course taught to 20 researchers in 2024, and lectured in it"
+          },
+          {
+            "src": [
               "teach:woodwell-ml-workshops",
               "exp:woodwell.b11",
               "exp:woodwell.b12"
@@ -113,54 +127,59 @@
           },
           {
             "src": [
+              "exp:woodwell.b2",
+              "find:arts-size",
+              "repo:ARTS",
+              "pub:yang2025collaborative"
+            ],
+            "text": "Merged 20 datasets of Arctic landslides (thaw slumps) into an open dataset with 400+ downloads; co-wrote two \\href{https://github.com/whrc/ARTS/tree/main/Tutorial}{\\textbf{notebook tutorials}}"
+          },
+          {
+            "src": [
               "talk:esri-uc",
               "talk:cyber2a",
               "talk:acfu-workshop",
               "talk:rmets-webinar",
-              "talk:pdg-webinar"
-            ],
-            "text": "Gave five invited talks or panels: Esri User Conference and two research workshops (2024), and two webinars (2022)"
-          },
-          {
-            "src": [
+              "talk:pdg-webinar",
               "talk:egu"
             ],
-            "text": "Spoke at the European Geosciences Union assembly (2023, 2024)"
-          },
-          {
-            "src": [
-              "find:circumpolar-alphaearth",
-              "talk:geo-for-good"
-            ],
-            "text": "Tested AlphaEarth satellite embeddings as inputs to the thaw slump model; took part in Google's Geo for Good Summit in 2022, 2023 and 2025"
+            "text": "Gave five invited talks or panels (2022, 2024), one at the Esri User Conference; spoke at two European Geosciences Union assemblies"
           },
           {
             "src": [
               "init:geoai-challenge"
             ],
-            "text": "Worked with Arizona State University to host the 2026 GeoAI Arctic Challenge, an AI challenge on detecting permafrost thaw"
+            "text": "Worked with Arizona State University to host the GeoAI Arctic Challenge"
           },
           {
             "src": [
-              "exp:woodwell.b2",
-              "find:arts-size"
+              "derived.menteeCount",
+              "mentor:vit-rts",
+              "mentor:multi-domain-ts"
             ],
-            "text": "Merged 20 datasets of thaw slumps (landslides in thawing permafrost) into one open dataset with a published data standard"
+            "text": "Mentored eight people, from a high-school intern to a PhD candidate"
+          },
+          {
+            "src": [
+              "init:pdg",
+              "exp:woodwell.b1",
+              "exp:woodwell.b13"
+            ],
+            "text": "Lead thaw slump mapping for the Google.org-funded Permafrost Discovery Gateway: an open map from 41.6M satellite image tiles"
+          },
+          {
+            "src": [
+              "find:circumpolar-alphaearth"
+            ],
+            "text": "Tested AlphaEarth satellite embeddings as inputs to the slump model"
           },
           {
             "src": [
               "exp:woodwell.b4",
               "repo:interactive-sam2",
-              "pub:yang2026keeping"
+              "pub:li2024segment"
             ],
-            "text": "Published an interactive tool that labels satellite images with the help of the Segment Anything Model"
-          },
-          {
-            "src": [
-              "exp:woodwell.b1",
-              "exp:woodwell.b13"
-            ],
-            "text": "Led a circumpolar map of thaw slumps, from 41.6M satellite image tiles on Google Cloud; the data are open"
+            "text": "Published a \\href{https://github.com/whrc/interactive-sam2}{\\textbf{Colab labelling tool}} built on the Segment Anything Model; co-authored a test of that model on permafrost images"
           }
         ]
       }
@@ -173,17 +192,22 @@
         "bullets": [
           {
             "src": [
-              "repo:yi-li-yang.github.io",
-              "skill:agentic-coding"
+              "repo:Livability-Atlas"
             ],
-            "text": "Built a document pipeline: a language model drafts from a store of facts, and the build fails if a cited fact does not exist"
+            "text": "Built \\href{https://yi-li-yang.github.io/Livability-Atlas/}{\\textbf{Livability Atlas}}, a web map that scores London by the user's priorities; reworked its grocery score after a friend's feedback"
           },
           {
             "src": [
-              "flagship:atlas",
-              "flagship:atlas.data"
+              "repo:skills"
             ],
-            "text": "Designed and built Livability Atlas, a live web map that scores London by the user's own priorities; new data go live only if quality checks pass"
+            "text": "Blind-tested an AI agent skill that researches a topic in depth, on 24 questions: it beat the model alone but not the model with web search"
+          },
+          {
+            "src": [
+              "repo:yi-li-yang.github.io",
+              "skill:agentic-coding"
+            ],
+            "text": "Built a tool that lets a language model draft documents only from a fixed list of facts, and rejects any draft that cites a fact not on the list"
           }
         ]
       }
@@ -202,7 +226,7 @@
               "exp:faculty.b1",
               "talk:faculty-demo-day"
             ],
-            "text": "Full-time data science fellowship with a placement on a client project; gave a talk at the demo day"
+            "text": "Full-time fellowship with a client placement; gave a \\href{https://www.youtube.com/watch?v=-rtQqj4A-Eg}{talk at the demo day}"
           }
         ]
       }

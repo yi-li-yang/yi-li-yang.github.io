@@ -16,6 +16,15 @@
       "dates": "2023, 2024"
     },
     {
+      "id": "cyber2a-course",
+      "role": "Co-author and guest lecturer",
+      "course": "AI for Arctic Research, an open one-week course (doi:10.18739/A2222R77V)",
+      "institution": "Cyber2A, funded by the US National Science Foundation",
+      "level": "Arctic researchers",
+      "students": "20",
+      "dates": "Oct 2024"
+    },
+    {
       "id": "edinburgh-cyprus-2019",
       "role": "Teaching assistant",
       "course": "Compulsory two-week undergraduate field course, Cyprus",

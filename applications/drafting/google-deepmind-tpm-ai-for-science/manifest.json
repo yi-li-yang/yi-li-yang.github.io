@@ -1,0 +1,229 @@
+{
+  "_edit": "SOURCE — you own this file. Edit freely, by hand or by agent.",
+  "_comment": [
+    "Google DeepMind, Technical Program Manager, AI for Science. The minimum is met by its third option:",
+    "five years of technical leadership in research and machine learning (Woodwell, January 2022 to now).",
+    "KNOWN GAPS, named in the letter: never held the title of program manager; no biology, quantum chemistry or theorem proving.",
+    "The weekly abrupt thaw meeting is convened by a colleague, so nothing here says that Yili runs it."
+  ],
+  "meta": {
+    "company": "Google DeepMind",
+    "role": "Technical Program Manager, AI for Science",
+    "date": "2026-12-25",
+    "note": "London. No closing date stated (page read 25 December 2026). Second of the three applications the referral covers, to 24 January 2027.",
+    "source": "applications/drafting/google-deepmind-tpm-ai-for-science/job.md"
+  },
+  "tagline": "research-projects",
+  "skills": [
+    {
+      "group": "domains",
+      "lines": [
+        [
+          "ai-for-science"
+        ],
+        [
+          "machine-learning"
+        ],
+        [
+          "earth-foundation-models"
+        ],
+        [
+          "time-series-modelling"
+        ],
+        [
+          "geosciences",
+          "remote-sensing"
+        ]
+      ]
+    },
+    {
+      "group": "tech-stack",
+      "lines": [
+        [
+          "python",
+          "pytorch",
+          "scikit-learn"
+        ],
+        [
+          "gcp"
+        ],
+        [
+          "google-earth-engine"
+        ],
+        [
+          "numpy",
+          "pandas",
+          "scipy"
+        ]
+      ]
+    },
+    {
+      "group": "engineering",
+      "lines": [
+        [
+          "git",
+          "docker",
+          "github-actions"
+        ],
+        [
+          "agentic-coding"
+        ]
+      ]
+    }
+  ],
+  "publications": [
+    "yang2026circumpolarrts",
+    "poudel2026unified",
+    "yang2025collaborative"
+  ],
+  "awards": [
+    {
+      "id": "fcs-2025",
+      "text": "Woodwell's own fund"
+    },
+    {
+      "id": "gcp-rts-2026",
+      "text": "Google Cloud credits for the Arctic mapping"
+    }
+  ],
+  "collaborations": {
+    "industry": [],
+    "academic": []
+  },
+  "experience": [
+    {
+      "role": "AI Scientist -- Geospatial \\& Remote Sensing",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "Woodwell Climate Research Center",
+          "Jan 2022 - Present | Falmouth, MA, USA (remote, from the UK)"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:woodwell.b1",
+              "exp:woodwell.b13"
+            ],
+            "text": "Lead the mapping of thaw slumps (landslides in thawing permafrost) across the Arctic; released an open map from 41.6M satellite image tiles"
+          },
+          {
+            "src": [
+              "exp:woodwell.b2",
+              "find:arts-size",
+              "repo:ARTS",
+              "pub:yang2025collaborative"
+            ],
+            "text": "Merged 20 datasets under one published standard; other universities now add to the open dataset (400+ downloads)"
+          },
+          {
+            "src": [
+              "award:fcs-2025",
+              "exp:woodwell.o2"
+            ],
+            "text": "Principal Investigator of a project to build one AI model for several fields of climate science: wrote the proposal, planned four phases over 12 months for a team of five, and met the team every two weeks"
+          },
+          {
+            "src": [
+              "find:unified-amazon",
+              "find:unified-domains",
+              "pub:poudel2026unified"
+            ],
+            "text": "In our preprint the shared model beat single-field models on most targets, most of all in the Amazon, where data are scarce"
+          },
+          {
+            "src": [
+              "find:circumpolar-gate",
+              "find:circumpolar-experiments"
+            ],
+            "text": "Wrote the rule for accepting a change to the slump model, a gain in all of three repeat runs, and led the 172 experiments"
+          },
+          {
+            "src": [
+              "find:circumpolar-launch-audit",
+              "flagship:rts.engineering"
+            ],
+            "text": "Audited the pipeline before the final run on 8 A100 GPUs: ten defects fixed, time estimate corrected from hours to days, no tile lost"
+          },
+          {
+            "src": [
+              "teach:woodwell-ml-workshops",
+              "exp:woodwell.b11",
+              "teach:cyber2a-course",
+              "talk:cyber2a",
+              "derived.menteeCount",
+              "mentor:vit-rts",
+              "mentor:multi-domain-ts"
+            ],
+            "text": "Led machine learning workshops for researchers (2023, 2024) and co-wrote a one-week AI course; mentored eight people"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Open-source projects",
+      "onepage": {
+        "descript": "| github.com/yi-li-yang",
+        "location": [],
+        "bullets": [
+          {
+            "src": [
+              "repo:skills"
+            ],
+            "text": "Blind-tested an AI agent skill that researches a topic in depth, on 24 questions: it beat the model alone but not the model with web search"
+          },
+          {
+            "src": [
+              "repo:yi-li-yang.github.io",
+              "skill:agentic-coding"
+            ],
+            "text": "Built a tool that lets a language model draft documents only from a fixed list of facts, and rejects any draft that cites a fact not on the list"
+          },
+          {
+            "src": [
+              "repo:Livability-Atlas"
+            ],
+            "text": "Built and run \\href{https://yi-li-yang.github.io/Livability-Atlas/}{\\textbf{Livability Atlas}}, a web map for choosing a home in London"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Data Science Fellow",
+      "onepage": {
+        "descript": "| Faculty.ai",
+        "location": [
+          "Oct 2021 - Dec 2021 | London, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:faculty.o1",
+              "exp:faculty.b1",
+              "talk:faculty-demo-day"
+            ],
+            "text": "Full-time fellowship with a client placement; gave a \\href{https://www.youtube.com/watch?v=-rtQqj4A-Eg}{talk at the demo day}"
+          }
+        ]
+      }
+    },
+    {
+      "role": "Doctoral Researcher",
+      "onepage": {
+        "descript": "",
+        "location": [
+          "International Centre for Carbonate Reservoirs",
+          "Oct 2016 - Mar 2020 | Edinburgh, UK"
+        ],
+        "bullets": [
+          {
+            "src": [
+              "exp:iccr.b3"
+            ],
+            "text": "Took part in experiments at three synchrotrons, in the UK, the US and Switzerland, on a Petrobras-funded project"
+          }
+        ]
+      }
+    }
+  ]
+}

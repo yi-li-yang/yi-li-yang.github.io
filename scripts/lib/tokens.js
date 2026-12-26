@@ -22,13 +22,14 @@ import { fillLoose } from '../../js/modules/fill-tokens.js';
 
 // The award as the provenance report shows it beside a sentence: the title, the amount and what
 // it is held as, and your part if you were not the PI. A sentence that cites it cannot read
-// "PI" or "cash" out of a source that says neither.
+// "PI" or "cash" out of a source that says neither. `delivery`, where an award has it, says how
+// the project was planned and run.
 function awardCitation(award) {
   const [a] = awardsView([award]);
   return [
     `${a.title}: ${a.project} (${a.period})`,
     ...(a.role ? [a.role] : []),
-    `$${a.amountText}${a.inKindText}`,
+    `$${a.amountText}${a.inKindText}${a.delivery ? `; ${a.delivery}` : ''}`,
   ].join(', ');
 }
 

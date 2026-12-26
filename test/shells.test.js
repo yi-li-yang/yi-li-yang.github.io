@@ -8,7 +8,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { loadData, sortPublications, ROOT } from '../scripts/lib/data.js';
 import { env } from '../scripts/lib/render.js';
-import { canonicalJobs, sharedJobs, TAILORED_BLOCKS, SHARED_BLOCKS } from '../scripts/lib/cv-jobs.js';
+import {
+  awardEntries, awardsView, canonicalJobs, sharedJobs, TAILORED_BLOCKS, SHARED_BLOCKS,
+} from '../scripts/lib/cv-jobs.js';
 
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 const data = loadData();
@@ -110,6 +112,16 @@ test('one-pager says an award is in-kind and names your role, and only then', ()
   const lines = renderWith(withCredits, 'onepage/generated/awards.tex').split('\n');
   assert.ok(lines.includes('\\$70,000 in Cloud credits | 2026 | Collaborator | The Project'), 'the credits line');
   assert.ok(lines.some((l) => l.startsWith('\\$99,749 | 2025-2026 | A Generic')), 'the cash award is unchanged');
+});
+
+test('an application can put the end of an award line in its own words, and only that', () => {
+  const entries = awardEntries({ awards: ['c', { id: 'c', text: 'Cloud credits for my map' }] });
+  assert.deepEqual(entries[0], { id: 'c' });
+  const awards = awardsView(entries.map(({ text }) => ({ ...credits, text })));
+  const tex = env.render('onepage-awards.tex.njk', { awards });
+  assert.ok(tex.includes('\\$70,000 in Cloud credits | 2026 | Collaborator | The Project'), 'by id alone');
+  assert.ok(tex.includes('\\$70,000 | 2026 | Collaborator | Cloud credits for my map'), 'in its own words');
+  assert.equal((tex.match(/\\location\{/g) ?? []).length, 1, 'the place belongs to the data wording');
 });
 
 test('biosketch funding says an award is in-kind and names your role, and only then', () => {
