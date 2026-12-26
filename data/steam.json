@@ -2,7 +2,7 @@
   "_edit": "DERIVED — written by scripts/fetch-steam.js (npm run ingest:steam) from the Steam library and the choices in data/play.json. Never edit; the next run reverts you.",
   "profile": {
     "since": 2014,
-    "hours": 15409,
+    "hours": 15410,
     "gamesPlayed": 84,
     "gamesOwned": 116,
     "achievements": 1490,
@@ -98,7 +98,7 @@
           },
           "rarest": {
             "name": "Blotting Out the Sky",
-            "percent": 81.2
+            "percent": 81.3
           },
           "cover": "assets/steam/4115450.webp"
         }
@@ -187,7 +187,7 @@
           },
           "rarest": {
             "name": "The Thirst for Knowledge",
-            "percent": 32.2
+            "percent": 32.3
           },
           "cover": "assets/steam/2071280.webp"
         },
@@ -201,7 +201,7 @@
           },
           "rarest": {
             "name": "The Eagle Has Landed",
-            "percent": 38.9
+            "percent": 38.8
           },
           "cover": "assets/steam/1054490.webp"
         }
@@ -476,7 +476,7 @@
           },
           "rarest": {
             "name": "Gardener",
-            "percent": 4.8
+            "percent": 4.7
           },
           "cover": "assets/steam/868360.webp"
         },
@@ -593,7 +593,7 @@
           },
           "rarest": {
             "name": "Arena Grande",
-            "percent": 22.2
+            "percent": 22.3
           },
           "cover": "assets/steam/1285190.webp"
         },
@@ -635,7 +635,7 @@
           },
           "rarest": {
             "name": "Fix the Travellers Wagon",
-            "percent": 45.9
+            "percent": 45.8
           },
           "cover": "assets/steam/1283410.webp"
         },
@@ -796,7 +796,7 @@
           },
           "rarest": {
             "name": "Where's My Honey?",
-            "percent": 41.4
+            "percent": 41.3
           },
           "cover": "assets/steam/105600.webp"
         },
