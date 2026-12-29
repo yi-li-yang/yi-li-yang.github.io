@@ -2,7 +2,7 @@
   "_edit": "DERIVED — written by scripts/fetch-steam.js (npm run ingest:steam) from the Steam library and the choices in data/play.json. Never edit; the next run reverts you.",
   "profile": {
     "since": 2014,
-    "hours": 15414,
+    "hours": 15420,
     "gamesPlayed": 84,
     "gamesOwned": 116,
     "achievements": 1490,
@@ -145,7 +145,7 @@
           },
           "rarest": {
             "name": "Freedom",
-            "percent": 19.1
+            "percent": 19
           },
           "cover": "assets/steam/3117820.webp"
         },
@@ -187,7 +187,7 @@
           },
           "rarest": {
             "name": "The Thirst for Knowledge",
-            "percent": 32.3
+            "percent": 32.2
           },
           "cover": "assets/steam/2071280.webp"
         },
@@ -201,7 +201,7 @@
           },
           "rarest": {
             "name": "The Eagle Has Landed",
-            "percent": 39
+            "percent": 38.7
           },
           "cover": "assets/steam/1054490.webp"
         }
@@ -635,7 +635,7 @@
           },
           "rarest": {
             "name": "Fix the Travellers Wagon",
-            "percent": 45.9
+            "percent": 45.8
           },
           "cover": "assets/steam/1283410.webp"
         },
@@ -857,7 +857,7 @@
           },
           "rarest": {
             "name": "Aiding the Enemy",
-            "percent": 13.5
+            "percent": 13.4
           },
           "cover": "assets/steam/1903340.webp"
         },
