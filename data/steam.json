@@ -201,7 +201,7 @@
           },
           "rarest": {
             "name": "The Eagle Has Landed",
-            "percent": 38.8
+            "percent": 38.6
           },
           "cover": "assets/steam/1054490.webp"
         }
@@ -227,7 +227,7 @@
           },
           "rarest": {
             "name": "You Complete Me",
-            "percent": 46.3
+            "percent": 46.4
           },
           "cover": "assets/steam/578080.webp"
         },
@@ -241,7 +241,7 @@
           },
           "rarest": {
             "name": "I Demand To Know The Truth!",
-            "percent": 15.7
+            "percent": 15.6
           },
           "cover": "assets/steam/389730.webp"
         },
@@ -438,7 +438,7 @@
           },
           "rarest": {
             "name": "Peer-Reviewed",
-            "percent": 14.2
+            "percent": 14.1
           },
           "cover": "assets/steam/535930.webp"
         },
@@ -551,7 +551,7 @@
           },
           "rarest": {
             "name": "Portraits Perfected",
-            "percent": 25.3
+            "percent": 25.2
           },
           "cover": "assets/steam/2358720.webp"
         },
@@ -565,7 +565,7 @@
           },
           "rarest": {
             "name": "All Prosthetic Tools",
-            "percent": 31.1
+            "percent": 31
           },
           "cover": "assets/steam/814380.webp"
         },
@@ -593,7 +593,7 @@
           },
           "rarest": {
             "name": "Arena Grande",
-            "percent": 22.2
+            "percent": 22.1
           },
           "cover": "assets/steam/1285190.webp"
         },
@@ -740,7 +740,7 @@
           },
           "rarest": {
             "name": "Sphere Craftsman",
-            "percent": 14.3
+            "percent": 14.4
           },
           "cover": "assets/steam/1623730.webp"
         },
@@ -941,7 +941,7 @@
           },
           "rarest": {
             "name": "Stay On Target",
-            "percent": 48.8
+            "percent": 48.7
           },
           "cover": "assets/steam/518790.webp"
         },
