@@ -15,74 +15,60 @@
   },
   "github": {
     "repos": 28,
-    "commits": 1780,
+    "commits": 2247,
     "languages": [
       {
         "name": "Jupyter Notebook",
         "bytes": 58880512,
-        "percent": 89.6
+        "percent": 88.9
       },
       {
         "name": "Python",
-        "bytes": 1882546,
-        "percent": 2.9
+        "bytes": 2221781,
+        "percent": 3.4
       },
       {
         "name": "JavaScript",
-        "bytes": 1787005,
-        "percent": 2.7
+        "bytes": 1823234,
+        "percent": 2.8
       },
       {
         "name": "HTML",
-        "bytes": 1336988,
+        "bytes": 1341258,
         "percent": 2
       },
       {
         "name": "TeX",
-        "bytes": 849819,
+        "bytes": 864121,
         "percent": 1.3
       },
       {
         "name": "TypeScript",
-        "bytes": 647353,
-        "percent": 1
-      },
-      {
-        "name": "CSS",
-        "bytes": 113753,
-        "percent": 0.2
+        "bytes": 757236,
+        "percent": 1.1
       },
       {
         "name": "Rust",
-        "bytes": 108073,
+        "bytes": 126023,
+        "percent": 0.2
+      },
+      {
+        "name": "CSS",
+        "bytes": 115219,
         "percent": 0.2
       },
       {
         "name": "Other",
-        "bytes": 106675,
+        "bytes": 116144,
         "percent": 0.2
       }
     ],
-    "pullRequests": 373,
-    "reviews": 14,
+    "pullRequests": 598,
+    "reviews": 18,
     "calendar": {
-      "start": "2025-12-14",
-      "total": 1874,
+      "start": "2025-12-28",
+      "total": 2568,
       "days": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         0,
         0,
         0,
@@ -409,7 +395,7 @@
         11,
         18,
         12,
-        17,
+        18,
         7,
         14,
         14,
@@ -435,17 +421,31 @@
         40,
         18,
         21,
-        53,
-        4,
-        2,
-        6
+        57,
+        16,
+        10,
+        6,
+        10,
+        20,
+        32,
+        49,
+        114,
+        32,
+        49,
+        78,
+        35,
+        32,
+        24,
+        116,
+        76,
+        2
       ]
     }
   },
   "scholar": {
-    "citations": 336,
+    "citations": 342,
     "hIndex": 8,
     "i10Index": 8
   },
-  "lastUpdated": "2026-12-18T23:56:52.950Z"
+  "lastUpdated": "2027-01-01T04:37:09.372Z"
 }
