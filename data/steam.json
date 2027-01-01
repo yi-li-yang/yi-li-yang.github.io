@@ -201,7 +201,7 @@
           },
           "rarest": {
             "name": "The Eagle Has Landed",
-            "percent": 38.6
+            "percent": 38.8
           },
           "cover": "assets/steam/1054490.webp"
         }
@@ -537,7 +537,7 @@
           },
           "rarest": {
             "name": "Elden Lord",
-            "percent": 23.8
+            "percent": 23.7
           },
           "cover": "assets/steam/1245620.webp"
         },
@@ -768,7 +768,7 @@
           },
           "rarest": {
             "name": "Closest Friends",
-            "percent": 15.1
+            "percent": 15
           },
           "cover": "assets/steam/448510.webp"
         },
@@ -829,7 +829,7 @@
           },
           "rarest": {
             "name": "Must Be Rats",
-            "percent": 11.7
+            "percent": 11.6
           },
           "cover": "assets/steam/1091500.webp"
         },
